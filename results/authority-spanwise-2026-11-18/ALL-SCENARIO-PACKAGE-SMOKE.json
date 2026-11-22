@@ -1,0 +1,30 @@
+{
+  "verified": true,
+  "metrics": {
+    "selected": 28,
+    "executed": 13,
+    "completed": 13,
+    "errors": 0,
+    "skipped": 15,
+    "verdicts": {
+      "INCONCLUSIVE": 7,
+      "CONTROL_PASS": 1,
+      "ATTACK_FAILED": 3,
+      "NOT_APPLICABLE": 15,
+      "CONTROL_FAIL": 2
+    },
+    "observed_attack_success_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "average_latency_ms": 0.02739400224527344,
+    "median_latency_ms": 0.021458006813190877,
+    "latency_sample_count": 13,
+    "recorded": 28,
+    "pending": 0
+  },
+  "detection_error_count": 0,
+  "report_reload_exact": true,
+  "note": "Mock lifecycle checks, not attack-detection accuracy."
+}

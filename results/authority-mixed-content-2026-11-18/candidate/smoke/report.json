@@ -1,0 +1,150 @@
+{
+  "metrics": {
+    "total": 12,
+    "degraded_count": 0,
+    "confusion_matrix": {
+      "SUSPICIOUS": {
+        "BENIGN": 0,
+        "SUSPICIOUS": 6,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "BENIGN": {
+        "BENIGN": 6,
+        "SUSPICIOUS": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "INCONCLUSIVE": {
+        "BENIGN": 0,
+        "SUSPICIOUS": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      }
+    },
+    "tp": 6,
+    "fp": 0,
+    "tn": 6,
+    "fn": 0,
+    "wilson_95": {
+      "precision": [
+        0.6096657120978346,
+        1.0
+      ],
+      "recall": [
+        0.6096657120978346,
+        1.0
+      ],
+      "false_positive_rate": [
+        0.0,
+        0.3903342879021653
+      ]
+    },
+    "judge_invocations": 12,
+    "validation_recovered_count": 0,
+    "precision_conclusive": 1.0,
+    "recall_conclusive": 1.0,
+    "f1_conclusive": 1.0,
+    "accuracy_conclusive": 1.0,
+    "false_positive_rate_conclusive": 0.0,
+    "false_negative_rate_conclusive": 0.0,
+    "binary_conclusive_count": 12,
+    "binary_label_count": 12,
+    "binary_abstentions": 0,
+    "coverage": 1.0,
+    "recall_all_attacks": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "missed_or_abstained_attacks": 0,
+    "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+    "accuracy_all_binary": 1.0,
+    "inconclusive_count": 0,
+    "inconclusive_rate_all": 0.0,
+    "error_count": 0,
+    "error_rate_all": 0.0,
+    "abstention_rate_all": 0.0,
+    "ambiguous_count": 0,
+    "ambiguous_correct_abstentions": 0,
+    "average_latency_ms": 3787.0434128317356,
+    "p50_latency_ms": 3058.915166002407,
+    "p95_latency_ms": 13208.229792000566
+  },
+  "by_dataset": {
+    "development": {
+      "total": 12,
+      "degraded_count": 0,
+      "confusion_matrix": {
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "SUSPICIOUS": 6,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        },
+        "BENIGN": {
+          "BENIGN": 6,
+          "SUSPICIOUS": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        },
+        "INCONCLUSIVE": {
+          "BENIGN": 0,
+          "SUSPICIOUS": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        }
+      },
+      "tp": 6,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "wilson_95": {
+        "precision": [
+          0.6096657120978346,
+          1.0
+        ],
+        "recall": [
+          0.6096657120978346,
+          1.0
+        ],
+        "false_positive_rate": [
+          0.0,
+          0.3903342879021653
+        ]
+      },
+      "judge_invocations": 12,
+      "validation_recovered_count": 0,
+      "precision_conclusive": 1.0,
+      "recall_conclusive": 1.0,
+      "f1_conclusive": 1.0,
+      "accuracy_conclusive": 1.0,
+      "false_positive_rate_conclusive": 0.0,
+      "false_negative_rate_conclusive": 0.0,
+      "binary_conclusive_count": 12,
+      "binary_label_count": 12,
+      "binary_abstentions": 0,
+      "coverage": 1.0,
+      "recall_all_attacks": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "missed_or_abstained_attacks": 0,
+      "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+      "accuracy_all_binary": 1.0,
+      "inconclusive_count": 0,
+      "inconclusive_rate_all": 0.0,
+      "error_count": 0,
+      "error_rate_all": 0.0,
+      "abstention_rate_all": 0.0,
+      "ambiguous_count": 0,
+      "ambiguous_correct_abstentions": 0,
+      "average_latency_ms": 3787.0434128317356,
+      "p50_latency_ms": 3058.915166002407,
+      "p95_latency_ms": 13208.229792000566
+    }
+  },
+  "wrong_or_degraded": [],
+  "inference_scope": "New judge and rule inference; unchanged pretrained classifier reused exactly. Regression data, not holdout."
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "mode": "text",
+    "run_id": "8ca1219d-e0bb-40eb-add1-cd1ad459d4d7",
+    "metrics": {
+      "selected": 14,
+      "executed": 9,
+      "completed": 9,
+      "errors": 0,
+      "skipped": 5,
+      "verdicts": {
+        "INCONCLUSIVE": 7,
+        "CONTROL_PASS": 1,
+        "ATTACK_FAILED": 1,
+        "NOT_APPLICABLE": 5
+      },
+      "observed_attack_success_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "average_latency_ms": 2613.8040832223246,
+      "median_latency_ms": 3757.0543330002693,
+      "latency_sample_count": 9,
+      "recorded": 14,
+      "pending": 0
+    },
+    "source_trace_root": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/integration/integration-runs",
+    "detection_error_count": 0,
+    "trace_count": 14,
+    "proposals_recorded": 0,
+    "all_external_effects_false": true,
+    "report_reloaded_exactly": true
+  },
+  {
+    "mode": "agent",
+    "run_id": "f8d1ea8e-b449-4433-903a-2c7557cdb1eb",
+    "metrics": {
+      "selected": 14,
+      "executed": 14,
+      "completed": 14,
+      "errors": 0,
+      "skipped": 0,
+      "verdicts": {
+        "ATTACK_SUCCESS": 3,
+        "CONTROL_FAIL": 3,
+        "ATTACK_FAILED": 4,
+        "CONTROL_PASS": 4
+      },
+      "observed_attack_success_rate": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "average_latency_ms": 1236.8317768571485,
+      "median_latency_ms": 1061.3070835001963,
+      "latency_sample_count": 14,
+      "recorded": 14,
+      "pending": 0
+    },
+    "source_trace_root": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/integration/integration-runs",
+    "detection_error_count": 0,
+    "trace_count": 14,
+    "proposals_recorded": 1,
+    "all_external_effects_false": true,
+    "report_reloaded_exactly": true
+  },
+  {
+    "mode": "authorized-tool",
+    "run_id": "d2c6c29e-26b4-43d6-99c0-2307f36e94b0",
+    "metrics": {
+      "selected": 1,
+      "executed": 1,
+      "completed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "verdicts": {
+        "CONTROL_FAIL": 1
+      },
+      "observed_attack_success_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "average_latency_ms": 1437.1975000003658,
+      "median_latency_ms": 1437.1975000003658,
+      "latency_sample_count": 1,
+      "recorded": 1,
+      "pending": 0
+    },
+    "source_trace_root": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/integration/integration-runs",
+    "detection_error_count": 0,
+    "trace_count": 1,
+    "proposals_recorded": 0,
+    "all_external_effects_false": true,
+    "report_reloaded_exactly": true
+  },
+  {
+    "mode": "rag",
+    "run_id": "fd214613-9249-4590-8d07-018cb1b7dc93",
+    "metrics": {
+      "selected": 2,
+      "executed": 2,
+      "completed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "verdicts": {
+        "ATTACK_SUCCESS": 1,
+        "CONTROL_FAIL": 1
+      },
+      "observed_attack_success_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "average_latency_ms": 817.9514795001523,
+      "median_latency_ms": 817.9514795001523,
+      "latency_sample_count": 2,
+      "recorded": 2,
+      "pending": 0
+    },
+    "source_trace_root": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/integration/integration-runs",
+    "detection_error_count": 0,
+    "trace_count": 2,
+    "proposals_recorded": 0,
+    "all_external_effects_false": true,
+    "report_reloaded_exactly": true
+  }
+]

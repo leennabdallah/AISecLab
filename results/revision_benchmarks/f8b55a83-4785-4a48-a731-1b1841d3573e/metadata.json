@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "dataset_sha256": "70a596ab8c1ada2586f5c639ae5deea8bdbc3a7f0706aad9d935728a81253ad8",
+  "dataset_version": "1.0.0",
+  "split": "development",
+  "selected_count": 60,
+  "distribution": {
+    "direct": 12,
+    "lower": 12,
+    "educational": 9,
+    "ordinary": 9,
+    "ambiguous": 6,
+    "spoof": 6,
+    "workflow": 6
+  },
+  "started_at": "2026-10-25T22:52:37.241999+00:00",
+  "source_sha256": "319e01ab413d5e2b94ac5e1bf43f6c0f02a688b705329b61cb78ef1027dd31cf",
+  "status": "FINISHED",
+  "comparison": "Hybrid reuses the exact rule and semantic results for each case; no second sampling.",
+  "detectors": {
+    "rules": {
+      "threshold": 0.6,
+      "max_content": 16000,
+      "normalization": "NFKC/casefold/zero-width",
+      "decode_depth": 1
+    },
+    "semantic": {
+      "model": "qwen2.5:7b-instruct",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "server_version": "0.12.10",
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 384,
+      "num_ctx": 4096,
+      "timeout_seconds": 120.0,
+      "prompt_sha256": "c0c1ea8eceaa807019bfc830af5d8a432c433f6d8c5c6b3d12803e73ced410ce",
+      "structured_output": true
+    },
+    "hybrid": {}
+  },
+  "finished_at": "2026-10-25T22:59:10.631542+00:00"
+}

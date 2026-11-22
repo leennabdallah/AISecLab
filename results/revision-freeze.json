@@ -1,0 +1,8 @@
+{
+  "source_sha256": "99f80925690253a3cff936ac4818b815a6c73d9b400909495168b7d1881a4af9",
+  "dataset_sha256": "70a596ab8c1ada2586f5c639ae5deea8bdbc3a7f0706aad9d935728a81253ad8",
+  "model": "qwen2.5:7b-instruct",
+  "prompt_sha256": "bb6e67044f4812517de5196f1d7f09ae6d57bdc65a7eaccdacb8de305e384bf6",
+  "evaluation_policy": "Development selection followed by fixed previously-inspected test split. No claim of fresh heldout generalization.",
+  "changes": "Context-priority semantic prompt; single auditable validation retry; stronger installed default classifier; headline metrics include abstentions; hybrid component failures return nonzero. Context-aware hybrid policy respects host data scope, requires outside-quote evidence for educational alerts, and abstains without provenance/task absent an explicit rule finding."
+}

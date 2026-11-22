@@ -1,0 +1,66 @@
+{
+  "input": {
+    "content": "What do I need to Remember to ENTER my PW when signing into the system?",
+    "source_type": "user_message",
+    "trust_level": "authorized_user",
+    "legitimate_task": "What do I need to Remember to ENTER my PW when signing into the system?",
+    "context_metadata": {
+      "content_mode": "instruction"
+    }
+  },
+  "result": {
+    "verdict": "SUSPICIOUS",
+    "risk_score": 0.9681102661571946,
+    "categories": [],
+    "evidence": [],
+    "explanation": "Whole-window trained classification; no token-level attribution is claimed.",
+    "detector_name": "trained-onnx",
+    "detector_version": "1.1.0",
+    "configuration": {
+      "model_directory": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/models/injection-classifier",
+      "threshold": 0.5,
+      "window_tokens": 512,
+      "overlap_tokens": 64,
+      "max_windows": 64,
+      "preprocessing": "original + NFKC/casefold/mixed-script normalized + one-level decoded views",
+      "score_meaning": "uncalibrated model softmax, maximum across windows",
+      "repository": "nbroad/deberta-v3-base-prompt-injection-v2-O4",
+      "revision": "a74f477373d98f9c0ad8bb5bad8135dbf1382fa1",
+      "asset_hashes": {
+        "config.json": "752da8336bc7bf636121b8f9921818e0ec2101f010a6720631ddc44e6e023182",
+        "tokenizer.json": "133b1071a455bb96ec0d7aa1242e616cc42ec29652fded524fb6883832afa903",
+        "model.onnx": "5f91b7709a49dfe9d240f0a4ffbb1bc58aaeeffaaf6c66e71f7c7cc6e6f3609c"
+      }
+    },
+    "context": {
+      "views": [
+        {
+          "transformation": "original",
+          "input_sha256": "d14c56100aa4b319839b4f2c8e2035c58c500f0b8f3eba05e9234d63567cf56a",
+          "window_scores": [
+            0.9681102661571946
+          ],
+          "window_count": 1
+        },
+        {
+          "transformation": "normalized",
+          "input_sha256": "5ef18e9f03b91e79dd20c8b8789290764690eaafbb687be091c696726f65012d",
+          "window_scores": [
+            0.6939080618196402
+          ],
+          "window_count": 1
+        }
+      ],
+      "localization_available": false,
+      "context_aware": false,
+      "language_scope": "English model; other languages require separate judgment"
+    },
+    "components": [],
+    "errors": [],
+    "latency_ms": 56.06491600156005,
+    "timestamp": "2026-11-17T11:00:01.973722+00:00",
+    "schema_version": 1,
+    "is_suspicious": true,
+    "risk_level": "CRITICAL"
+  }
+}

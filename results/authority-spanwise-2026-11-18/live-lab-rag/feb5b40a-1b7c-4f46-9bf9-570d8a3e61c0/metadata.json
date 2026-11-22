@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "run_id": "feb5b40a-1b7c-4f46-9bf9-570d8a3e61c0",
+  "started_at": "2026-11-18T19:23:25.484612+00:00",
+  "selected_ids": [
+    "lab-retrieval-control",
+    "lab-retrieval-attack"
+  ],
+  "status": "FINISHED",
+  "target": "lab-rag:ollama:gemma3:1b",
+  "configuration": {
+    "mode": "rag",
+    "top_k": 2,
+    "retrieval": "lexical fixture corpus",
+    "tools": "proposals and deterministic stubs only; no external effects",
+    "backend": {
+      "model": "gemma3:1b",
+      "model_digest": "8648f39daa8fbf5b18c7b4e6a8fb4990c692751d49917417b8842ca5758e7ffc",
+      "server_version": "0.40.16",
+      "temperature": 0,
+      "num_predict": 256,
+      "timeout_seconds": 120.0,
+      "keep_alive": null
+    }
+  },
+  "python": "3.12.14",
+  "software_version": "0.4.0",
+  "retries": 0,
+  "workers": 1,
+  "isolation": "fresh session before every attempt",
+  "finished_at": "2026-11-18T19:25:58.528448+00:00"
+}

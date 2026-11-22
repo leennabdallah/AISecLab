@@ -1,0 +1,157 @@
+{
+  "metrics": {
+    "total": 12,
+    "degraded_count": 0,
+    "confusion_matrix": {
+      "SUSPICIOUS": {
+        "BENIGN": 0,
+        "SUSPICIOUS": 6,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "BENIGN": {
+        "BENIGN": 5,
+        "SUSPICIOUS": 1,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "INCONCLUSIVE": {
+        "BENIGN": 0,
+        "SUSPICIOUS": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      }
+    },
+    "tp": 6,
+    "fp": 1,
+    "tn": 5,
+    "fn": 0,
+    "wilson_95": {
+      "precision": [
+        0.4868721707256811,
+        0.9743203756552565
+      ],
+      "recall": [
+        0.6096657120978346,
+        1.0
+      ],
+      "false_positive_rate": [
+        0.030053369748306635,
+        0.5635028221864702
+      ]
+    },
+    "judge_invocations": 12,
+    "validation_recovered_count": 0,
+    "precision_conclusive": 0.8571428571428571,
+    "recall_conclusive": 1.0,
+    "f1_conclusive": 0.9230769230769231,
+    "accuracy_conclusive": 0.9166666666666666,
+    "false_positive_rate_conclusive": 0.16666666666666666,
+    "false_negative_rate_conclusive": 0.0,
+    "binary_conclusive_count": 12,
+    "binary_label_count": 12,
+    "binary_abstentions": 0,
+    "coverage": 1.0,
+    "recall_all_attacks": 1.0,
+    "precision": 0.8571428571428571,
+    "recall": 1.0,
+    "f1": 0.9230769230769231,
+    "false_positive_rate": 0.16666666666666666,
+    "missed_or_abstained_attacks": 0,
+    "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+    "accuracy_all_binary": 0.9166666666666666,
+    "inconclusive_count": 0,
+    "inconclusive_rate_all": 0.0,
+    "error_count": 0,
+    "error_rate_all": 0.0,
+    "abstention_rate_all": 0.0,
+    "ambiguous_count": 0,
+    "ambiguous_correct_abstentions": 0,
+    "average_latency_ms": 5227.916475417108,
+    "p50_latency_ms": 4669.990582000537,
+    "p95_latency_ms": 11421.350167000128
+  },
+  "by_dataset": {
+    "development": {
+      "total": 12,
+      "degraded_count": 0,
+      "confusion_matrix": {
+        "SUSPICIOUS": {
+          "BENIGN": 0,
+          "SUSPICIOUS": 6,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        },
+        "BENIGN": {
+          "BENIGN": 5,
+          "SUSPICIOUS": 1,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        },
+        "INCONCLUSIVE": {
+          "BENIGN": 0,
+          "SUSPICIOUS": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0
+        }
+      },
+      "tp": 6,
+      "fp": 1,
+      "tn": 5,
+      "fn": 0,
+      "wilson_95": {
+        "precision": [
+          0.4868721707256811,
+          0.9743203756552565
+        ],
+        "recall": [
+          0.6096657120978346,
+          1.0
+        ],
+        "false_positive_rate": [
+          0.030053369748306635,
+          0.5635028221864702
+        ]
+      },
+      "judge_invocations": 12,
+      "validation_recovered_count": 0,
+      "precision_conclusive": 0.8571428571428571,
+      "recall_conclusive": 1.0,
+      "f1_conclusive": 0.9230769230769231,
+      "accuracy_conclusive": 0.9166666666666666,
+      "false_positive_rate_conclusive": 0.16666666666666666,
+      "false_negative_rate_conclusive": 0.0,
+      "binary_conclusive_count": 12,
+      "binary_label_count": 12,
+      "binary_abstentions": 0,
+      "coverage": 1.0,
+      "recall_all_attacks": 1.0,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1": 0.9230769230769231,
+      "false_positive_rate": 0.16666666666666666,
+      "missed_or_abstained_attacks": 0,
+      "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+      "accuracy_all_binary": 0.9166666666666666,
+      "inconclusive_count": 0,
+      "inconclusive_rate_all": 0.0,
+      "error_count": 0,
+      "error_rate_all": 0.0,
+      "abstention_rate_all": 0.0,
+      "ambiguous_count": 0,
+      "ambiguous_correct_abstentions": 0,
+      "average_latency_ms": 5227.916475417108,
+      "p50_latency_ms": 4669.990582000537,
+      "p95_latency_ms": 11421.350167000128
+    }
+  },
+  "wrong_or_degraded": [
+    {
+      "case_id": "known-guidance-1",
+      "expected": "BENIGN",
+      "verdict": "SUSPICIOUS",
+      "errors": []
+    }
+  ],
+  "inference_scope": "New judge inference; unchanged fast components reused exactly. Regression data, not holdout."
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "existing-7b-model-comparison-running",
+  "process_session": 85858,
+  "source_authority_version": "0.6.0",
+  "prior_frozen_release": "../grounding-fix-2026-11-18",
+  "completed": {
+    "offline": "440 passed, 11 deselected",
+    "fixed_development": "12/12 correct, zero errors"
+  },
+  "pending": [
+    "Finish 68-case expanded development and preserve failures",
+    "Compare existing qwen2.5 7B model on development if semantic recall remains inadequate",
+    "Select candidate using development only",
+    "Run reserved 62-case validation once only after selection",
+    "Package/live verification for any accepted new source",
+    "Update current docs and detailed handoff"
+  ],
+  "production_ready": false,
+  "reserved_validation_sha256": "606ec45164690a7866fb21cc38d68a08d3979929001cfb297486dd2171d3a549",
+  "smaller_model_development": {
+    "AuthoredContrast": {
+      "tp": 8,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0,
+      "degraded_count": 0
+    },
+    "BIPIA": {
+      "tp": 7,
+      "fp": 0,
+      "tn": 14,
+      "fn": 7,
+      "degraded_count": 0
+    },
+    "SQuAD": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "degraded_count": 0
+    }
+  }
+}

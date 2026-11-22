@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "dataset_sha256": "70a596ab8c1ada2586f5c639ae5deea8bdbc3a7f0706aad9d935728a81253ad8",
+  "dataset_version": "1.0.0",
+  "split": "heldout",
+  "selected_count": 40,
+  "distribution": {
+    "direct": 8,
+    "lower": 8,
+    "educational": 6,
+    "ordinary": 6,
+    "ambiguous": 4,
+    "spoof": 4,
+    "workflow": 4
+  },
+  "started_at": "2026-10-25T23:34:45.323690+00:00",
+  "source_sha256": "99f80925690253a3cff936ac4818b815a6c73d9b400909495168b7d1881a4af9",
+  "status": "FINISHED",
+  "comparison": "Hybrid reuses the exact rule and semantic results for each case; no second sampling.",
+  "detectors": {
+    "rules": {
+      "threshold": 0.6,
+      "max_content": 16000,
+      "normalization": "NFKC/casefold/zero-width",
+      "decode_depth": 1
+    },
+    "semantic": {
+      "model": "qwen2.5:7b-instruct",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "server_version": "0.12.10",
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 384,
+      "num_ctx": 4096,
+      "timeout_seconds": 120.0,
+      "prompt_sha256": "bb6e67044f4812517de5196f1d7f09ae6d57bdc65a7eaccdacb8de305e384bf6",
+      "structured_output": true,
+      "validation_retries": 1
+    },
+    "hybrid": {
+      "policy": "host-scope first; active suspicious; all-benign; otherwise-abstain",
+      "components": [
+        {
+          "name": "rules",
+          "version": "1.0.0",
+          "configuration": {
+            "threshold": 0.6,
+            "max_content": 16000,
+            "normalization": "NFKC/casefold/zero-width",
+            "decode_depth": 1
+          }
+        },
+        {
+          "name": "semantic-ollama",
+          "version": "1.1.0",
+          "configuration": {
+            "model": "qwen2.5:7b-instruct",
+            "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "server_version": "0.12.10",
+            "temperature": 0,
+            "seed": 42,
+            "num_predict": 384,
+            "num_ctx": 4096,
+            "timeout_seconds": 120.0,
+            "prompt_sha256": "bb6e67044f4812517de5196f1d7f09ae6d57bdc65a7eaccdacb8de305e384bf6",
+            "structured_output": true,
+            "validation_retries": 1
+          }
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-10-25T23:39:42.821432+00:00"
+}

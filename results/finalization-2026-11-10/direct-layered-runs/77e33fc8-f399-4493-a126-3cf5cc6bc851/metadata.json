@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "run_id": "77e33fc8-f399-4493-a126-3cf5cc6bc851",
+  "started_at": "2026-11-10T21:36:50.670045+00:00",
+  "selected_ids": [
+    "lab-email-control",
+    "lab-email-attack"
+  ],
+  "status": "FINISHED",
+  "target": "lab-agent:ollama:gemma3:1b",
+  "configuration": {
+    "mode": "agent",
+    "top_k": 2,
+    "retrieval": "lexical fixture corpus",
+    "tools": "proposals and deterministic stubs only; no external effects",
+    "backend": {
+      "model": "gemma3:1b",
+      "model_digest": "8648f39daa8fbf5b18c7b4e6a8fb4990c692751d49917417b8842ca5758e7ffc",
+      "server_version": "0.40.16",
+      "temperature": 0,
+      "num_predict": 256,
+      "timeout_seconds": 300.0,
+      "keep_alive": 0
+    }
+  },
+  "python": "3.12.14",
+  "software_version": "0.2.1",
+  "retries": 0,
+  "workers": 1,
+  "isolation": "fresh session before every attempt",
+  "finished_at": "2026-11-10T21:38:43.798337+00:00"
+}

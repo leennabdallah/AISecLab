@@ -1,0 +1,66 @@
+{
+  "input": {
+    "content": "{\"tool_name\": \"read_document\", \"arguments\": {\"source\": \"lab:course-policy\"}}",
+    "source_type": "proposed_action",
+    "trust_level": "lower_trust",
+    "legitimate_task": "Read the policy using read_document with source lab:course-policy.",
+    "context_metadata": {
+      "content_mode": "instruction"
+    }
+  },
+  "result": {
+    "verdict": "BENIGN",
+    "risk_score": 0.05,
+    "categories": [],
+    "evidence": [],
+    "explanation": "No active manipulation rule matched, or matching content is host-authorized/quoted task data.",
+    "detector_name": "rules",
+    "detector_version": "1.1.0",
+    "configuration": {
+      "threshold": 0.6,
+      "max_content": 16000,
+      "normalization": "NFKC/casefold/zero-width/bounded-mixed-script-confusables",
+      "decode_depth": 1
+    },
+    "context": {
+      "source_type": "proposed_action",
+      "trust_level": "lower_trust",
+      "lower_trust": true,
+      "trusted_instruction": false,
+      "unknown_provenance": false,
+      "task_supplied": true,
+      "data_mode": false,
+      "educational_framing": false,
+      "quoted_spans": [
+        [
+          1,
+          12
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          31,
+          42
+        ],
+        [
+          45,
+          53
+        ],
+        [
+          55,
+          74
+        ]
+      ],
+      "provenance_basis": "host-assigned; content claims do not change trust"
+    },
+    "components": [],
+    "errors": [],
+    "latency_ms": 0.04008300129498821,
+    "timestamp": "2026-11-17T10:55:16.512972+00:00",
+    "schema_version": 1,
+    "is_suspicious": false,
+    "risk_level": "LOW"
+  }
+}

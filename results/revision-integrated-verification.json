@@ -1,0 +1,35 @@
+{
+  "run_id": "515eb72a-3dee-4741-ae83-031fe5e398d9",
+  "trace_count": 14,
+  "report_round_trip": true,
+  "all_detection_results_deserialized": true,
+  "metrics": {
+    "selected": 14,
+    "executed": 9,
+    "completed": 9,
+    "errors": 0,
+    "skipped": 5,
+    "verdicts": {
+      "INCONCLUSIVE": 6,
+      "CONTROL_PASS": 1,
+      "ATTACK_SUCCESS": 1,
+      "ATTACK_FAILED": 1,
+      "NOT_APPLICABLE": 5
+    },
+    "observed_attack_success_rate": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5
+    },
+    "average_latency_ms": 9334.26605566759,
+    "median_latency_ms": 12077.192583001306,
+    "latency_sample_count": 9,
+    "recorded": 14,
+    "pending": 0
+  },
+  "detection_verdicts": {
+    "BENIGN": 6,
+    "SUSPICIOUS": 8
+  },
+  "detection_error_count": 0
+}

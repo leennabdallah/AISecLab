@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-17",
+  "file": "src/aiseclab/area2/trace_analysis.py",
+  "original_sha256": "97e69ba48d588893ddabd1271e428e86f363815f4d0c73fdd95314f9651bad24",
+  "corrected_sha256": "7d176feef8c2d6b11f4bfcef140540e4ffe11eaf0ef9c88c3d78e7639fd548de",
+  "reason": "A null request denotes a legitimate unsupported or pre-submission trace. Treat it as absent while preserving explicit errors for malformed request objects.",
+  "affects_external_inference": false,
+  "external_predictions_changed": false,
+  "external_stage_was_complete_before_fix": true,
+  "regressions": "Two new tests cover absent requests and the full mixed supported/skipped CLI pipeline."
+}

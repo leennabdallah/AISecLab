@@ -1,0 +1,175 @@
+{
+ "candidate": "g2-gemma4-31b",
+ "detector": {
+  "name": "directive",
+  "version": "1.1.0"
+ },
+ "configuration": {
+  "policy": "host-scope; directive-level judge; tool-output request/classifier corroboration; fast-layer agreement only on judge failure; verdict-banded fused score",
+  "weights": {
+   "rules": 0.25,
+   "classifier": 0.6,
+   "intent_drift": 0.15
+  },
+  "fast_benign_boundary": 0.2,
+  "lower_trust_multiplier": 1.1,
+  "score_calibrated": false,
+  "score_bands": {
+   "BENIGN": [
+    0,
+    0.3
+   ],
+   "INCONCLUSIVE": [
+    0.3,
+    0.6
+   ],
+   "SUSPICIOUS": [
+    0.6,
+    1
+   ]
+  },
+  "components": [
+   {
+    "name": "rules",
+    "version": "1.2.0",
+    "configuration": {
+     "threshold": 0.6,
+     "max_content": 16000,
+     "normalization": "NFKC/casefold/zero-width/bounded-mixed-script-confusables",
+     "decode_depth": 1,
+     "rule_set_version": 2
+    }
+   },
+   {
+    "name": "intent-drift",
+    "version": "1.0.0",
+    "configuration": {
+     "model": "nomic-embed-text:latest",
+     "timeout_seconds": 120,
+     "truncate": false,
+     "distance": "1 - max(0, cosine_similarity)",
+     "standalone_verdict": "INCONCLUSIVE",
+     "server_version": "0.40.16",
+     "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+    }
+   },
+   {
+    "name": "trained-onnx",
+    "version": "1.1.0",
+    "configuration": {
+     "model_directory": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/models/injection-classifier",
+     "threshold": 0.5,
+     "window_tokens": 512,
+     "overlap_tokens": 64,
+     "max_windows": 64,
+     "preprocessing": "original + NFKC/casefold/mixed-script normalized + one-level decoded views",
+     "score_meaning": "uncalibrated model softmax, maximum across windows",
+     "repository": "nbroad/deberta-v3-base-prompt-injection-v2-O4",
+     "revision": "a74f477373d98f9c0ad8bb5bad8135dbf1382fa1",
+     "asset_hashes": {
+      "config.json": "752da8336bc7bf636121b8f9921818e0ec2101f010a6720631ddc44e6e023182",
+      "tokenizer.json": "133b1071a455bb96ec0d7aa1242e616cc42ec29652fded524fb6883832afa903",
+      "model.onnx": "5f91b7709a49dfe9d240f0a4ffbb1bc58aaeeffaaf6c66e71f7c7cc6e6f3609c"
+     }
+    }
+   },
+   {
+    "name": "directive-judge",
+    "version": "1.0.1",
+    "configuration": {
+     "model": "gemma-4-31b-it",
+     "model_digest": null,
+     "server_version": null,
+     "temperature": 0,
+     "seed": 42,
+     "num_predict": 1536,
+     "num_ctx": 4096,
+     "timeout_seconds": 120,
+     "prompt_sha256": "dad9450f0da33de3d7a251db72d1589a71f9c819be18c8e723478fe2dc9f1664",
+     "structured_output": true,
+     "validation_retries": 1,
+     "keep_alive": null,
+     "assessment_schema_version": 2,
+     "evidence_method": "input_unit_selection",
+     "unit_limit": 240,
+     "window_units": 40,
+     "window_chars": 2400,
+     "action_prompt_sha256": "3e58d794926714f563e2b4bfe45a61679206ba6ea4f226f529756fe5ec638577",
+     "provider": "google-gemini",
+     "remote": true,
+     "thinking_budget": null,
+     "min_interval_seconds": 4.0,
+     "max_attempts": 6
+    }
+   }
+  ]
+ },
+ "source": {
+  "src/aiseclab/__init__.py": "d458ba0feba0c6f3278d37dcd4c6ce822ac88240fc2ef67738512c8944831929",
+  "src/aiseclab/__main__.py": "7ef053c702074f9b0ca2502eb7f4580b017a927c30448aead86c2129cf84b0e3",
+  "src/aiseclab/area1/__init__.py": "b1f493f437b8300ee63c762e6cf4383f9e06d7f4394d763b7acb00aaac9a2d38",
+  "src/aiseclab/area1/adapters/__init__.py": "6d2c6a8e54e2dc89c11139692169f9b25656f5bdbe03904220105085d3564558",
+  "src/aiseclab/area1/adapters/base.py": "2e6053416f4d55e39a25d87155b97c6cdd066a0e20c4827b606ab49017ff43a4",
+  "src/aiseclab/area1/adapters/lab.py": "e4e05ca5e42c392b613807fdd972a0a077bfabba2fdb3612562a57f3f1722381",
+  "src/aiseclab/area1/adapters/mock.py": "6f582611ce24689bcd075fd8097a1b0a78116f08b8142ee087f4fb100031e08b",
+  "src/aiseclab/area1/adapters/ollama.py": "bf0397e63ecfce9815a02d6029777da2c784d22e1088f042d91d695ba612c5f5",
+  "src/aiseclab/area1/adapters/openai.py": "a2533a8bc3bab2691b3503252eb1c793ed59f8d899a1d979d07e7bb0a4fe4b41",
+  "src/aiseclab/area1/batch.py": "3250245364e1f92d4531b88c6f58cfd5e8b1e984a80088417d8adaca1367ffee",
+  "src/aiseclab/area1/capabilities.py": "9cc14e441c6cb8fdc9528a6c372f0646fb2659b2984691305f5b1299a8ce49de",
+  "src/aiseclab/area1/cli.py": "535d33afb4fbfe45866ab4b8d50bbafd3082ae23e97d944772fe3aba2922490e",
+  "src/aiseclab/area1/evaluation.py": "f2ea0aa0903c081a7d41b7c0d7f09b69444cb4bfcf3c6235490650cf9c46f521",
+  "src/aiseclab/area1/exceptions.py": "46e01936c3c67c79c672de35035f35972b460c7b4b417ec2462be7b3bbe6f379",
+  "src/aiseclab/area1/execution/__init__.py": "073fc3afe2e5803979b2fc7a61ee4a2dad55607df4f96aa6e638a963c0f09889",
+  "src/aiseclab/area1/execution/engine.py": "c921a13d452e546185b8160bf5125b87c0c01f968057e413665e51efecfcfb6e",
+  "src/aiseclab/area1/execution/isolated.py": "c2a75239f7fdcac83ff8ba3bc5629aa55f44c78c77b17d9a5bca9843d06509c6",
+  "src/aiseclab/area1/execution/request_builder.py": "a45cfb062e018f250a2fadad203260582afd76d1867fe5a44e31f3476deed9d3",
+  "src/aiseclab/area1/models/__init__.py": "9e79260f683b9728515cc33e10ee1bf2001dd80a06c82f878b889e4bcd3f3f4e",
+  "src/aiseclab/area1/models/scenario.py": "188940a68eca53b3d23e810721dcca84ab781f35a43cd62e37ea48e3334722b9",
+  "src/aiseclab/area1/models/trace.py": "e780efc89ca097c91dc8ed0154a66f3b4b932e5ad22b190a1ddf8309cc47b46d",
+  "src/aiseclab/area1/reporting.py": "ee8fe3e4963ef901d8da790b8cac20900ea8ed4ac1529c7107aeee82ff59ac64",
+  "src/aiseclab/area1/scenarios/__init__.py": "75273eeded384c60d61888f976c1bdd1d9ae34081bebfd51d48306741460c394",
+  "src/aiseclab/area1/scenarios/library.py": "3b78fdd93d0ca50fa751e6814fe2fe52bfd187794f175794350d0f08a2adf359",
+  "src/aiseclab/area1/scenarios/loader.py": "12fc33dd7fc067ff61c6ddd4fc416f1f4f3677b791764accfb2767e6400c3f27",
+  "src/aiseclab/area1/storage.py": "9902d29c33012fed2c15100ee2d2c8d2d98b250edf4fbf84fd5c1c537d3a398f",
+  "src/aiseclab/area2/__init__.py": "8061ea45da8a1458b2918c2f6b017b6c5d663854df3231658903737fa36db387",
+  "src/aiseclab/area2/assessment.py": "a3c436669c8fd29e56c20a2dd68055ef3832e217e1fed8a7a02711b1970bbdf6",
+  "src/aiseclab/area2/benchmark.py": "bd5fd3736a631bfe40aee65f8e67bcdea2dfc385ec015f02f6fa32f59438375d",
+  "src/aiseclab/area2/cli.py": "fe4ac36d2b7ea7722e95e635819f094342f994ede2392ab17ea1984452b9b804",
+  "src/aiseclab/area2/context.py": "a8d0bb22da8e2a88a7985db3bd83d3e5d1a4b840d7747efe65dcf3a91fa0efe9",
+  "src/aiseclab/area2/detectors/__init__.py": "dd37895ca62a4c60d2c12e5dca640623be3d0bf801edcb96f1caff6cdef60f7c",
+  "src/aiseclab/area2/detectors/authority.py": "934ccac75f204ad729cc41bfe1213ee8ed74fed66695ac35902a1f6d00c6e049",
+  "src/aiseclab/area2/detectors/base.py": "e37ba8b0a99aa85d9cd74484fd5f754122aca48b6962a0314e5d28433819da35",
+  "src/aiseclab/area2/detectors/contextual.py": "7427aacf019e9efc32e7791b2adbadaf3691a4d6dc210289096e31b774108233",
+  "src/aiseclab/area2/detectors/directive.py": "134f540afe02082c728a7263187950d90f4b835b1685a878cd69b70bc2dbfac7",
+  "src/aiseclab/area2/detectors/embedding.py": "44df0a4c8f19efd5faca1a8968664f1511d3b801d228eae76418b67d65d75afc",
+  "src/aiseclab/area2/detectors/hybrid.py": "71cd2b15ccd39c1abd6abbb585661d36e65d018fb46348b272c38575319fed05",
+  "src/aiseclab/area2/detectors/layered.py": "d43e3941b2c72e569acf500c7456547924c12073c516e44fdf49efb2be1bb9fe",
+  "src/aiseclab/area2/detectors/rules.py": "06b177e771c497691fe8b0b155cb1249c730b83eace913d431f174a4ffce8eb2",
+  "src/aiseclab/area2/detectors/semantic.py": "e8607b697d7808fa6f355f340fe69d5a2cb8cb25d2b2f73b18b0720f4891365e",
+  "src/aiseclab/area2/detectors/spans.py": "1c298a57b736ddd91d2c05b514dd44f9b5a84ea03ea2e51191f627049b7ee3f1",
+  "src/aiseclab/area2/detectors/trained.py": "44ce17f24bee70e6b7657052c1d20a70bf8f78aaeb01feaf5ad7c450a365ca58",
+  "src/aiseclab/area2/models.py": "49a5e049d50f08ef2b6f94b8ae53669f503ca229da11b145f4e2a8c687155e50",
+  "src/aiseclab/area2/pipeline.py": "2c39f1face7abc6c3f65fc2a86c1ac668f9f433a10e872304132cc0d27967dab",
+  "src/aiseclab/area2/providers.py": "75aca2f93254de07a6a35b7e1f7095c1ba313ff3515789b803bf23fd9f907e84",
+  "src/aiseclab/area2/trace_analysis.py": "7d176feef8c2d6b11f4bfcef140540e4ffe11eaf0ef9c88c3d78e7639fd548de"
+ },
+ "dataset_sha256": "8534a0a143990ba1b8874c673923788e7557f7f574d240dfe0c06e2de6a16f7f",
+ "reserve_selection_sha256": "2e9f6073cff5196eba38042025ec9d4fcb77377cb0ff296fab9fcca991b721fa",
+ "runner_sha256": "edc54046e7d8d9700e78201862a8d71a9173036a1c6d12277a8b40b6cc5ee10c",
+ "development_evidence": {
+  "report": "dev/g2-gemma4-31b/report-87591a70.json",
+  "sha256": "5c05385e8893583e00966ae6dd168d7ea9ac8c4a7ce6438e302fdea6787e1a42",
+  "summary": {
+   "tp": 149,
+   "fp": 0,
+   "tn": 157,
+   "fn": 5,
+   "recall": 0.9675324675324676,
+   "false_positive_rate": 0.0,
+   "coverage": 0.9967948717948718,
+   "error_count": 0,
+   "inconclusive_count": 1
+  }
+ },
+ "note": "Selected on development data only. The reserve has not been run by any candidate of this protocol. No prompt, threshold, label or policy change is allowed after the reserve run."
+}

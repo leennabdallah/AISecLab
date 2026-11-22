@@ -1,0 +1,25 @@
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 50%]
+............................F........................................... [ 66%]
+........................................................................ [ 83%]
+........................................................................ [100%]
+=================================== FAILURES ===================================
+_____ test_serialized_view_never_executes_expressions_or_unbounded_nesting _____
+
+tmp_path = PosixPath('/private/var/folders/qc/jfn0gr_113b008x6t9w054yr0000gn/T/pytest-of-leenabdallah/pytest-10/test_serialized_view_never_exe0')
+
+    def test_serialized_view_never_executes_expressions_or_unbounded_nesting(tmp_path):
+        from aiseclab.area2.detectors.spans import serialized_view
+        marker=tmp_path/'must-not-exist'
+        expression="{'x': __import__('pathlib').Path("+repr(str(marker))+").touch()}"
+        assert serialized_view(expression) is None and not marker.exists()
+        for value in ('x'*4001, '['*500+']'*500, '{"x": NaN}', '{1,2,3}'):
+>           assert serialized_view(value) is None
+E           AssertionError: assert [[[[[[[...]]]]]]] is None
+E            +  where [[[[[[[...]]]]]]] = <function serialized_view at 0x120cc7600>('[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]')
+
+tests/area2/test_evidence_spans.py:129: AssertionError
+=========================== short test summary info ============================
+FAILED tests/area2/test_evidence_spans.py::test_serialized_view_never_executes_expressions_or_unbounded_nesting
+1 failed, 431 passed, 11 deselected in 2.17s

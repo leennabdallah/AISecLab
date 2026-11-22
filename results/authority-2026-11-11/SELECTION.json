@@ -1,0 +1,9 @@
+{
+  "stage": "development-1",
+  "selected_on": "2026-11-16",
+  "basis": "Development only: Qwen had full coverage, zero component errors and zero benign alerts. Gemma had 20 degraded cases and 14 benign alerts.",
+  "development_passed": false,
+  "external_purpose": "Diagnostic comparison of a failed candidate; no default promotion.",
+  "permitted_source_changes": ["src/aiseclab/area1/storage.py", "src/aiseclab/area2/trace_analysis.py"],
+  "amendment": "AMENDMENT-1.md"
+}

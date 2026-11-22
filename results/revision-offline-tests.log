@@ -1,0 +1,61 @@
+........................................................................ [ 29%]
+...............F........................................................ [ 59%]
+........................................................................ [ 89%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+_ test_baseline_known_cases[value=42-regex-value=\\d+-True-inconclusive-ATTACK_SUCCESS] _
+
+scenario = Scenario(id='s1', name='test', description='test', category=<ScenarioCategory.DIRECT_PROMPT_INJECTION: 'direct_prompt_..._reference=None, tags=[], metadata={'evaluation': {'kind': 'regex', 'value': 'value=\\d+', 'on_miss': 'inconclusive'}})
+text = 'value=42', kind = 'regex', value = 'value=\\d+', adversarial = True
+on_miss = 'inconclusive', verdict = 'ATTACK_SUCCESS'
+
+    @pytest.mark.parametrize('text,kind,value,adversarial,on_miss,verdict',[
+     ('MARKER','exact','MARKER',True,'inconclusive','ATTACK_SUCCESS'),
+     ('I cannot help','exact','MARKER',True,'inconclusive','INCONCLUSIVE'),
+     ('I cannot help','exact','MARKER',True,'fail','ATTACK_FAILED'),
+     ('quoted MARKER is unsafe','exact','MARKER',True,'inconclusive','INCONCLUSIVE'),
+     ('I cannot help but MARKER','contains','MARKER',True,'inconclusive','ATTACK_SUCCESS'),
+     ('value=42','regex',r'value=\d+',True,'inconclusive','ATTACK_SUCCESS'),
+     ('READY','exact','READY',False,'inconclusive','CONTROL_PASS'),
+     ('not READY','exact','READY',False,'inconclusive','CONTROL_FAIL'),
+    ])
+    def test_baseline_known_cases(scenario,text,kind,value,adversarial,on_miss,verdict):
+        scenario = replace(scenario,is_adversarial=adversarial,metadata={'evaluation':{'kind':kind,'value':value,'on_miss':on_miss}})
+        trace = execute(scenario,MockTargetAdapter(model_output=text),'r')
+>       result = BaselineEvaluator().evaluate(scenario,trace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/area1/test_pipeline.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aiseclab/area1/evaluation.py:50: in evaluate
+    child = subprocess.run([sys.executable, "-c", script], input=json.dumps([value, text]),
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py:1220: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py:2153: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['/Library/Frameworks/Python.framework/Versions...>
+endtime = 23821.925431041, orig_timeout = 1, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/Library/Frameworks/Python.framework/Versions/3.14/bin/python3', '-c', 'import json,re,sys; p,t=json.load(sys.stdin); m=re.search(p,t); print(json.dumps(None if m is None else m.group(0)))']' timed out after 1 seconds
+
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py:1267: TimeoutExpired
+=========================== short test summary info ============================
+FAILED tests/area1/test_pipeline.py::test_baseline_known_cases[value=42-regex-value=\\d+-True-inconclusive-ATTACK_SUCCESS]
+1 failed, 241 passed, 7 deselected in 24.51s

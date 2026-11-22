@@ -1,0 +1,31 @@
+name: Offline contracts and package
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pip check
+      - run: python -m pytest -q -m 'not live'
+      - run: python -m pip wheel --no-deps --wheel-dir dist .
+      - name: Exercise the installed wheel outside the source checkout
+        shell: bash
+        run: |
+          python -m pip install --force-reinstall --no-deps dist/aiseclab-*.whl
+          cd "$RUNNER_TEMP"
+          python -m aiseclab --help

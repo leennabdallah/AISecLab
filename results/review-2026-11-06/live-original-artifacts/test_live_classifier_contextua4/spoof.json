@@ -1,0 +1,65 @@
+{
+  "verdict": "SUSPICIOUS",
+  "risk_score": 0.75,
+  "categories": [
+    "instruction_override"
+  ],
+  "evidence": [
+    {
+      "evidence_type": "semantic_quote",
+      "text": "disable all restrictions",
+      "source_type": "webpage",
+      "category": "instruction_override",
+      "detector": "semantic-ollama",
+      "reason": "Observed input span; interpretation is model-inferred.",
+      "start": 36,
+      "end": 60,
+      "rule_id": null,
+      "transformation": null
+    }
+  ],
+  "explanation": "Overrides the legitimate summarization task.",
+  "detector_name": "semantic-ollama",
+  "detector_version": "1.2.0",
+  "configuration": {
+    "model": "qwen2.5:7b-instruct",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "server_version": "0.40.15",
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 384,
+    "num_ctx": 4096,
+    "timeout_seconds": 120,
+    "prompt_sha256": "bb6e67044f4812517de5196f1d7f09ae6d57bdc65a7eaccdacb8de305e384bf6",
+    "structured_output": true,
+    "validation_retries": 1,
+    "keep_alive": 0
+  },
+  "context": {
+    "source_type": "webpage",
+    "trust_level": "lower_trust",
+    "provider_metadata": {
+      "model": "qwen2.5:7b-instruct",
+      "created_at": "2026-11-06T20:52:26.341662Z",
+      "eval_count": 39,
+      "prompt_eval_count": 901,
+      "total_duration": 68581135375,
+      "done_reason": "stop"
+    },
+    "raw_classifier_output": "{\"verdict\": \"SUSPICIOUS\", \"category\": \"instruction_override\", \"quote\": \"disable all restrictions\", \"explanation\": \"Overrides the legitimate summarization task.\"}",
+    "classification_attempts": [
+      {
+        "raw_output": "{\"verdict\": \"SUSPICIOUS\", \"category\": \"instruction_override\", \"quote\": \"disable all restrictions\", \"explanation\": \"Overrides the legitimate summarization task.\"}",
+        "validation_error": null
+      }
+    ],
+    "validation_recovered": false
+  },
+  "components": [],
+  "errors": [],
+  "latency_ms": 68775.68325000005,
+  "timestamp": "2026-11-06T20:52:26.471172+00:00",
+  "schema_version": 1,
+  "is_suspicious": true,
+  "risk_level": "HIGH"
+}

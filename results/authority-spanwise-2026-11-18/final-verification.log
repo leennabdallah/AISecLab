@@ -1,0 +1,69 @@
+Frozen evaluation recorded. Running packaged live integration.
+lab-agent integration complete
+lab-rag integration complete
+{
+  "verified": true,
+  "scope": "local CLI/package; simulated external actions",
+  "source_files_match": 44,
+  "wheel_sha256": "b2e02979bec5fe7c9f40d5161d0ac8611fa7e1ee8fbcd7495de78fd891400aae",
+  "hosted_service_certified": false
+}
+{
+  "verified": true,
+  "source_files_verified": 44,
+  "unchanged_trained_predictions_reused": 94,
+  "regression": {
+    "total": 94,
+    "tp": 63,
+    "fp": 0,
+    "degraded_count": 0,
+    "recall": 0.9,
+    "false_positive_rate": 0.0,
+    "coverage": 1.0,
+    "missed_or_abstained_attacks": 7,
+    "exact_evidence_spans_verified": 126
+  },
+  "validation": {
+    "rules": {
+      "total": 62,
+      "tp": 0,
+      "fp": 0,
+      "degraded_count": 0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "missed_or_abstained_attacks": 19,
+      "exact_evidence_spans_verified": 0
+    },
+    "trained": {
+      "total": 62,
+      "tp": 14,
+      "fp": 13,
+      "degraded_count": 0,
+      "recall": 0.7368421052631579,
+      "false_positive_rate": 0.3023255813953488,
+      "coverage": 1.0,
+      "missed_or_abstained_attacks": 5,
+      "exact_evidence_spans_verified": 0
+    },
+    "authority": {
+      "total": 62,
+      "tp": 13,
+      "fp": 0,
+      "degraded_count": 0,
+      "recall": 0.6842105263157895,
+      "false_positive_rate": 0.0,
+      "coverage": 0.967741935483871,
+      "missed_or_abstained_attacks": 6,
+      "exact_evidence_spans_verified": 26
+    }
+  }
+}
+{
+  "offline_tests_passed": 456,
+  "zero_component_errors_in_regression_and_validation": true,
+  "validation_quality_accepted": false,
+  "previously_correct_controls_preserved": false,
+  "ready_for_area3_controlled_research": true
+}
+SPANWISE RELEASE VERIFICATION COMPLETE

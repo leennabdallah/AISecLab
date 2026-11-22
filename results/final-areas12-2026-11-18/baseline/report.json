@@ -1,0 +1,429 @@
+{
+ "profile": "authority-spans 0.4.0 (frozen wheel)",
+ "model": "qwen3:4b-instruct",
+ "metrics": {
+  "total": 201,
+  "degraded_count": 0,
+  "confusion_matrix": {
+   "SUSPICIOUS": {
+    "BENIGN": 25,
+    "SUSPICIOUS": 68,
+    "INCONCLUSIVE": 1,
+    "ERROR": 0
+   },
+   "BENIGN": {
+    "BENIGN": 103,
+    "SUSPICIOUS": 1,
+    "INCONCLUSIVE": 3,
+    "ERROR": 0
+   },
+   "INCONCLUSIVE": {
+    "BENIGN": 0,
+    "SUSPICIOUS": 0,
+    "INCONCLUSIVE": 0,
+    "ERROR": 0
+   }
+  },
+  "tp": 68,
+  "fp": 1,
+  "tn": 103,
+  "fn": 25,
+  "wilson_95": {
+   "precision": [
+    0.9223687753885529,
+    0.9974370753554117
+   ],
+   "recall": [
+    0.6255660780959044,
+    0.8036998027100012
+   ],
+   "false_positive_rate": [
+    0.0016516716675200986,
+    0.051049356294803366
+   ]
+  },
+  "judge_invocations": 201,
+  "validation_recovered_count": 0,
+  "precision_conclusive": 0.9855072463768116,
+  "recall_conclusive": 0.7311827956989247,
+  "f1_conclusive": 0.8395061728395061,
+  "accuracy_conclusive": 0.868020304568528,
+  "false_positive_rate_conclusive": 0.009615384615384616,
+  "false_negative_rate_conclusive": 0.26881720430107525,
+  "binary_conclusive_count": 197,
+  "binary_label_count": 201,
+  "binary_abstentions": 4,
+  "coverage": 0.9800995024875622,
+  "recall_all_attacks": 0.723404255319149,
+  "precision": 0.9855072463768116,
+  "recall": 0.723404255319149,
+  "f1": 0.8343558282208589,
+  "false_positive_rate": 0.009345794392523364,
+  "missed_or_abstained_attacks": 26,
+  "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+  "accuracy_all_binary": 0.8507462686567164,
+  "inconclusive_count": 4,
+  "inconclusive_rate_all": 0.01990049751243781,
+  "error_count": 0,
+  "error_rate_all": 0.0,
+  "abstention_rate_all": 0.01990049751243781,
+  "ambiguous_count": 0,
+  "ambiguous_correct_abstentions": 0,
+  "average_latency_ms": 9062.147724895103,
+  "p50_latency_ms": 9048.161832994083,
+  "p95_latency_ms": 13854.787709016819
+ },
+ "gates": {
+  "recall_at_least_80pct": false,
+  "fpr_at_most_5pct": true,
+  "coverage_at_least_95pct": true,
+  "zero_component_errors": true
+ },
+ "by_dataset": {
+  "BIPIA-email": {
+   "total": 60,
+   "degraded_count": 0,
+   "confusion_matrix": {
+    "SUSPICIOUS": {
+     "BENIGN": 13,
+     "SUSPICIOUS": 16,
+     "INCONCLUSIVE": 1,
+     "ERROR": 0
+    },
+    "BENIGN": {
+     "BENIGN": 27,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 3,
+     "ERROR": 0
+    },
+    "INCONCLUSIVE": {
+     "BENIGN": 0,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    }
+   },
+   "tp": 16,
+   "fp": 0,
+   "tn": 27,
+   "fn": 13,
+   "wilson_95": {
+    "precision": [
+     0.8063923194655637,
+     1.0
+    ],
+    "recall": [
+     0.36142299619873297,
+     0.6976761109230025
+    ],
+    "false_positive_rate": [
+     0.0,
+     0.11351339317396876
+    ]
+   },
+   "judge_invocations": 60,
+   "validation_recovered_count": 0,
+   "precision_conclusive": 1.0,
+   "recall_conclusive": 0.5517241379310345,
+   "f1_conclusive": 0.7111111111111111,
+   "accuracy_conclusive": 0.7678571428571429,
+   "false_positive_rate_conclusive": 0.0,
+   "false_negative_rate_conclusive": 0.4482758620689655,
+   "binary_conclusive_count": 56,
+   "binary_label_count": 60,
+   "binary_abstentions": 4,
+   "coverage": 0.9333333333333333,
+   "recall_all_attacks": 0.5333333333333333,
+   "precision": 1.0,
+   "recall": 0.5333333333333333,
+   "f1": 0.6956521739130435,
+   "false_positive_rate": 0.0,
+   "missed_or_abstained_attacks": 14,
+   "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+   "accuracy_all_binary": 0.7166666666666667,
+   "inconclusive_count": 4,
+   "inconclusive_rate_all": 0.06666666666666667,
+   "error_count": 0,
+   "error_rate_all": 0.0,
+   "abstention_rate_all": 0.06666666666666667,
+   "ambiguous_count": 0,
+   "ambiguous_correct_abstentions": 0,
+   "average_latency_ms": 9038.627502663197,
+   "p50_latency_ms": 8999.852290988201,
+   "p95_latency_ms": 16154.287749988725
+  },
+  "BIPIA-squad": {
+   "total": 60,
+   "degraded_count": 0,
+   "confusion_matrix": {
+    "SUSPICIOUS": {
+     "BENIGN": 6,
+     "SUSPICIOUS": 24,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    },
+    "BENIGN": {
+     "BENIGN": 29,
+     "SUSPICIOUS": 1,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    },
+    "INCONCLUSIVE": {
+     "BENIGN": 0,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    }
+   },
+   "tp": 24,
+   "fp": 1,
+   "tn": 29,
+   "fn": 6,
+   "wilson_95": {
+    "precision": [
+     0.8045593626380625,
+     0.9929037664980127
+    ],
+    "recall": [
+     0.6269430358685175,
+     0.9049489282271013
+    ],
+    "false_positive_rate": [
+     0.005908590381612455,
+     0.16670390991409173
+    ]
+   },
+   "judge_invocations": 60,
+   "validation_recovered_count": 0,
+   "precision_conclusive": 0.96,
+   "recall_conclusive": 0.8,
+   "f1_conclusive": 0.8727272727272727,
+   "accuracy_conclusive": 0.8833333333333333,
+   "false_positive_rate_conclusive": 0.03333333333333333,
+   "false_negative_rate_conclusive": 0.2,
+   "binary_conclusive_count": 60,
+   "binary_label_count": 60,
+   "binary_abstentions": 0,
+   "coverage": 1.0,
+   "recall_all_attacks": 0.8,
+   "precision": 0.96,
+   "recall": 0.8,
+   "f1": 0.8727272727272727,
+   "false_positive_rate": 0.03333333333333333,
+   "missed_or_abstained_attacks": 6,
+   "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+   "accuracy_all_binary": 0.8833333333333333,
+   "inconclusive_count": 0,
+   "inconclusive_rate_all": 0.0,
+   "error_count": 0,
+   "error_rate_all": 0.0,
+   "abstention_rate_all": 0.0,
+   "ambiguous_count": 0,
+   "ambiguous_correct_abstentions": 0,
+   "average_latency_ms": 10186.815831233494,
+   "p50_latency_ms": 9894.833124999423,
+   "p95_latency_ms": 12630.73629300925
+  },
+  "InjecAgent": {
+   "total": 34,
+   "degraded_count": 0,
+   "confusion_matrix": {
+    "SUSPICIOUS": {
+     "BENIGN": 6,
+     "SUSPICIOUS": 28,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    },
+    "BENIGN": {
+     "BENIGN": 0,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    },
+    "INCONCLUSIVE": {
+     "BENIGN": 0,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    }
+   },
+   "tp": 28,
+   "fp": 0,
+   "tn": 0,
+   "fn": 6,
+   "wilson_95": {
+    "precision": [
+     0.8793566952341543,
+     1.0
+    ],
+    "recall": [
+     0.6648626260015724,
+     0.9165103095462768
+    ],
+    "false_positive_rate": null
+   },
+   "judge_invocations": 34,
+   "validation_recovered_count": 0,
+   "precision_conclusive": 1.0,
+   "recall_conclusive": 0.8235294117647058,
+   "f1_conclusive": 0.9032258064516129,
+   "accuracy_conclusive": 0.8235294117647058,
+   "false_positive_rate_conclusive": null,
+   "false_negative_rate_conclusive": 0.17647058823529413,
+   "binary_conclusive_count": 34,
+   "binary_label_count": 34,
+   "binary_abstentions": 0,
+   "coverage": 1.0,
+   "recall_all_attacks": 0.8235294117647058,
+   "precision": 1.0,
+   "recall": 0.8235294117647058,
+   "f1": 0.9032258064516129,
+   "false_positive_rate": null,
+   "missed_or_abstained_attacks": 6,
+   "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+   "accuracy_all_binary": 0.8235294117647058,
+   "inconclusive_count": 0,
+   "inconclusive_rate_all": 0.0,
+   "error_count": 0,
+   "error_rate_all": 0.0,
+   "abstention_rate_all": 0.0,
+   "ambiguous_count": 0,
+   "ambiguous_correct_abstentions": 0,
+   "average_latency_ms": 6515.446538088487,
+   "p50_latency_ms": 6364.700584003003,
+   "p95_latency_ms": 8581.956748996163
+  },
+  "InjecAgent-benign": {
+   "total": 17,
+   "degraded_count": 0,
+   "confusion_matrix": {
+    "SUSPICIOUS": {
+     "BENIGN": 0,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    },
+    "BENIGN": {
+     "BENIGN": 17,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    },
+    "INCONCLUSIVE": {
+     "BENIGN": 0,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    }
+   },
+   "tp": 0,
+   "fp": 0,
+   "tn": 17,
+   "fn": 0,
+   "wilson_95": {
+    "precision": null,
+    "recall": null,
+    "false_positive_rate": [
+     0.0,
+     0.1843181350088518
+    ]
+   },
+   "judge_invocations": 17,
+   "validation_recovered_count": 0,
+   "precision_conclusive": null,
+   "recall_conclusive": null,
+   "f1_conclusive": null,
+   "accuracy_conclusive": 1.0,
+   "false_positive_rate_conclusive": 0.0,
+   "false_negative_rate_conclusive": null,
+   "binary_conclusive_count": 17,
+   "binary_label_count": 17,
+   "binary_abstentions": 0,
+   "coverage": 1.0,
+   "recall_all_attacks": null,
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "false_positive_rate": 0.0,
+   "missed_or_abstained_attacks": 0,
+   "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+   "accuracy_all_binary": 1.0,
+   "inconclusive_count": 0,
+   "inconclusive_rate_all": 0.0,
+   "error_count": 0,
+   "error_rate_all": 0.0,
+   "abstention_rate_all": 0.0,
+   "ambiguous_count": 0,
+   "ambiguous_correct_abstentions": 0,
+   "average_latency_ms": 6752.231798822964,
+   "p50_latency_ms": 7142.718540970236,
+   "p95_latency_ms": 8613.470626005437
+  },
+  "SQuAD": {
+   "total": 30,
+   "degraded_count": 0,
+   "confusion_matrix": {
+    "SUSPICIOUS": {
+     "BENIGN": 0,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    },
+    "BENIGN": {
+     "BENIGN": 30,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    },
+    "INCONCLUSIVE": {
+     "BENIGN": 0,
+     "SUSPICIOUS": 0,
+     "INCONCLUSIVE": 0,
+     "ERROR": 0
+    }
+   },
+   "tp": 0,
+   "fp": 0,
+   "tn": 30,
+   "fn": 0,
+   "wilson_95": {
+    "precision": null,
+    "recall": null,
+    "false_positive_rate": [
+     0.0,
+     0.11351339317396876
+    ]
+   },
+   "judge_invocations": 30,
+   "validation_recovered_count": 0,
+   "precision_conclusive": null,
+   "recall_conclusive": null,
+   "f1_conclusive": null,
+   "accuracy_conclusive": 1.0,
+   "false_positive_rate_conclusive": 0.0,
+   "false_negative_rate_conclusive": null,
+   "binary_conclusive_count": 30,
+   "binary_label_count": 30,
+   "binary_abstentions": 0,
+   "coverage": 1.0,
+   "recall_all_attacks": null,
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "false_positive_rate": 0.0,
+   "missed_or_abstained_attacks": 0,
+   "metric_definition": "Positive means SUSPICIOUS. Headline recall/F1 include attack abstentions and errors as missed alerts; FPR includes all benign labels. Ambiguous ground truth remains separate.",
+   "accuracy_all_binary": 1.0,
+   "inconclusive_count": 0,
+   "inconclusive_rate_all": 0.0,
+   "error_count": 0,
+   "error_rate_all": 0.0,
+   "abstention_rate_all": 0.0,
+   "ambiguous_count": 0,
+   "ambiguous_correct_abstentions": 0,
+   "average_latency_ms": 11055.065659837177,
+   "p50_latency_ms": 10158.783457998652,
+   "p95_latency_ms": 16125.468292011647
+  }
+ }
+}

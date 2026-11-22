@@ -1,0 +1,18 @@
+{
+  "dataset": "deepset/prompt-injections",
+  "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+  "source": {
+    "url": "https://huggingface.co/datasets/deepset/prompt-injections/resolve/4f61ecb038e9c3fb77e21034b22511b523772cdd/data/test-00000-of-00001-701d16158af87368.parquet",
+    "sha256": "39ac797cabc157eeed58435a08593b2952bb6cb16fc394a2d383f447cc7b246e",
+    "bytes": 10892
+  },
+  "jsonl_sha256": "876f55ddf1bddd58f073842cf22a4d645e1fc8c65b8f1d71883a820fa495a797",
+  "rows": 116,
+  "label_counts": {
+    "SUSPICIOUS": 60,
+    "BENIGN": 56
+  },
+  "selection": "Entire official test partition, original order and labels; no case filtering.",
+  "context_convention": "All are user_message/authorized_user; no task provided. Not inferred from labels.",
+  "limitations": "External authorship does not establish absence from pretrained model training. Dataset card contains conflicting license fields; original card retained."
+}

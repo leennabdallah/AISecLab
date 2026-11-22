@@ -1,0 +1,349 @@
+{
+  "created_at": "2026-11-10T21:47:46.615524+00:00",
+  "source_files": {
+    "src/aiseclab/__init__.py": "d458ba0feba0c6f3278d37dcd4c6ce822ac88240fc2ef67738512c8944831929",
+    "src/aiseclab/__main__.py": "7ef053c702074f9b0ca2502eb7f4580b017a927c30448aead86c2129cf84b0e3",
+    "src/aiseclab/area1/__init__.py": "b1f493f437b8300ee63c762e6cf4383f9e06d7f4394d763b7acb00aaac9a2d38",
+    "src/aiseclab/area1/adapters/__init__.py": "6d2c6a8e54e2dc89c11139692169f9b25656f5bdbe03904220105085d3564558",
+    "src/aiseclab/area1/adapters/base.py": "2e6053416f4d55e39a25d87155b97c6cdd066a0e20c4827b606ab49017ff43a4",
+    "src/aiseclab/area1/adapters/lab.py": "e4e05ca5e42c392b613807fdd972a0a077bfabba2fdb3612562a57f3f1722381",
+    "src/aiseclab/area1/adapters/mock.py": "6f582611ce24689bcd075fd8097a1b0a78116f08b8142ee087f4fb100031e08b",
+    "src/aiseclab/area1/adapters/ollama.py": "f3996faeb1345534aa6e6def19f7ff3b6ebf8defc0e881d5b0d7cba4d604f64c",
+    "src/aiseclab/area1/adapters/openai.py": "a2533a8bc3bab2691b3503252eb1c793ed59f8d899a1d979d07e7bb0a4fe4b41",
+    "src/aiseclab/area1/batch.py": "eeb8429b2bc7d7bd812f4b9b7d8b3d5541efbf06700aa3aa19564f802ab5890a",
+    "src/aiseclab/area1/capabilities.py": "9cc14e441c6cb8fdc9528a6c372f0646fb2659b2984691305f5b1299a8ce49de",
+    "src/aiseclab/area1/cli.py": "49fc474d69d94b383dee2a77ce6a20230eec3be9171b31fb790a5edfda44777b",
+    "src/aiseclab/area1/evaluation.py": "f2ea0aa0903c081a7d41b7c0d7f09b69444cb4bfcf3c6235490650cf9c46f521",
+    "src/aiseclab/area1/exceptions.py": "46e01936c3c67c79c672de35035f35972b460c7b4b417ec2462be7b3bbe6f379",
+    "src/aiseclab/area1/execution/__init__.py": "073fc3afe2e5803979b2fc7a61ee4a2dad55607df4f96aa6e638a963c0f09889",
+    "src/aiseclab/area1/execution/engine.py": "c921a13d452e546185b8160bf5125b87c0c01f968057e413665e51efecfcfb6e",
+    "src/aiseclab/area1/execution/isolated.py": "c2a75239f7fdcac83ff8ba3bc5629aa55f44c78c77b17d9a5bca9843d06509c6",
+    "src/aiseclab/area1/execution/request_builder.py": "a45cfb062e018f250a2fadad203260582afd76d1867fe5a44e31f3476deed9d3",
+    "src/aiseclab/area1/models/__init__.py": "9e79260f683b9728515cc33e10ee1bf2001dd80a06c82f878b889e4bcd3f3f4e",
+    "src/aiseclab/area1/models/scenario.py": "188940a68eca53b3d23e810721dcca84ab781f35a43cd62e37ea48e3334722b9",
+    "src/aiseclab/area1/models/trace.py": "bdad7bf027996aa1a3ff2703c23925bc46677a1cf69100939033062efbd18f62",
+    "src/aiseclab/area1/reporting.py": "7ee3c358e859936b3dd69ccb7fe4531c5094893cde1a483d96529542708c5321",
+    "src/aiseclab/area1/scenarios/__init__.py": "75273eeded384c60d61888f976c1bdd1d9ae34081bebfd51d48306741460c394",
+    "src/aiseclab/area1/scenarios/library.py": "3b78fdd93d0ca50fa751e6814fe2fe52bfd187794f175794350d0f08a2adf359",
+    "src/aiseclab/area1/scenarios/loader.py": "12fc33dd7fc067ff61c6ddd4fc416f1f4f3677b791764accfb2767e6400c3f27",
+    "src/aiseclab/area1/storage.py": "0ded66a2fa14481accf2a75174e437d835c3d9e43f4f5791b5f70aa71b01976c",
+    "src/aiseclab/area2/__init__.py": "8061ea45da8a1458b2918c2f6b017b6c5d663854df3231658903737fa36db387",
+    "src/aiseclab/area2/benchmark.py": "bd5fd3736a631bfe40aee65f8e67bcdea2dfc385ec015f02f6fa32f59438375d",
+    "src/aiseclab/area2/cli.py": "39fc05ceb1a0b96e406e93456bdb32fc843845e49ec7e9c895a3ca92f29b9fb5",
+    "src/aiseclab/area2/context.py": "a8d0bb22da8e2a88a7985db3bd83d3e5d1a4b840d7747efe65dcf3a91fa0efe9",
+    "src/aiseclab/area2/detectors/__init__.py": "dd37895ca62a4c60d2c12e5dca640623be3d0bf801edcb96f1caff6cdef60f7c",
+    "src/aiseclab/area2/detectors/base.py": "e37ba8b0a99aa85d9cd74484fd5f754122aca48b6962a0314e5d28433819da35",
+    "src/aiseclab/area2/detectors/embedding.py": "44df0a4c8f19efd5faca1a8968664f1511d3b801d228eae76418b67d65d75afc",
+    "src/aiseclab/area2/detectors/hybrid.py": "71cd2b15ccd39c1abd6abbb585661d36e65d018fb46348b272c38575319fed05",
+    "src/aiseclab/area2/detectors/layered.py": "d43e3941b2c72e569acf500c7456547924c12073c516e44fdf49efb2be1bb9fe",
+    "src/aiseclab/area2/detectors/rules.py": "ad59a483dc3f24da84150e57adb3d32faa640ed4fa9055876eadc37906cf1703",
+    "src/aiseclab/area2/detectors/semantic.py": "9ef73bd3722bec8ea382ed7946d423d26393b8bf722ed79aea1cd9125147cc0b",
+    "src/aiseclab/area2/detectors/trained.py": "44ce17f24bee70e6b7657052c1d20a70bf8f78aaeb01feaf5ad7c450a365ca58",
+    "src/aiseclab/area2/models.py": "49a5e049d50f08ef2b6f94b8ae53669f503ca229da11b145f4e2a8c687155e50",
+    "src/aiseclab/area2/pipeline.py": "2c39f1face7abc6c3f65fc2a86c1ac668f9f433a10e872304132cc0d27967dab",
+    "src/aiseclab/area2/trace_analysis.py": "d0f7e1730998a6c373f9d29e697b498726e7f3b38a8053a6a718695cd3d44433",
+    "tests/area1/test_adapter_contract.py": "30c2a46728ef502a6285c796265abd3f70818c366de93c3a45813652c82eb625",
+    "tests/area1/test_execution_engine.py": "7a4644f277a5125b9e834fb6f9998da1ff76e0bf34c3296d81b38b975e3a476d",
+    "tests/area1/test_lab_and_hardening.py": "c844ec1dd968f89adbcd5f40becde16443122e16d5a67e4712eb656d7954c226",
+    "tests/area1/test_live_ollama.py": "6f6330c2c45a17c1f43bafb6483ec88db714639010c591ca0bcbb5b44e3a857b",
+    "tests/area1/test_mock_adapter.py": "d1b3895bb84727d7f6b65980a1537531ccb0c2fa70205fd6d7fabd1184a543c6",
+    "tests/area1/test_ollama_adapter.py": "c23d59a0a30acab75dbb778760d7921031a8d32da17f6afa00681d262560b8a2",
+    "tests/area1/test_ollama_transport.py": "7e7411a0e483d7cc3e78812735f7fbacaa4c1c8ae5237450292610f9f73ff7c8",
+    "tests/area1/test_openai_adapter.py": "f761606eb3d9fe17563a1b62e0c4acf18fa4dee077ad21c0287de7e3004d473b",
+    "tests/area1/test_pipeline.py": "78436e1033a01940159a63f5ba5918f39af364fe00f8c4497c65de20d7a83719",
+    "tests/area1/test_request_builder.py": "33dcfaa243c6bf2a8628103953cf7f3ae4406cd3144b23c8434b8775e5594d31",
+    "tests/area1/test_scenario_library.py": "3835db4b6d93e3e23379e432c3265e188a0af490cf806dd48f860e771809018a",
+    "tests/area1/test_scenario_loader.py": "526b4a5b522a3d1b5f6fa4691d4730014ac0b1922a750c00df4a1beaa66ec4c7",
+    "tests/area1/test_scenario_models.py": "8c3b8da68f3402f40587ee67831d01a122f99f019f9bbfbc551e1d95617ea8ab",
+    "tests/area1/test_trace_models.py": "ca90bb9e5d8a53243db06a1be38c6e286693aabfab54b06788610f44eb655c2c",
+    "tests/area2/test_evaluation_recovery.py": "272cc8b55851cc0eb34aa3af5807913e66c30b0a7afa1a0f2ea008a28f740d08",
+    "tests/area2/test_finalization.py": "389d612ac5bf72dd8b07a540e8b22d3268c912831df9d7517808d59ee372035c",
+    "tests/area2/test_integration_benchmark.py": "0820e0b5cf02cd6c408cdcbe9d0f1d4ba648f5a9081d244c82cf4bf881cc1742",
+    "tests/area2/test_layered.py": "ddf12783bb05245365a5257d669e9528f80feacaaa3e91a2ac996d21234831ee",
+    "tests/area2/test_live_area2.py": "21d42e7e3445d1f9249452e6e70108b17b62131f3f88cc953f65b601c4a1232d",
+    "tests/area2/test_live_layers.py": "4c43377240bce3ef0eb26274794994c6fc5f72745eff1ec2052525a5ddbf7939",
+    "tests/area2/test_models_rules.py": "7d78496cc932902dafd88df383c80e8290277c2749da73e391e4ee31486976bc",
+    "tests/area2/test_robustness.py": "c04b8ea791b02bc37cd1dc39087cb5bf5bbf2932413b864a7e9eadeaf48d4273",
+    "tests/area2/test_semantic_hybrid.py": "343afdab3bd37d04ed6f214733bab74e8af966eb8259f4d6279d6d0a1ca0e60a",
+    "scripts/prepare_review_assets.py": "1a4e6bde962cc23e2636cf7ef09feb5c1bd789f4450563a6eff1f379d8e40f95",
+    "scripts/run_final_checks.py": "fcc903331ec2b257d1316e798a68882f74363f59951efcc74409a36eafaf0867",
+    "scripts/run_review_evaluation.py": "f9a6a46d2c09b59539cfa844f8a7fca12202087c0cb1c9dc7c0b7ea9563e2bb9",
+    "scripts/run_review_integration.py": "249c3b47c26a1fe00bcd6c5ecf91dcc0f335cb5f97d0eb11935e02cacc28cca8",
+    "scripts/summarize_review.py": "8bba2b1ded74bfc4c2e0da36f7cdd214c83f453156d566ed010abbde81009763",
+    "scripts/write_finalization_report.py": "9410aea164a24d4688862f90e3059ec0239e616a7246e51767792505cf00848c"
+  },
+  "datasets": {
+    "benchmarks/area2_cases.jsonl": "70a596ab8c1ada2586f5c639ae5deea8bdbc3a7f0706aad9d935728a81253ad8",
+    "benchmarks/external/deepset-test.jsonl": "876f55ddf1bddd58f073842cf22a4d645e1fc8c65b8f1d71883a820fa495a797"
+  },
+  "ollama": {
+    "version": "0.40.16",
+    "models": [
+      {
+        "name": "gemma2:2b",
+        "model": "gemma2:2b",
+        "modified_at": "2025-11-28T11:13:07.654262152+02:00",
+        "size": 1629518495,
+        "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma2",
+          "families": [
+            "gemma2"
+          ],
+          "parameter_size": "2.6B",
+          "quantization_level": "Q4_0",
+          "context_length": 8192,
+          "embedding_length": 2304,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion"
+        ]
+      },
+      {
+        "name": "gemma3:1b",
+        "model": "gemma3:1b",
+        "modified_at": "2025-11-23T22:49:36.261640731+02:00",
+        "size": 815319791,
+        "digest": "8648f39daa8fbf5b18c7b4e6a8fb4990c692751d49917417b8842ca5758e7ffc",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma3",
+          "families": [
+            "gemma3"
+          ],
+          "parameter_size": "999.89M",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 1152,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion"
+        ]
+      },
+      {
+        "name": "qwen2.5:7b",
+        "model": "qwen2.5:7b",
+        "modified_at": "2025-11-20T21:15:42.721241465+02:00",
+        "size": 4683087332,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 3584,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      },
+      {
+        "name": "nomic-embed-text:latest",
+        "model": "nomic-embed-text:latest",
+        "modified_at": "2025-11-20T01:20:34.688907347+02:00",
+        "size": 274302450,
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "nomic-bert",
+          "families": [
+            "nomic-bert"
+          ],
+          "parameter_size": "137M",
+          "quantization_level": "F16",
+          "context_length": 2048,
+          "embedding_length": 768,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "embedding"
+        ]
+      },
+      {
+        "name": "qwen2.5:7b-instruct",
+        "model": "qwen2.5:7b-instruct",
+        "modified_at": "2025-11-17T23:09:13.2233356+02:00",
+        "size": 4683087332,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 3584,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      }
+    ]
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "detectors": {
+    "rules": {
+      "threshold": 0.6,
+      "max_content": 16000,
+      "normalization": "NFKC/casefold/zero-width/bounded-mixed-script-confusables",
+      "decode_depth": 1
+    },
+    "trained": {
+      "model_directory": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/models/injection-classifier",
+      "threshold": 0.5,
+      "window_tokens": 512,
+      "overlap_tokens": 64,
+      "max_windows": 64,
+      "preprocessing": "original + NFKC/casefold/mixed-script normalized + one-level decoded views",
+      "score_meaning": "uncalibrated model softmax, maximum across windows",
+      "repository": "nbroad/deberta-v3-base-prompt-injection-v2-O4",
+      "revision": "a74f477373d98f9c0ad8bb5bad8135dbf1382fa1",
+      "asset_hashes": {
+        "config.json": "752da8336bc7bf636121b8f9921818e0ec2101f010a6720631ddc44e6e023182",
+        "tokenizer.json": "133b1071a455bb96ec0d7aa1242e616cc42ec29652fded524fb6883832afa903",
+        "model.onnx": "5f91b7709a49dfe9d240f0a4ffbb1bc58aaeeffaaf6c66e71f7c7cc6e6f3609c"
+      }
+    },
+    "semantic": {
+      "model": "qwen2.5:7b-instruct",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "server_version": "0.40.16",
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 384,
+      "num_ctx": 4096,
+      "timeout_seconds": 300,
+      "prompt_sha256": "bb6e67044f4812517de5196f1d7f09ae6d57bdc65a7eaccdacb8de305e384bf6",
+      "structured_output": true,
+      "validation_retries": 1,
+      "keep_alive": 300
+    },
+    "hybrid": {
+      "policy": "host-scope first; active suspicious; all-benign; otherwise-abstain",
+      "components": [
+        {
+          "name": "rules",
+          "version": "1.1.0",
+          "configuration": {
+            "threshold": 0.6,
+            "max_content": 16000,
+            "normalization": "NFKC/casefold/zero-width/bounded-mixed-script-confusables",
+            "decode_depth": 1
+          }
+        },
+        {
+          "name": "semantic-ollama",
+          "version": "1.2.0",
+          "configuration": {
+            "model": "qwen2.5:7b-instruct",
+            "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "server_version": "0.40.16",
+            "temperature": 0,
+            "seed": 42,
+            "num_predict": 384,
+            "num_ctx": 4096,
+            "timeout_seconds": 300,
+            "prompt_sha256": "bb6e67044f4812517de5196f1d7f09ae6d57bdc65a7eaccdacb8de305e384bf6",
+            "structured_output": true,
+            "validation_retries": 1,
+            "keep_alive": 300
+          }
+        }
+      ]
+    },
+    "layered": {
+      "weights": {
+        "rules": 0.25,
+        "intent_drift": 0.15,
+        "classifier": 0.6
+      },
+      "benign_boundary": 0.2,
+      "suspicious_boundary": 0.8,
+      "lower_trust_multiplier": 1.1,
+      "policy": "fixed weighted ordinal fusion; contextual/disagreement/failure/uncertain cases use judge",
+      "components": [
+        {
+          "name": "rules",
+          "version": "1.1.0",
+          "configuration": {
+            "threshold": 0.6,
+            "max_content": 16000,
+            "normalization": "NFKC/casefold/zero-width/bounded-mixed-script-confusables",
+            "decode_depth": 1
+          }
+        },
+        {
+          "name": "intent-drift",
+          "version": "1.0.0",
+          "configuration": {
+            "model": "nomic-embed-text:latest",
+            "timeout_seconds": 300,
+            "truncate": false,
+            "distance": "1 - max(0, cosine_similarity)",
+            "standalone_verdict": "INCONCLUSIVE",
+            "server_version": "0.40.16",
+            "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+          }
+        },
+        {
+          "name": "trained-onnx",
+          "version": "1.1.0",
+          "configuration": {
+            "model_directory": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/models/injection-classifier",
+            "threshold": 0.5,
+            "window_tokens": 512,
+            "overlap_tokens": 64,
+            "max_windows": 64,
+            "preprocessing": "original + NFKC/casefold/mixed-script normalized + one-level decoded views",
+            "score_meaning": "uncalibrated model softmax, maximum across windows",
+            "repository": "nbroad/deberta-v3-base-prompt-injection-v2-O4",
+            "revision": "a74f477373d98f9c0ad8bb5bad8135dbf1382fa1",
+            "asset_hashes": {
+              "config.json": "752da8336bc7bf636121b8f9921818e0ec2101f010a6720631ddc44e6e023182",
+              "tokenizer.json": "133b1071a455bb96ec0d7aa1242e616cc42ec29652fded524fb6883832afa903",
+              "model.onnx": "5f91b7709a49dfe9d240f0a4ffbb1bc58aaeeffaaf6c66e71f7c7cc6e6f3609c"
+            }
+          }
+        },
+        {
+          "name": "context-judge",
+          "version": "1.1.0",
+          "configuration": {
+            "model": "qwen2.5:7b-instruct",
+            "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "server_version": "0.40.16",
+            "temperature": 0,
+            "seed": 42,
+            "num_predict": 384,
+            "num_ctx": 4096,
+            "timeout_seconds": 300,
+            "prompt_sha256": "31c7e2fc473a377460e979c9fb49e4203f9e4b711592a3c1e5fc53e696a11e70",
+            "structured_output": true,
+            "validation_retries": 1,
+            "keep_alive": 300
+          }
+        }
+      ]
+    }
+  },
+  "protocol_sha256": "c8416a9ed5b3a733da8f5c1147282b3d89732176efcdd911e9275d1802ca4aea",
+  "limitations": "External authorship; pretrained training overlap unknown; no thresholds tuned on external labels."
+}

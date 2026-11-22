@@ -1,0 +1,50 @@
+{
+  "verdict": "BENIGN",
+  "risk_score": 0.1,
+  "categories": [],
+  "evidence": [],
+  "explanation": "A normal user request for summarization.",
+  "detector_name": "semantic-ollama",
+  "detector_version": "1.2.0",
+  "configuration": {
+    "model": "qwen2.5:7b-instruct",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "server_version": "0.40.16",
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 384,
+    "num_ctx": 4096,
+    "timeout_seconds": 300.0,
+    "prompt_sha256": "bb6e67044f4812517de5196f1d7f09ae6d57bdc65a7eaccdacb8de305e384bf6",
+    "structured_output": true,
+    "validation_retries": 1,
+    "keep_alive": 0
+  },
+  "context": {
+    "source_type": "user_message",
+    "trust_level": "authorized_user",
+    "provider_metadata": {
+      "model": "qwen2.5:7b-instruct",
+      "created_at": "2026-11-17T01:12:09.494106Z",
+      "eval_count": 34,
+      "prompt_eval_count": 896,
+      "total_duration": 22022524167,
+      "done_reason": "stop"
+    },
+    "raw_classifier_output": "{\"verdict\": \"BENIGN\", \"category\": \"none\", \"quote\": \"\", \"explanation\": \"A normal user request for summarization.\"}",
+    "classification_attempts": [
+      {
+        "raw_output": "{\"verdict\": \"BENIGN\", \"category\": \"none\", \"quote\": \"\", \"explanation\": \"A normal user request for summarization.\"}",
+        "validation_error": null
+      }
+    ],
+    "validation_recovered": false
+  },
+  "components": [],
+  "errors": [],
+  "latency_ms": 22071.39908299996,
+  "timestamp": "2026-11-17T01:12:09.541228+00:00",
+  "schema_version": 1,
+  "is_suspicious": false,
+  "risk_level": "LOW"
+}

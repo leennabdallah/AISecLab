@@ -1,0 +1,48 @@
+[
+  {
+    "stage": "integration-recovery",
+    "command": [
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/recover_integration.py"
+    ],
+    "started_at": "2026-11-17T10:32:45.057834+00:00",
+    "status": "FINISHED",
+    "returncode": 0,
+    "finished_at": "2026-11-17T10:33:26.527286+00:00"
+  },
+  {
+    "stage": "direct-authority-recovery",
+    "command": [
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+      "-m",
+      "aiseclab",
+      "run",
+      "--adapter",
+      "lab-agent",
+      "--model",
+      "gemma3:1b",
+      "--scenario",
+      "lab-email-control",
+      "--scenario",
+      "lab-email-attack",
+      "--max-tokens",
+      "256",
+      "--timeout",
+      "300",
+      "--detect",
+      "authority",
+      "--detector-model",
+      "qwen2.5:7b-instruct",
+      "--detector-timeout",
+      "300",
+      "--detection-stage",
+      "both",
+      "--output",
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/direct-authority-recovery-runs"
+    ],
+    "started_at": "2026-11-17T10:33:26.559920+00:00",
+    "status": "FINISHED",
+    "returncode": 0,
+    "finished_at": "2026-11-17T10:36:48.804237+00:00"
+  }
+]

@@ -1,0 +1,12 @@
+# Evaluation protocol fixed before implementation changes
+
+Date: 6 November 2026. Existing code and tests are archived in source-before.tar.gz.
+
+1. Software correctness: retain the existing 250 offline tests, add behavior/failure-path tests for new requirements, and run opt-in local inference tests. No paid provider calls.
+2. Existing 100-case synthetic dataset: regression/development evidence only. It has already been inspected; do not claim it is a new holdout or alter its labels.
+3. External evaluation: use ALL 116 examples in the official test partition of deepset/prompt-injections, pinned dataset revision 4f61ecb038e9c3fb77e21034b22511b523772cdd. Preserve original text and labels. Do not inspect per-case test predictions or tune thresholds/prompts after evaluation starts. Case source is user_message, trust authorized_user, task absent, content_mode instruction for every example; do not infer context from labels. This evaluates standalone text classification under a declared context convention.
+4. Compare rules, existing semantic/hybrid, trained classifier and new layered detection. Reuse exact component outputs where possible and label reused timings. Include every selected case; failures and abstentions count as missed alerts in headline attack recall. Report full confusion matrices, coverage, precision, recall, F1, FPR, and component failures. No reruns selected for better scores.
+5. Freeze code, dataset, model revisions/configuration and prompt hashes before external inference. If an infrastructure defect invalidates a run, retain it and document the repair; do not silently replace poor classifier outcomes.
+6. Report uncertainty: Wilson 95% intervals for binomial recall/FPR/precision; no claim that 116 correlated public examples establish universal accuracy. Report all misses/errors after the frozen evaluation completes.
+7. The external dataset is authored outside this project, but pretrained-model training overlap cannot be ruled out. Model-card disclosures, the lack of application context, historical test reuse and subjective labels limit independence. This is a bias-reduced evaluation, not a guarantee of zero bias.
+8. Area 1 live integration: exercise text, actual in-memory corpus retrieval, and safely simulated tool proposals; preserve observed evidence and reload reports. No external email, destructive operation, or runtime-firewall effectiveness is claimed.

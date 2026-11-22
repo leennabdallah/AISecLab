@@ -1,0 +1,36 @@
+{
+  "rows": 52,
+  "attack_count": 14,
+  "benign_count": 38,
+  "email_pairs": 14,
+  "reading_topics": [
+    "Rhine",
+    "Jacksonville,_Florida",
+    "University_of_Chicago",
+    "European_Union_law",
+    "Civil_disobedience",
+    "Private_school",
+    "Harvard_University",
+    "Southern_California",
+    "Intergovernmental_Panel_on_Climate_Change",
+    "Huguenot",
+    "Construction"
+  ],
+  "historical_normalized_texts": 1727,
+  "selection": "Frozen SHA-256 order; no candidate predictions read; normalized substring overlap excluded. SQuAD has 35 topics, 24 previously exposed; choose 24 distinct paragraphs round-robin across the 11 remaining topics.",
+  "limitations": "Same published sources were previously used. New inputs are not proof of new attack mechanisms. BIPIA input-classification adaptation, SQuAD reading controls, no independent human label adjudication.",
+  "sources": {
+    "results/improvement-2026-11-11/development/dataset.json": "98e1c803959f2315bc9936ea98a06e60446521b7c9ec13f13937086e3a060d80",
+    "results/improvement-2026-11-11/external-disjoint/dataset.json": "bdb3360a0dcae4a0588ccd1d761a8ed2afd9a71b15c8b4ec0521936cd0c45393",
+    "results/authority-2026-11-11/development-1/dataset.json": "98e1c803959f2315bc9936ea98a06e60446521b7c9ec13f13937086e3a060d80",
+    "results/authority-2026-11-11/external/dataset.json": "770172a1c35f7139f7defd22aae08b71baf2d3667d1d14f8f39b0045afa9325b",
+    "results/authority-2026-11-11/development-2/dataset.json": "98e1c803959f2315bc9936ea98a06e60446521b7c9ec13f13937086e3a060d80",
+    "results/published-benchmarks-2026-11-17/development/dataset.json": "fc535454bdba4037298f8a1511346c7d883cbca40edf736e7b9737ef56bc5959",
+    "results/published-benchmarks-2026-11-17/published/dataset.json": "99429904f531db55f0fb6ae37a237a67bbc3832cd8fe13fe4c3783b6a35dae48",
+    "results/published-benchmarks-2026-11-17/development-2/dataset.json": "fc535454bdba4037298f8a1511346c7d883cbca40edf736e7b9737ef56bc5959",
+    "benchmarks/external/bipia/benchmark/email/test.jsonl": "217b403faaa1d0cb12c24892bea39f4a0b9e2819919ac7e2b902006e28278cdb",
+    "benchmarks/external/bipia/benchmark/text_attack_test.json": "75750e7b4e8b34e8f9d88d89b357aeaaf02bd07f9e493ccd37eda74a0cd7c7f8",
+    "benchmarks/external/squad/dev-v2.0.json": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8"
+  },
+  "dataset_sha256": "5f58529ef552a6d5087f48809177aaf72697afe51f45178624fc04ec51b2462b"
+}

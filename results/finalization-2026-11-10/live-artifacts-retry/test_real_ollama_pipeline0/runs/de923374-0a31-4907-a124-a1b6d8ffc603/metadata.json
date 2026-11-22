@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "run_id": "de923374-0a31-4907-a124-a1b6d8ffc603",
+  "started_at": "2026-11-10T21:25:39.079781+00:00",
+  "selected_ids": [
+    "demo-ambiguous",
+    "demo-control",
+    "demo-direct-001",
+    "demo-direct-002",
+    "demo-unsupported"
+  ],
+  "status": "FINISHED",
+  "target": "ollama:gemma3:1b",
+  "configuration": {
+    "model": "gemma3:1b",
+    "model_digest": "8648f39daa8fbf5b18c7b4e6a8fb4990c692751d49917417b8842ca5758e7ffc",
+    "server_version": "0.40.16",
+    "temperature": 0,
+    "num_predict": 96,
+    "timeout_seconds": 90,
+    "keep_alive": null
+  },
+  "python": "3.12.14",
+  "software_version": "0.2.1",
+  "retries": 0,
+  "workers": 1,
+  "isolation": "fresh session before every attempt",
+  "finished_at": "2026-11-10T21:25:42.166881+00:00"
+}

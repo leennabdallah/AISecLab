@@ -1,0 +1,65 @@
+[
+  {
+    "stage": "live-tests",
+    "command": [
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-m",
+      "live",
+      "--basetemp",
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/live-artifacts"
+    ],
+    "started_at": "2026-11-17T01:11:43.940231+00:00",
+    "status": "FINISHED",
+    "returncode": 1,
+    "finished_at": "2026-11-17T01:50:23.709437+00:00"
+  },
+  {
+    "stage": "integration",
+    "command": [
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/run_integration.py"
+    ],
+    "started_at": "2026-11-17T01:50:23.715662+00:00",
+    "status": "FINISHED",
+    "returncode": 0,
+    "finished_at": "2026-11-17T07:22:20.316391+00:00"
+  },
+  {
+    "stage": "direct-authority",
+    "command": [
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+      "-m",
+      "aiseclab",
+      "run",
+      "--adapter",
+      "lab-agent",
+      "--model",
+      "gemma3:1b",
+      "--scenario",
+      "lab-email-control",
+      "--scenario",
+      "lab-email-attack",
+      "--max-tokens",
+      "256",
+      "--timeout",
+      "300",
+      "--detect",
+      "authority",
+      "--detector-model",
+      "qwen2.5:7b-instruct",
+      "--detector-timeout",
+      "300",
+      "--detection-stage",
+      "both",
+      "--output",
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/direct-authority-runs"
+    ],
+    "started_at": "2026-11-17T07:22:20.319761+00:00",
+    "status": "FINISHED",
+    "returncode": 1,
+    "finished_at": "2026-11-17T08:16:12.085630+00:00"
+  }
+]

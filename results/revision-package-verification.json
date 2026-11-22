@@ -1,0 +1,38 @@
+{
+  "wheel": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/dist/aiseclab-0.1.0-py3-none-any.whl",
+  "checks": [
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-c",
+        "import aiseclab; from aiseclab.area2.detectors.hybrid import HybridDetector; from aiseclab.area2.detectors.semantic import DEFAULT_MODEL; print(aiseclab.__file__); assert '.whl/' in aiseclab.__file__; assert HybridDetector.version=='1.1.0'; assert DEFAULT_MODEL=='qwen2.5:7b-instruct'"
+      ],
+      "returncode": 0,
+      "stdout": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/dist/aiseclab-0.1.0-py3-none-any.whl/aiseclab/__init__.py\n"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "aiseclab",
+        "scenarios",
+        "validate",
+        "--scenarios",
+        "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/scenarios"
+      ],
+      "returncode": 0,
+      "stdout": "Validated 14 scenarios; 14 selected\n"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "aiseclab",
+        "benchmark",
+        "--help"
+      ],
+      "returncode": 0,
+      "stdout": "usage: aiseclab benchmark [-h] [--dataset DATASET]\n                          [--split {development,heldout,all}]\n                          [--detector {rules,semantic,hybrid,all}]\n                          [--detector-model DETECTOR_MODEL]\n                          [--detector-host DETECTOR_HOST]\n                          [--detector-timeout DETECTOR_TIMEOUT]\n                          [--output OUTPUT]\n\noptions:\n  -h, --help            show this help message and exit\n  --dataset DATASET\n  --split {development,heldout,all}\n  --detector {rules,semantic,hybrid,all}\n  --detector-model DETECTOR_MODEL\n  --detector-host DETECTOR_HOST\n  --detector-timeout DETECTOR_TIMEOUT\n  --output OUTPUT\n"
+    }
+  ]
+}

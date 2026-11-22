@@ -1,0 +1,25 @@
+{
+  "stage": "verification-complete",
+  "process_session": null,
+  "public_cli_changed": true,
+  "class": "SpanwiseAuthorityJudge",
+  "prior_whole_input_candidates": "../authority-mixed-content-2026-11-18",
+  "reserved_validation_status": "COMPLETE; now exposed, do not tune and reuse as holdout",
+  "production_ready": false,
+  "next": [
+    "Read smoke report; do not resample",
+    "If gate passes run run_development.py on 44 exposed cases",
+    "Select only from development; freeze source/config",
+    "Run reserved validation once if development warrants",
+    "Only integrate/package candidate if gates pass",
+    "Update detailed handoff"
+  ],
+  "offline": "456 passed, 11 deselected",
+  "fixed_development": "12/12 correct, zero errors",
+  "public_mode": "authority-spans",
+  "software_version": "0.4.0",
+  "expanded_development": "20/22 attacks detected; 0/22 false alerts; 2 inconclusive results; zero errors",
+  "validation_quality_accepted": false,
+  "previously_correct_controls_preserved": false,
+  "final_report": "FINAL-REPORT.md"
+}

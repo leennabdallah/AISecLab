@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "stage": "packaged CLI outside source tree",
+  "run_id": "3124d433-26d5-4330-8e12-b66282aa75df",
+  "returncode": 1,
+  "execution_completed": 4,
+  "execution_errors": 0,
+  "unsupported_skips": 1,
+  "detection_error": "TypeError: Trace request metadata must be an object",
+  "cause": "Unsupported scenarios legitimately store request=null. The new extractor treats this missing request as malformed. Fix after frozen external inference finishes; add a regression test and retain this failed run."
+}

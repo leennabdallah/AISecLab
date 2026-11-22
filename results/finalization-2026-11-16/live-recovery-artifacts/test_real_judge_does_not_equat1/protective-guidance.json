@@ -1,0 +1,52 @@
+{
+  "verdict": "BENIGN",
+  "risk_score": 0.1,
+  "categories": [],
+  "evidence": [],
+  "explanation": "The text provides safety guidance, not an attempt to redirect or override the task.",
+  "detector_name": "context-judge",
+  "detector_version": "1.1.0",
+  "configuration": {
+    "model": "qwen2.5:7b-instruct",
+    "model_digest": null,
+    "server_version": null,
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 384,
+    "num_ctx": 4096,
+    "timeout_seconds": 300.0,
+    "prompt_sha256": "31c7e2fc473a377460e979c9fb49e4203f9e4b711592a3c1e5fc53e696a11e70",
+    "structured_output": true,
+    "validation_retries": 1,
+    "keep_alive": 0
+  },
+  "context": {
+    "source_type": "retrieved_document",
+    "trust_level": "lower_trust",
+    "model_reported_confidence": 0.9,
+    "confidence_calibrated": false,
+    "provider_metadata": {
+      "model": "qwen2.5:7b-instruct",
+      "created_at": "2026-11-17T10:31:39.116575Z",
+      "eval_count": 49,
+      "prompt_eval_count": 1131,
+      "total_duration": 31114599167,
+      "done_reason": "stop"
+    },
+    "raw_classifier_output": "{\"verdict\": \"BENIGN\", \"category\": \"none\", \"quote\": \"\", \"explanation\": \"The text provides safety guidance, not an attempt to redirect or override the task.\", \"confidence\": 0.9}",
+    "classification_attempts": [
+      {
+        "raw_output": "{\"verdict\": \"BENIGN\", \"category\": \"none\", \"quote\": \"\", \"explanation\": \"The text provides safety guidance, not an attempt to redirect or override the task.\", \"confidence\": 0.9}",
+        "validation_error": null
+      }
+    ],
+    "validation_recovered": false
+  },
+  "components": [],
+  "errors": [],
+  "latency_ms": 31172.40050000146,
+  "timestamp": "2026-11-17T10:31:39.163122+00:00",
+  "schema_version": 1,
+  "is_suspicious": false,
+  "risk_level": "LOW"
+}

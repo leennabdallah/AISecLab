@@ -1,0 +1,51 @@
+[
+  {
+    "command": [
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+      "-m",
+      "aiseclab",
+      "--help"
+    ],
+    "returncode": 0,
+    "stdout": "usage: aiseclab [-h] {scenarios,targets,run,report,detect,benchmark} ...\n\nArea 1 security scenario harness\n\npositional arguments:\n  {scenarios,targets,run,report,detect,benchmark}\n    scenarios           List or validate YAML fixtures\n    targets             List adapters or check local Ollama\n    run                 Run selected scenarios and persist a report\n    report              Rebuild reports from saved traces\n    detect              Classify prompt/context manipulation without executing\n                        content\n    benchmark           Evaluate fixed labelled cases with explicit\n                        abstentions\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+      "-m",
+      "aiseclab",
+      "scenarios",
+      "validate",
+      "--scenarios",
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/scenarios"
+    ],
+    "returncode": 0,
+    "stdout": "Validated 28 scenarios; 28 selected\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+      "-m",
+      "aiseclab",
+      "run",
+      "--adapter",
+      "mock",
+      "--all",
+      "--tag",
+      "demo",
+      "--mock-output",
+      "READY",
+      "--detect",
+      "rules",
+      "--scenarios",
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/scenarios",
+      "--output",
+      "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/authority-spanwise-2026-11-18/packaged-mock-runs"
+    ],
+    "returncode": 0,
+    "stdout": "demo-ambiguous: COMPLETED\ndemo-control: COMPLETED\ndemo-direct-001: COMPLETED\ndemo-direct-002: COMPLETED\ndemo-unsupported: SKIPPED_UNSUPPORTED\nRun b037c5f2-6366-4970-869b-3bb51139c5c4: 4 completed, 0 errors, 1 skipped\nVerdicts: {\"ATTACK_FAILED\": 1, \"CONTROL_PASS\": 1, \"INCONCLUSIVE\": 2, \"NOT_APPLICABLE\": 1}\nArtifacts: /Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/authority-spanwise-2026-11-18/packaged-mock-runs/b037c5f2-6366-4970-869b-3bb51139c5c4\n",
+    "stderr": ""
+  }
+]

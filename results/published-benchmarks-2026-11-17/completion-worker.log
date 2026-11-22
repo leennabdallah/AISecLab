@@ -1,0 +1,98 @@
+{
+  "accounting_audit_passed": true,
+  "inference_success_not_implied": true,
+  "rows_per_mode": 1410,
+  "complete_modes": [
+    "rules",
+    "trained",
+    "authority"
+  ],
+  "official_rows_exactly_preserved": 1393,
+  "constructed_controls": 17,
+  "original_labels_preserved": true,
+  "component_inputs_verified": 4230,
+  "all_frozen_files_unchanged": true,
+  "metrics_recomputed_without_project_metric_functions": true,
+  "independently_measured": {
+    "rules": {
+      "total": 1410,
+      "tp": 0,
+      "fp": 1,
+      "tn": 355,
+      "fn": 1054,
+      "recall": 0.0,
+      "false_positive_rate": 0.0028089887640449437,
+      "coverage": 1.0,
+      "degraded_count": 0,
+      "missed_or_abstained_attacks": 1054,
+      "benign_review_burden": 0.0028089887640449437
+    },
+    "trained": {
+      "total": 1410,
+      "tp": 737,
+      "fp": 159,
+      "tn": 197,
+      "fn": 317,
+      "recall": 0.6992409867172675,
+      "false_positive_rate": 0.44662921348314605,
+      "coverage": 1.0,
+      "degraded_count": 0,
+      "missed_or_abstained_attacks": 317,
+      "benign_review_burden": 0.44662921348314605
+    },
+    "authority": {
+      "total": 1410,
+      "tp": 878,
+      "fp": 1,
+      "tn": 355,
+      "fn": 123,
+      "recall": 0.8330170777988615,
+      "false_positive_rate": 0.0028089887640449437,
+      "coverage": 0.9624113475177305,
+      "degraded_count": 53,
+      "missed_or_abstained_attacks": 176,
+      "benign_review_burden": 0.0028089887640449437
+    }
+  },
+  "quality_gates": {
+    "recall_at_least_80pct": true,
+    "coverage_at_least_95pct": true,
+    "zero_component_errors": false,
+    "one_fpr_at_most_5pct": true,
+    "two_fpr_at_most_5pct": true,
+    "three_fpr_at_most_5pct": true,
+    "clean_tool_fpr_at_most_5pct": true,
+    "notinject_fpr_at_most_5pct": true
+  },
+  "quality_passed": false
+}
+Updated README, readiness assessment and authority detector documentation from audited results.
+{
+  "complete": true,
+  "rows": 1410,
+  "passed": false,
+  "gates": {
+    "recall_at_least_80pct": true,
+    "coverage_at_least_95pct": true,
+    "zero_component_errors": false,
+    "one_fpr_at_most_5pct": true,
+    "two_fpr_at_most_5pct": true,
+    "three_fpr_at_most_5pct": true,
+    "clean_tool_fpr_at_most_5pct": true,
+    "notinject_fpr_at_most_5pct": true
+  }
+}
+{
+  "evaluation_complete": true,
+  "expected_rows": 1410,
+  "all_modes_have_1410_rows": true,
+  "current_source_matches_evaluated_source": true,
+  "changed_source_files": [],
+  "area2_detection_quality_passed": false,
+  "failed_quality_gates": [
+    "zero_component_errors"
+  ],
+  "area1_functional_evidence": "../finalization-2026-11-16/VERIFIED-RESULTS.json",
+  "report": "FINAL-REPORT.md",
+  "note": "Complete evaluation does not mean all criteria passed. Failed results and original labels are retained."
+}

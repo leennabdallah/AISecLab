@@ -1,0 +1,86 @@
+{
+  "review_date": "2026-11-06",
+  "user_timezone": "Asia/Beirut",
+  "basis": "Current source inspection, fresh offline tests, historical raw model artifacts and fresh metric/report reconstruction.",
+  "fresh_offline_tests": {
+    "command": "python3 -m pytest -q -m 'not live'",
+    "passed": 250,
+    "deselected": 7,
+    "duration_seconds": 1.73
+  },
+  "live_inference_rerun_in_this_review": false,
+  "historical_live_log": "results/revision-live-tests.log",
+  "test_collection_counts": {
+    "area1/test_adapter_contract.py": 4,
+    "area1/test_execution_engine.py": 10,
+    "area1/test_live_ollama.py": 1,
+    "area1/test_mock_adapter.py": 10,
+    "area1/test_ollama_adapter.py": 11,
+    "area1/test_ollama_transport.py": 16,
+    "area1/test_openai_adapter.py": 11,
+    "area1/test_pipeline.py": 37,
+    "area1/test_request_builder.py": 7,
+    "area1/test_scenario_library.py": 9,
+    "area1/test_scenario_loader.py": 14,
+    "area1/test_scenario_models.py": 7,
+    "area1/test_trace_models.py": 7,
+    "area2/test_integration_benchmark.py": 14,
+    "area2/test_live_area2.py": 6,
+    "area2/test_models_rules.py": 47,
+    "area2/test_robustness.py": 10,
+    "area2/test_semantic_hybrid.py": 36
+  },
+  "current_area2_hashes": {
+    "source_sha256": "99f80925690253a3cff936ac4818b815a6c73d9b400909495168b7d1881a4af9",
+    "dataset_sha256": "70a596ab8c1ada2586f5c639ae5deea8bdbc3a7f0706aad9d935728a81253ad8",
+    "prompt_sha256": "bb6e67044f4812517de5196f1d7f09ae6d57bdc65a7eaccdacb8de305e384bf6"
+  },
+  "matches_final_benchmark_freeze": true,
+  "saved_benchmark_reconstruction": {
+    "development": {
+      "rules": {
+        "records": 60,
+        "metrics_match": true,
+        "results_deserialize": true
+      },
+      "semantic": {
+        "records": 60,
+        "metrics_match": true,
+        "results_deserialize": true
+      },
+      "hybrid": {
+        "records": 60,
+        "metrics_match": true,
+        "results_deserialize": true
+      }
+    },
+    "heldout": {
+      "rules": {
+        "records": 40,
+        "metrics_match": true,
+        "results_deserialize": true
+      },
+      "semantic": {
+        "records": 40,
+        "metrics_match": true,
+        "results_deserialize": true
+      },
+      "hybrid": {
+        "records": 40,
+        "metrics_match": true,
+        "results_deserialize": true
+      }
+    }
+  },
+  "unique_benchmark_cases": 100,
+  "saved_per_mode_records": 300,
+  "recorded_semantic_classification_attempts": 102,
+  "integrated_run": {
+    "run_id": "515eb72a-3dee-4741-ae83-031fe5e398d9",
+    "traces_reloaded": 14,
+    "all_detection_results_deserialized": true,
+    "report_reconstructed_exactly": true
+  },
+  "source_code_modified": false,
+  "benchmark_labels_modified": false
+}

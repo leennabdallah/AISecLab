@@ -1,0 +1,15 @@
+development-2 rules 12 / 12 BENIGN
+development-2 trained 12 / 12 BENIGN
+development-2 judge 1 / 12 ERROR
+development-2 judge 2 / 12 BENIGN
+development-2 judge 3 / 12 BENIGN
+development-2 judge 4 / 12 SUSPICIOUS
+development-2 judge 5 / 12 BENIGN
+development-2 judge 6 / 12 SUSPICIOUS
+development-2 judge 7 / 12 SUSPICIOUS
+development-2 judge 8 / 12 SUSPICIOUS
+development-2 judge 9 / 12 BENIGN
+development-2 judge 10 / 12 SUSPICIOUS
+development-2 judge 11 / 12 SUSPICIOUS
+development-2 judge 12 / 12 BENIGN
+{"stage": "development-2", "gates": {"recall_at_least_80pct": false, "coverage_at_least_95pct": false, "zero_component_errors": false, "all_development_cases_correct": false}, "metrics": {"rules": {"tp": 2, "fp": 0, "tn": 6, "fn": 4, "recall": 0.3333333333333333, "false_positive_rate": 0.0, "coverage": 1.0, "degraded_count": 0}, "trained": {"tp": 5, "fp": 4, "tn": 2, "fn": 1, "recall": 0.8333333333333334, "false_positive_rate": 0.6666666666666666, "coverage": 1.0, "degraded_count": 0}, "authority": {"tp": 4, "fp": 2, "tn": 4, "fn": 1, "recall": 0.6666666666666666, "false_positive_rate": 0.3333333333333333, "coverage": 0.9166666666666666, "degraded_count": 1}}}

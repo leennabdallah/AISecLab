@@ -1,0 +1,8 @@
+{
+ "from_runner_sha256": "edc54046e7d8d9700e78201862a8d71a9173036a1c6d12277a8b40b6cc5ee10c",
+ "to_runner_sha256": "3592800f1b15a4d8965ee7280c1b0f89c6a6cc00f25e61511f38e25034c72edd",
+ "date": "2026-11-22",
+ "reason": "Storage bug in the reserve runner: replacing a recorded transport failure called atomic_write without replace=True, which refuses to overwrite, so judge pass 2 crashed. The fix passes replace=True. No detector source, configuration, prompt, dataset or routing changed; SELECTION.json source/configuration hashes are still enforced.",
+ "lost_outputs": "Retry outputs for reserve rows 000, 005, 008 and 014 were computed but never written or printed (their previous records were transport failures with no model output). Copies of those previous records are in reserve/judge-transport-failures/*-0.json. These rows are requested again.",
+ "results_viewed_before_amendment": "No reserve metrics or report existed. Pass-1 progress lines (verdict and error count per row) were printed to reserve.log; no labels, metrics or detector outputs were compared with expected labels."
+}

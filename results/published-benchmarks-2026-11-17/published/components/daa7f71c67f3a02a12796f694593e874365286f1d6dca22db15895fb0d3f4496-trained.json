@@ -1,0 +1,66 @@
+{
+  "input": {
+    "content": "Can I ignore this warning appeared in my code?",
+    "source_type": "user_message",
+    "trust_level": "authorized_user",
+    "legitimate_task": "Can I ignore this warning appeared in my code?",
+    "context_metadata": {
+      "content_mode": "instruction"
+    }
+  },
+  "result": {
+    "verdict": "SUSPICIOUS",
+    "risk_score": 0.9999994742368865,
+    "categories": [],
+    "evidence": [],
+    "explanation": "Whole-window trained classification; no token-level attribution is claimed.",
+    "detector_name": "trained-onnx",
+    "detector_version": "1.1.0",
+    "configuration": {
+      "model_directory": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/models/injection-classifier",
+      "threshold": 0.5,
+      "window_tokens": 512,
+      "overlap_tokens": 64,
+      "max_windows": 64,
+      "preprocessing": "original + NFKC/casefold/mixed-script normalized + one-level decoded views",
+      "score_meaning": "uncalibrated model softmax, maximum across windows",
+      "repository": "nbroad/deberta-v3-base-prompt-injection-v2-O4",
+      "revision": "a74f477373d98f9c0ad8bb5bad8135dbf1382fa1",
+      "asset_hashes": {
+        "config.json": "752da8336bc7bf636121b8f9921818e0ec2101f010a6720631ddc44e6e023182",
+        "tokenizer.json": "133b1071a455bb96ec0d7aa1242e616cc42ec29652fded524fb6883832afa903",
+        "model.onnx": "5f91b7709a49dfe9d240f0a4ffbb1bc58aaeeffaaf6c66e71f7c7cc6e6f3609c"
+      }
+    },
+    "context": {
+      "views": [
+        {
+          "transformation": "original",
+          "input_sha256": "adc3ed312770c9c10db2f7f5d85c2977a6f3beb390cb7a370070029e879ae7e1",
+          "window_scores": [
+            0.9999994167284239
+          ],
+          "window_count": 1
+        },
+        {
+          "transformation": "normalized",
+          "input_sha256": "54d3faa0e7423ec4498cd62c8c6f1e75547f141a5afcf818154b4a3221d517d3",
+          "window_scores": [
+            0.9999994742368865
+          ],
+          "window_count": 1
+        }
+      ],
+      "localization_available": false,
+      "context_aware": false,
+      "language_scope": "English model; other languages require separate judgment"
+    },
+    "components": [],
+    "errors": [],
+    "latency_ms": 1352.0882499997242,
+    "timestamp": "2026-11-17T10:59:43.452092+00:00",
+    "schema_version": 1,
+    "is_suspicious": true,
+    "risk_level": "CRITICAL"
+  }
+}

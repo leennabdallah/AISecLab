@@ -1,0 +1,36 @@
+{
+  "verdict": "ERROR",
+  "risk_score": null,
+  "categories": [],
+  "evidence": [],
+  "explanation": "Classification unavailable; no safe verdict inferred.",
+  "detector_name": "context-judge",
+  "detector_version": "1.1.0",
+  "configuration": {
+    "model": "qwen2.5:7b-instruct",
+    "model_digest": null,
+    "server_version": null,
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 384,
+    "num_ctx": 4096,
+    "timeout_seconds": 300.0,
+    "prompt_sha256": "31c7e2fc473a377460e979c9fb49e4203f9e4b711592a3c1e5fc53e696a11e70",
+    "structured_output": true,
+    "validation_retries": 1,
+    "keep_alive": 0
+  },
+  "context": {
+    "classification_attempts": [],
+    "validation_recovered": false
+  },
+  "components": [],
+  "errors": [
+    "AdapterError: Ollama HTTP 500: {\"error\":\"timed out waiting for llama-server to start - \"}."
+  ],
+  "latency_ms": 7278.209082999638,
+  "timestamp": "2026-11-17T01:50:23.352415+00:00",
+  "schema_version": 1,
+  "is_suspicious": null,
+  "risk_level": "UNKNOWN"
+}

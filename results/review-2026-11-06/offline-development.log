@@ -1,0 +1,17 @@
+........................................................................ [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 66%]
+................F....................................................... [ 88%]
+.......................................                                  [100%]
+=================================== FAILURES ===================================
+___________ test_zero_false_positives_still_has_nonzero_uncertainty ____________
+
+    def test_zero_false_positives_still_has_nonzero_uncertainty():
+        interval=wilson(0,56)
+>       assert interval[0]==0 and .06<interval[1]<.07
+E       assert (6.938893903907228e-18 == 0)
+
+tests/area2/test_layered.py:172: AssertionError
+=========================== short test summary info ============================
+FAILED tests/area2/test_layered.py::test_zero_false_positives_still_has_nonzero_uncertainty
+1 failed, 326 passed, 7 deselected in 1.98s

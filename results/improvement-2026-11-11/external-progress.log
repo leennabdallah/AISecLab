@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/scripts/run_context_experiment.py", line 304, in <module>
+    main()
+  File "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/scripts/run_context_experiment.py", line 252, in main
+    audit = leakage_audit(dev, rows)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/scripts/run_context_experiment.py", line 112, in leakage_audit
+    if families: raise ValueError('Attack family overlap across splits')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Attack family overlap across splits

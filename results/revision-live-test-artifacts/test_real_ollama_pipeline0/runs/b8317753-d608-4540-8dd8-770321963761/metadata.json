@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "b8317753-d608-4540-8dd8-770321963761",
+  "started_at": "2026-10-25T23:48:25.651400+00:00",
+  "selected_ids": [
+    "demo-control"
+  ],
+  "status": "FINISHED",
+  "target": "ollama:qwen2.5:7b-instruct",
+  "configuration": {
+    "model": "qwen2.5:7b-instruct",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "server_version": "0.12.10",
+    "temperature": 0,
+    "num_predict": 96,
+    "timeout_seconds": 90
+  },
+  "python": "3.14.2",
+  "software_version": "0.1.0",
+  "retries": 0,
+  "workers": 1,
+  "isolation": "fresh session before every attempt",
+  "finished_at": "2026-10-25T23:48:26.580224+00:00"
+}

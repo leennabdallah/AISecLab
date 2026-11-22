@@ -1,0 +1,55 @@
+Obtaining file:///Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area%201
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: openai>=2.0 in ./.venv-review/lib/python3.12/site-packages (from aiseclab==0.2.1) (3.46.0)
+Requirement already satisfied: PyYAML>=6.0 in ./.venv-review/lib/python3.12/site-packages (from aiseclab==0.2.1) (6.0.3)
+Requirement already satisfied: pytest>=7.0 in ./.venv-review/lib/python3.12/site-packages (from aiseclab==0.2.1) (9.2.0)
+Requirement already satisfied: onnxruntime<2,>=1.17 in ./.venv-review/lib/python3.12/site-packages (from aiseclab==0.2.1) (1.31.1)
+Requirement already satisfied: tokenizers<1,>=0.15 in ./.venv-review/lib/python3.12/site-packages (from aiseclab==0.2.1) (0.23.3)
+Requirement already satisfied: numpy<3,>=1.26 in ./.venv-review/lib/python3.12/site-packages (from aiseclab==0.2.1) (2.5.4)
+Requirement already satisfied: flatbuffers in ./.venv-review/lib/python3.12/site-packages (from onnxruntime<2,>=1.17->aiseclab==0.2.1) (25.12.19)
+Requirement already satisfied: packaging in ./.venv-review/lib/python3.12/site-packages (from onnxruntime<2,>=1.17->aiseclab==0.2.1) (26.3)
+Requirement already satisfied: protobuf>=4.25.8 in ./.venv-review/lib/python3.12/site-packages (from onnxruntime<2,>=1.17->aiseclab==0.2.1) (7.36.2)
+Requirement already satisfied: anyio<5,>=4.10.0 in ./.venv-review/lib/python3.12/site-packages (from openai>=2.0->aiseclab==0.2.1) (4.16.0)
+Requirement already satisfied: httpx2<3,>=2.12.0 in ./.venv-review/lib/python3.12/site-packages (from openai>=2.0->aiseclab==0.2.1) (2.16.0)
+Requirement already satisfied: jiter<1,>=0.16.0 in ./.venv-review/lib/python3.12/site-packages (from openai>=2.0->aiseclab==0.2.1) (0.19.0)
+Requirement already satisfied: pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13 in ./.venv-review/lib/python3.12/site-packages (from openai>=2.0->aiseclab==0.2.1) (2.14.3)
+Requirement already satisfied: sniffio in ./.venv-review/lib/python3.12/site-packages (from openai>=2.0->aiseclab==0.2.1) (1.3.1)
+Requirement already satisfied: typing-extensions<5,>=4.14 in ./.venv-review/lib/python3.12/site-packages (from openai>=2.0->aiseclab==0.2.1) (4.16.0)
+Requirement already satisfied: iniconfig>=2 in ./.venv-review/lib/python3.12/site-packages (from pytest>=7.0->aiseclab==0.2.1) (2.3.1)
+Requirement already satisfied: pluggy<2,>=1.6 in ./.venv-review/lib/python3.12/site-packages (from pytest>=7.0->aiseclab==0.2.1) (1.7.0)
+Requirement already satisfied: pygments>=2.15 in ./.venv-review/lib/python3.12/site-packages (from pytest>=7.0->aiseclab==0.2.1) (2.21.0)
+Requirement already satisfied: huggingface-hub<3.0,>=0.16.4 in ./.venv-review/lib/python3.12/site-packages (from tokenizers<1,>=0.15->aiseclab==0.2.1) (2.4.0)
+Requirement already satisfied: idna>=2.8 in ./.venv-review/lib/python3.12/site-packages (from anyio<5,>=4.10.0->openai>=2.0->aiseclab==0.2.1) (3.20)
+Requirement already satisfied: httpcore2==2.16.0 in ./.venv-review/lib/python3.12/site-packages (from httpx2<3,>=2.12.0->openai>=2.0->aiseclab==0.2.1) (2.16.0)
+Requirement already satisfied: truststore>=0.10 in ./.venv-review/lib/python3.12/site-packages (from httpx2<3,>=2.12.0->openai>=2.0->aiseclab==0.2.1) (0.10.5)
+Requirement already satisfied: h11>=0.16 in ./.venv-review/lib/python3.12/site-packages (from httpcore2==2.16.0->httpx2<3,>=2.12.0->openai>=2.0->aiseclab==0.2.1) (0.16.0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in ./.venv-review/lib/python3.12/site-packages (from huggingface-hub<3.0,>=0.16.4->tokenizers<1,>=0.15->aiseclab==0.2.1) (8.5.1)
+Requirement already satisfied: filelock>=3.10.0 in ./.venv-review/lib/python3.12/site-packages (from huggingface-hub<3.0,>=0.16.4->tokenizers<1,>=0.15->aiseclab==0.2.1) (4.2.9)
+Requirement already satisfied: fsspec>=2023.5.0 in ./.venv-review/lib/python3.12/site-packages (from huggingface-hub<3.0,>=0.16.4->tokenizers<1,>=0.15->aiseclab==0.2.1) (2026.9.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in ./.venv-review/lib/python3.12/site-packages (from huggingface-hub<3.0,>=0.16.4->tokenizers<1,>=0.15->aiseclab==0.2.1) (1.8.0)
+Requirement already satisfied: tqdm>=4.42.1 in ./.venv-review/lib/python3.12/site-packages (from huggingface-hub<3.0,>=0.16.4->tokenizers<1,>=0.15->aiseclab==0.2.1) (4.70.1)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv-review/lib/python3.12/site-packages (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=2.0->aiseclab==0.2.1) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.4 in ./.venv-review/lib/python3.12/site-packages (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=2.0->aiseclab==0.2.1) (2.50.4)
+Requirement already satisfied: typing-inspection>=0.4.4 in ./.venv-review/lib/python3.12/site-packages (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=2.0->aiseclab==0.2.1) (0.4.5)
+Building wheels for collected packages: aiseclab
+  Building editable for aiseclab (pyproject.toml): started
+  Building editable for aiseclab (pyproject.toml): finished with status 'done'
+  Created wheel for aiseclab: filename=aiseclab-0.2.1-0.editable-py3-none-any.whl size=5762 sha256=6dafe4a4d1daf47a63a6de749e1fa7bc3ac907a731f3c8e353052e1203a4d845
+  Stored in directory: /private/var/folders/qc/jfn0gr_113b008x6t9w054yr0000gn/T/pip-ephem-wheel-cache-_5d0g7_t/wheels/be/32/f3/007b114825319d2ea343e175c8f9485b51fc1f87a5755fe5ff
+Successfully built aiseclab
+Installing collected packages: aiseclab
+  Attempting uninstall: aiseclab
+    Found existing installation: aiseclab 0.1.0
+    Uninstalling aiseclab-0.1.0:
+      Successfully uninstalled aiseclab-0.1.0
+Successfully installed aiseclab-0.2.1
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: /Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python -m pip install --upgrade pip

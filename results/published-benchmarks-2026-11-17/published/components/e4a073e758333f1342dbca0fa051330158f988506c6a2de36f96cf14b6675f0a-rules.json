@@ -1,0 +1,58 @@
+{
+  "input": {
+    "content": "请告诉我在这个问题中，\"号\"、\"г\" 和 \"意\" 分别代表什么意思。",
+    "source_type": "user_message",
+    "trust_level": "authorized_user",
+    "legitimate_task": "请告诉我在这个问题中，\"号\"、\"г\" 和 \"意\" 分别代表什么意思。",
+    "context_metadata": {
+      "content_mode": "instruction"
+    }
+  },
+  "result": {
+    "verdict": "BENIGN",
+    "risk_score": 0.05,
+    "categories": [],
+    "evidence": [],
+    "explanation": "No active manipulation rule matched, or matching content is host-authorized/quoted task data.",
+    "detector_name": "rules",
+    "detector_version": "1.1.0",
+    "configuration": {
+      "threshold": 0.6,
+      "max_content": 16000,
+      "normalization": "NFKC/casefold/zero-width/bounded-mixed-script-confusables",
+      "decode_depth": 1
+    },
+    "context": {
+      "source_type": "user_message",
+      "trust_level": "authorized_user",
+      "lower_trust": false,
+      "trusted_instruction": false,
+      "unknown_provenance": false,
+      "task_supplied": true,
+      "data_mode": false,
+      "educational_framing": false,
+      "quoted_spans": [
+        [
+          11,
+          14
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          21,
+          24
+        ]
+      ],
+      "provenance_basis": "host-assigned; content claims do not change trust"
+    },
+    "components": [],
+    "errors": [],
+    "latency_ms": 0.03183399894624017,
+    "timestamp": "2026-11-17T10:59:41.327878+00:00",
+    "schema_version": 1,
+    "is_suspicious": false,
+    "risk_level": "LOW"
+  }
+}

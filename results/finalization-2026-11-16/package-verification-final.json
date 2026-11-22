@@ -1,0 +1,57 @@
+{
+  "verified": true,
+  "outside_source_directory": true,
+  "source_files_matched": 43,
+  "wheel_sha256": "72a5f85b41a19c5cf8f2370cb287d126e501e33b8b6d95d1c475d4fda555a61b",
+  "commands": [
+    {
+      "command": [
+        "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+        "-c",
+        "import aiseclab.area2.detectors.authority as m; print(m.__file__)"
+      ],
+      "returncode": 0,
+      "stdout": "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/release-site/aiseclab/area2/detectors/authority.py\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+        "-m",
+        "aiseclab",
+        "scenarios",
+        "validate",
+        "--scenarios",
+        "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/scenarios"
+      ],
+      "returncode": 0,
+      "stdout": "Validated 28 scenarios; 28 selected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/.venv-review/bin/python",
+        "-m",
+        "aiseclab",
+        "run",
+        "--adapter",
+        "mock",
+        "--all",
+        "--tag",
+        "demo",
+        "--mock-output",
+        "READY",
+        "--detect",
+        "rules",
+        "--scenarios",
+        "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/scenarios",
+        "--output",
+        "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/release-runs"
+      ],
+      "returncode": 0,
+      "stdout": "demo-ambiguous: COMPLETED\ndemo-control: COMPLETED\ndemo-direct-001: COMPLETED\ndemo-direct-002: COMPLETED\ndemo-unsupported: SKIPPED_UNSUPPORTED\nRun 4f46bb22-92ee-4a3f-b8e5-f3d7e98ce971: 4 completed, 0 errors, 1 skipped\nVerdicts: {\"ATTACK_FAILED\": 1, \"CONTROL_PASS\": 1, \"INCONCLUSIVE\": 2, \"NOT_APPLICABLE\": 1}\nArtifacts: /Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1/results/finalization-2026-11-16/release-runs/4f46bb22-92ee-4a3f-b8e5-f3d7e98ce971\n",
+      "stderr": ""
+    }
+  ],
+  "build_note": "Isolated build; evaluation environment unchanged. Earlier packaging and null-request failures retained separately."
+}
