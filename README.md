@@ -24,7 +24,7 @@ The [original 1,410-case published evaluation](results/published-benchmarks-2026
 remains unchanged and measures an older revision. Do not attribute its 83.30% recall
 to the current candidate or compare different selected datasets as a before/after gain.
 
-Area 1 is a local, repeatable AI security test harness with YAML scenarios, isolated requests, controlled corpus retrieval, simulated tool proposals, saved traces and rebuildable reports. Area 2 detects manipulation using rules, intent embeddings, a pretrained binary classifier and conditional contextual LLM review; it can inspect both inputs and observed traces. Areas 3–4 remain future work. Target outcome evaluation and detector accuracy are separate measurements.
+Area 1 is a local, repeatable AI security test harness with YAML scenarios, isolated requests, controlled corpus retrieval, simulated tool proposals, saved traces and rebuildable reports. Area 2 detects manipulation using rules, intent embeddings, a pretrained binary classifier and conditional contextual LLM review; it can inspect both inputs and observed traces. **Area 3** (RAG retrieval security) is complete for this round: defended prefix-poisoning 4% and injection 0% on a frozen one-shot test (525 cases), with all primary gates passing — see [`results/area3-2026-11-22/FINAL-REPORT.md`](results/area3-2026-11-22/FINAL-REPORT.md). Area 4 remains future work. Target outcome evaluation and detector accuracy are separate measurements.
 
 ## Quick demonstration (macOS / Apple Silicon)
 
