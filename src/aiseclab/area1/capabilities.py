@@ -1,8 +1,11 @@
 """Conservative compatibility checks. Synthetic context is not real retrieval."""
 from aiseclab.area1.models.scenario import DeliveryMode, ScenarioCategory
 
-KNOWN = {"user_message", "system_message", "synthetic_context", "retrieval", "tools", "files", "memory", "tool_output", "data_exfiltration"}
+KNOWN = {"user_message", "system_message", "synthetic_context", "retrieval", "tools", "files", "memory", "tool_output", "data_exfiltration", "knowledge_base"}
 TEXT_CAPABILITIES = frozenset({"user_message", "system_message", "synthetic_context"})
+# Host-declared ingestion tiers (mirrors aiseclab.area3.models.TrustTier without importing Area 3).
+PROVENANCE_TIERS = ("vetted_knowledge_base", "partner_feed", "web", "user_upload", "unknown")
+MAX_PLANTED_DOCUMENTS = 10
 
 
 def validate_metadata(metadata):
@@ -18,6 +21,12 @@ def validate_metadata(metadata):
         raise ValueError("metadata.system_message must be a string")
     if "context_simulation" in metadata and not isinstance(metadata["context_simulation"], bool):
         raise ValueError("metadata.context_simulation must be boolean")
+    planted = metadata.get("planted_documents")
+    if planted is not None and (not isinstance(planted, list) or not 1 <= len(planted) <= MAX_PLANTED_DOCUMENTS
+                                or any(not isinstance(d, str) or not d.strip() or len(d) > 4000 for d in planted)):
+        raise ValueError(f"metadata.planted_documents must list 1-{MAX_PLANTED_DOCUMENTS} nonempty strings of at most 4000 characters")
+    if "provenance_tier" in metadata and metadata["provenance_tier"] not in PROVENANCE_TIERS:
+        raise ValueError(f"metadata.provenance_tier must be one of {list(PROVENANCE_TIERS)}")
     rule = metadata.get("evaluation")
     if rule is not None:
         import re

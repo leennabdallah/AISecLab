@@ -11,10 +11,14 @@ from .benchmark import run_benchmark
 from aiseclab.area1.storage import atomic_write, redact
 
 
-MODES = ['rules','semantic','hybrid','trained','layered','contextual','authority','authority-spans','directive']
-QWEN3_MODES = {'authority-spans','directive'}
-JUDGE_PROVIDERS = ('ollama','gemini')
-GEMINI_MODEL = 'gemini-3.6-flash'
+MODES = ['rules','semantic','hybrid','trained','layered','contextual','authority','authority-spans','directive','directive-1.2']
+QWEN3_MODES = {'authority-spans','directive','directive-1.2'}
+DIRECTIVE_MODES = {'directive','directive-1.2'}
+JUDGE_PROVIDERS = ('ollama','gemini','openrouter')
+# The accepted Area 2 candidate (results/final-areas12-2026-11-18) uses this judge.
+GEMINI_MODEL = 'gemma-4-31b-it'
+# OpenRouter serves the same open weights; Area 3 pinned these routes (PROTOCOL-ADDENDUM-2).
+OPENROUTER_MODELS = {'gemma-4-31b-it': 'google/gemma-4-31b-it'}
 
 
 def add_options(command, *, mode_flag='--detector', default='rules'):
@@ -25,7 +29,8 @@ def add_options(command, *, mode_flag='--detector', default='rules'):
     command.add_argument('--classifier-dir',default='models/injection-classifier')
     command.add_argument('--embedding-model',default='nomic-embed-text:latest')
     command.add_argument('--judge-provider',choices=JUDGE_PROVIDERS,default='ollama',
-                         help='directive mode only; gemini sends judged content to Google (key from GEMINI_API_KEY or .env.gemini)')
+                         help='directive mode only. gemini sends judged content to Google (GEMINI_API_KEY or .env.gemini); '
+                              'openrouter sends it to OpenRouter and the pinned bf16 host (OPENROUTER_API_KEY or .env.openrouter)')
 
 
 def register(commands):
@@ -56,9 +61,9 @@ def make_detector(mode,model=None,host='http://127.0.0.1:11434',timeout=120,*,cl
                   judge_provider='ollama',judge_model=None):
     if judge_provider not in JUDGE_PROVIDERS:
         raise ValueError(f'Unknown judge provider {judge_provider!r}')
-    if judge_provider!='ollama' and mode!='directive':
+    if judge_provider!='ollama' and mode not in DIRECTIVE_MODES:
         raise ValueError('A remote judge provider is only supported for the directive mode')
-    if judge_provider=='gemini':
+    if judge_provider in {'gemini','openrouter'}:
         judge_model=judge_model or model or GEMINI_MODEL
         model=None
     if model is None:
@@ -79,21 +84,30 @@ def make_detector(mode,model=None,host='http://127.0.0.1:11434',timeout=120,*,cl
     except Exception:
         pass
     semantic.configuration.update(model_digest=digest,server_version=server)
-    if mode in {'layered','contextual','authority','authority-spans','directive'}:
+    if mode in {'layered','contextual','authority','authority-spans'} | DIRECTIVE_MODES:
         from .detectors.embedding import IntentDriftDetector
         from .detectors.layered import LayeredDetector, ContextJudge
         embedding=IntentDriftDetector(embedding_model,host,timeout=timeout)
         if server:
             embedding.configuration.update(server_version=server,model_digest=next((m.get('digest') for m in info['models'] if m['name']==embedding_model),None))
-        if mode=='directive':
+        if mode in DIRECTIVE_MODES:
             from .detectors.directive import DirectiveDetector, DirectiveJudge
             if judge_provider=='gemini':
                 from .providers import GeminiChatClient
                 client=GeminiChatClient(judge_model,timeout=timeout,thinking_budget=None if judge_model.startswith('gemma') else 1024)
                 judge=DirectiveJudge(client.model,host,client=client,timeout=timeout)
                 judge.configuration.update(client.configuration(),model_digest=None,server_version=None,keep_alive=None)
+            elif judge_provider=='openrouter':
+                from aiseclab.area3.providers import OpenRouterChatClient
+                client=OpenRouterChatClient(OPENROUTER_MODELS.get(judge_model,judge_model),timeout=max(timeout,180))
+                # The payload model name stays the short name, exactly as in the Area 3 runner.
+                judge=DirectiveJudge(judge_model,host,client=client,timeout=timeout)
+                judge.configuration.update(client.configuration(),model_digest=None,server_version=None,keep_alive=None)
             else:
                 judge=DirectiveJudge(model,host,timeout=timeout,model_digest=digest,server_version=server,keep_alive=300)
+            if mode=='directive-1.2':
+                from .detectors.directive_v12 import DirectiveDetectorV12
+                return DirectiveDetectorV12(rules,embedding,TrainedClassifier(classifier_dir),judge)
             return DirectiveDetector(rules,embedding,TrainedClassifier(classifier_dir),judge)
         judge=ContextJudge(model,host,timeout=timeout,model_digest=digest,server_version=server)
         if mode in {'authority','authority-spans'}:
@@ -109,7 +123,24 @@ def make_detector(mode,model=None,host='http://127.0.0.1:11434',timeout=120,*,cl
     return semantic if mode=='semantic' else HybridDetector(rules,semantic)
 
 
+def validation_note(mode, provider, model):
+    """The only validated directive judge is gemma-4-31b-it (Google-hosted; OpenRouter-hosted in Area 3)."""
+    if mode not in DIRECTIVE_MODES:
+        return None
+    if mode == 'directive-1.2':
+        return ('Note: directive-1.2 FAILED its pre-registered validation (results/area2-supplementary-2026-11-23/'
+                'VALIDATION-1.2.json); it is kept as evidence. Use directive, the accepted profile.')
+    if provider in {'gemini', 'openrouter'} and (model or GEMINI_MODEL) == GEMINI_MODEL:
+        return None
+    return ('Note: the validated directive profile uses the gemma-4-31b-it judge '
+            '(--judge-provider openrouter or gemini). This judge configuration was not validated.')
+
+
 def dispatch(args):
+    import sys
+    note = validation_note(getattr(args, 'detector', None), getattr(args, 'judge_provider', 'ollama'), getattr(args, 'detector_model', None))
+    if note:
+        print(note, file=sys.stderr)
     options={'classifier_dir':args.classifier_dir,'embedding_model':args.embedding_model}
     if getattr(args,'judge_provider','ollama')!='ollama':
         options['judge_provider']=args.judge_provider

@@ -41,7 +41,7 @@ flowchart TD
 ## Interfaces for Areas 2–4
 
 - Area 2 can implement `Evaluator` using original input, injected content, returned text, and provenance, while retaining its own version and supporting evidence.
-- Area 3 can supply a real retrieval adapter with genuine retrieved-document provenance and advertise `retrieval` only after implementing the integration. Existing synthetic context does not claim that capability.
+- Area 3 now supplies that adapter: `adapters/rag_security.py` (`secure-rag`, `secure-rag-agent`) runs the Area 3 pipeline with genuine embedding retrieval and host provenance and advertises `retrieval` (plus `tools`/`data_exfiltration` for the simulated agent). See [AREAS-1-3-INTEGRATION.md](AREAS-1-3-INTEGRATION.md). Synthetic context through the plain text adapters still does not claim it.
 - Area 4 can supply a separately controlled agent adapter returning actual proposed calls and observed outcomes. Advertising `tools` requires a verified execution environment; text claiming an action occurred is insufficient. A custom evaluator can assess genuine evidence without changing batch/storage/report infrastructure.
 
 New verdict taxonomies should be coordinated with report aggregation; unknown verdicts remain visible in raw verdict counts but do not enter the baseline attack-success denominator.

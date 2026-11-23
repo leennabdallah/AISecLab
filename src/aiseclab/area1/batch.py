@@ -35,9 +35,10 @@ class BatchRunner:
         if self.detector is not None and self.detection_stage in {'trace','both'}:
             from aiseclab.area2.trace_analysis import analyze_trace
             trace.metadata['area2_trace'] = analyze_trace(trace,self.detector)
-        if self.detector is not None:
+        retrieval = (trace.metadata.get('target_response_metadata') or {}).get('area3')
+        if self.detector is not None or retrieval is not None:
             from aiseclab.area2.assessment import build_risk_assessment
-            trace.risk_assessment = build_risk_assessment(detection, trace.metadata.get('area2_trace'))
+            trace.risk_assessment = build_risk_assessment(detection, trace.metadata.get('area2_trace'), retrieval)
 
     def _one(self, sequence, scenario, run_id, adapter):
         detection = None

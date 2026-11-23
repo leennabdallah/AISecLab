@@ -30,7 +30,7 @@ The historical numbers below describe the older implementation, not this revisio
 
 The frozen repair removes component errors but fails semantic validation: 4/14
 attacks detected, 0/38 false alerts. Source revision 0.6.0 is a subsequent development
-candidate, not a release sign-off. See the [handoff](../../CURSOR-HANDOFF.md).
+candidate, not a release sign-off. See the [handoff](../../FULL-PROJECT-HANDOFF.md).
 
 ## Historical measured status
 

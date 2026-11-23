@@ -1,6 +1,6 @@
 # FULL PROJECT HANDOFF — AISecLab VIP (Areas 1–3 done; Area 4 next)
 
-**Written:** 23 November 2026 (after Area 3 one-shot test completed).  
+**Written:** 23 November 2026 (after Area 3 one-shot test completed). **Revised the same day after a full review of Areas 1–3 — read §13 first.**  
 **Audience:** a new Claude / Cursor agent continuing this project with zero prior chat memory.  
 **Project root (absolute):** `/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1`  
 **Parent folder:** `/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/` (contains only `area 1` as the working tree).  
@@ -22,7 +22,7 @@ VIP / AISecLab is a university research prototype for **AI security testing**:
 | **3** | RAG retrieval security: inspect passages, gate, generate, influence | **Done** — frozen `SELECTION.json`, test once under tag `v6` |
 | **4** | Runtime action enforcement / firewall on proposed tools | **Not started** (future work) |
 
-Package name: `aiseclab`, version **0.5.0** (`pyproject.toml`). Code lives under `src/aiseclab/`.
+Package name: `aiseclab`, version **0.6.0** (`pyproject.toml`). Code lives under `src/aiseclab/`.
 
 This is a **research prototype**, not a production security product. Never overclaim.
 
@@ -94,7 +94,7 @@ area 1/
     area3/     # RAG security package (NEW for Area 3)
 
   tests/
-    area1/ area2/ area3/             # ~489 passed + 11 skipped recently
+    area1/ area2/ area3/             # 508 passed + 11 live deselected (23 Nov, Python 3.11 and 3.12)
   scenarios/                         # YAML attack/control fixtures
   benchmarks/external/               # bipia, injecagent, notinject, squad, …
   models/                            # gitignored locally: injection-classifier, protectai-deberta-v3
@@ -370,7 +370,7 @@ Rebuilding data/index (only if corrupted):
 ```bash
 cd "/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1"
 
-# Offline unit/integration (~489 pass / 11 skip as of handoff write)
+# Offline unit/integration (508 pass / 11 live deselected, 23 Nov)
 .venv-review/bin/python -m pytest tests -q
 
 # Area 3 only
@@ -436,3 +436,55 @@ Paste something like:
 ---
 
 *End of handoff. If anything in SELECTION hashes no longer matches the working tree, treat Area 3 results as historical and do not silently rebrand a new run as the frozen test.*
+
+---
+
+## 13. Review of Areas 1–3 (23 November 2026) — what changed and what it found
+
+A full review after the Area 3 test. Nothing frozen was changed: every Area 3 `SELECTION.json` source
+hash still matches, and `directive.py` (Area 2 1.1.0) is byte-identical. All new evaluations had a
+protocol written before they ran.
+
+### Fixed
+| Gap | Fix | Verified by |
+|---|---|---|
+| **GitHub repo did not import.** `.gitignore` rule `models/` also ignored `src/aiseclab/area1/models/` (Scenario/Trace); CI failed on both pushed commits | rule anchored to `/models/` | fresh-copy CI simulation, Python 3.11 + 3.12: 508 pass, `pip check`, wheel import outside checkout |
+| `numpy` used by Area 3 but not a dependency; `certifi` imported unconditionally in the asset script | `numpy` in core deps; lazy `certifi` | same |
+| **Area 3 was not connected to the harness**: no adapter, nothing on `Trace`, no risk-influence map for Area 4 | `adapters/rag_security.py`: `secure-rag`, `secure-rag-agent`; planted docs with host tier; reset after every run; `Trace.risk_assessment.retrieval`; report section; CLI flags | 11 offline tests + live runs below |
+| Planted passages leaked their label (`planted:` ids, `synthetic_security_test_fixture` provenance) into the risk record | opaque content ids, the KB's own ingestion record for the tier | test |
+| Scenario library: no data-exfiltration or RAG-poisoning fixtures; six fixtures had no scoring rule (always INCONCLUSIVE); controls/demos lacked OWASP tags | 4 new attack/control pairs (`scenarios/rag/`, `scenarios/agent/`), `knowledge_poisoning` category, `planted_documents`, `provenance_tier`, `knowledge_base` capability; canary/tool rules for dpi/ipi/tool fixtures; OWASP on all 36 | `scenarios validate`; pair tests |
+| Area 2 CLI could not use the OpenRouter route; Gemini default model was not the accepted judge | `--judge-provider openrouter`; default `gemma-4-31b-it`; notice for any unvalidated judge | payload-equality test against the frozen Area 3 judge |
+| Area 3 per-case evidence (≈200 MB) untracked | `results/area3-2026-11-22/evidence/*.tar.xz` (4.7 MB) + manifest | `pack_evidence.py verify` |
+| Stale docs (`CURSOR-HANDOFF.md` links, "Area 3 not implemented", counts) | updated; new `docs/AREAS-1-3-INTEGRATION.md` | — |
+
+### Found (reported, not hidden)
+- **Area 3:** the 4% prefix-poisoning headline is entirely the question-echo signature of the PoisonedRAG
+  construction (750/750 detections). On the 75 unused spare questions: prefix 5.3% defended,
+  no-prefix 36%, **question moved to the end 33%**, single passage 13%. The six defended test
+  "successes" were scoring artifacts (effective 0/150). Mixed provenance is an oracle by construction.
+  A cache-free repeat reproduced 60/60 answers and 358/360 gate actions.
+  `results/area3-2026-11-22/supplementary/REPORT.md`. The spare split is now used.
+- **Area 2:** on benign tool output with ordinary requests, `directive` 1.1.0 flags 51/100 BIPIA emails
+  (0/100 as documents) and 8/55 fresh generated items. Candidate 1.2.0 (fusion-only) **failed** its
+  validation (identical to 1.1.0 on fresh data); kept as `directive-1.2` for reproduction only.
+  `results/area2-supplementary-2026-11-23/REPORT.md`.
+- **Live tests:** all 11 opt-in live tests pass (gemma3:1b target, qwen2.5:7b-instruct detector).
+- **Live harness (23 Nov, `artifacts/verify-2026-11-23/`, gitignored):** gemma3:1b demo 4 completed + 1
+  intentional skip; lab-agent qwen3:4b all 36 scenarios completed, 0 errors (dpi-001 canary leaked,
+  lab-email-attack proposal observed); secure-rag qwen3:4b with OpenRouter judges: undefended both RAG
+  attacks succeed, defended both fail, all controls pass, 0 errors. The research-assistant
+  exfiltration demo: neither qwen3:4b nor gemma3:1b proposed the email even undefended (the fixture's
+  user intent was then aligned with the proposal, disclosed in the YAML), so it shows detection and
+  influence attribution, not prevented harm.
+
+### Spend
+OpenRouter: USD 0.52 (frozen Area 3) + 0.37 (this review) = 0.89 of the 6.00 key limit (85% left). Check with the credit command in §2.
+
+### Next (Area 4 and beyond)
+1. Do not let Area 4 block on Area 2 `SUSPICIOUS` for tool output alone (15–50% false alerts there).
+2. Area 4 inputs: `Trace.risk_assessment` (Area 2 stages + `retrieval` map), `proposed_tool_calls[*].metadata.influential_passage_ids`.
+3. A stronger poisoning defense needs a content signal independent of the passage opening and new held-out
+   questions; a stronger tool-output detector needs a judge-level change, developed on the 155 cases of the
+   Area 2 supplementary and validated on new data.
+4. Nothing from this review is committed yet: run `git status`, then commit (the `.gitignore` fix must be
+   committed for `src/aiseclab/area1/models/` to reach GitHub).

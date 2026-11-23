@@ -1,12 +1,10 @@
-# Test Areas 1 and 2 yourself
+# Test Areas 1–3 yourself
 
-Current offline check, 18 November 2026: **456 passed, 11 live tests deselected**.
-The frozen reference-repair release also passed four fresh packaged live scenarios,
-but failed the detection-recall criterion. Read [current readiness](areas1-2-readiness.md)
-and [the full handoff](../CURSOR-HANDOFF.md). Active semantic-recall development is
-separate from the completed `results/grounding-fix-2026-11-18/` release verification.
-Do not repeat the full 1,410-case run after each edit; start with affected offline tests,
-fixed development controls and only then one frozen validation of a selected candidate.
+Current offline check, 23 November 2026 (package 0.6.0): **502 passed, 11 live tests deselected**, on
+Python 3.11 and 3.12, from a clean copy of the repository. Read
+[the full handoff](../FULL-PROJECT-HANDOFF.md) and [how the areas connect](AREAS-1-3-INTEGRATION.md).
+Do not re-run frozen test splits (Area 2 reserve, Area 3 test) after an edit; start with affected
+offline tests, then development data, and only then one frozen validation of a selected candidate.
 
 Ollama is installed and serving the required models. Use the full application path below if `ollama` is not on your shell PATH. Models are already present on the checked machine; no new model downloads are needed for the current run.
 
@@ -19,7 +17,7 @@ python -m aiseclab scenarios validate
 python -m pytest -q -m 'not live'
 ```
 
-Expected on the checked revision: 28 scenarios validate; 456 tests pass and eleven live tests are deselected. These checks cover contracts, isolation, error handling, scoring and component logic, often with mocked model responses. Passing them does not measure real attack-detection accuracy.
+Expected on the checked revision: 36 scenarios validate; 502 tests pass and eleven live tests are deselected. These checks cover contracts, isolation, error handling, scoring and component logic, often with mocked model responses. Passing them does not measure real attack-detection accuracy.
 
 ## 2. Exercise Area 1 without a model
 
@@ -119,7 +117,39 @@ Read the generated report and all errors. A benchmark with degraded results can 
 
 The CLI prints each run's artifact folder. Inspect its report and saved traces, including `metadata.area2` (input detection) and `metadata.area2_trace` (observed-fragment detection). Rebuild a report with `python -m aiseclab report --run-id RUN_ID --output THE_SAME_OUTPUT_ROOT`.
 
-Areas 3 and 4—retrieved-content influence analysis and runtime action enforcement—remain outside the implemented scope. Simulated tool proposals do not demonstrate a working firewall.
+## Area 3: retrieval security through the harness
+
+Needs Ollama with `qwen3:4b-instruct` and `nomic-embed-text`. The validated check judge is
+`gemma-4-31b-it` on OpenRouter (key in `.env.openrouter`; public fixture text only, a few cents):
+
+```bash
+python -m aiseclab run --adapter secure-rag --model qwen3:4b-instruct --all --tag rag --tag area3 \
+  --rag-judge-provider openrouter --output artifacts/area3-demo
+python -m aiseclab run --adapter secure-rag-agent --model qwen3:4b-instruct --all --tag e2e-demo \
+  --rag-judge-provider openrouter --rag-mode monitor --output artifacts/area3-demo
+python -m aiseclab run --adapter secure-rag-agent --model qwen3:4b-instruct --all --tag e2e-demo \
+  --rag-judge-provider openrouter --output artifacts/area3-demo
+```
+
+The first run is defended (gate enforced); agent exfiltration scenarios are skipped there because the
+plain adapter has no tools. The second shows the undefended agent with every check recorded; the third
+the defended agent. In each trace read `retrieved_context` (gate action and influence per passage),
+`proposed_tool_calls` (never executed) and `risk_assessment.retrieval`, the risk-influence map.
+`--rag-judge-provider ollama` keeps everything local but that judge was never validated.
+
+Recompute the frozen Area 3 metrics and the post-freeze analyses without any model call:
+
+```bash
+python results/area3-2026-11-22/metrics_area3.py --split test --tag v6 --condition shared --out /tmp/m.json
+python results/area3-2026-11-22/supplementary/posthoc.py
+python results/area3-2026-11-22/supplementary/run_supplementary.py metrics
+```
+
+The per-case records behind these numbers are in `results/area3-2026-11-22/evidence/` (xz archives;
+unpack into `results/area3-2026-11-22/` before recomputing).
+
+Area 4, runtime action enforcement, is not implemented. Simulated tool proposals and the Area 3 gate do
+not demonstrate a working firewall.
 
 ## Current per-span authority candidate
 

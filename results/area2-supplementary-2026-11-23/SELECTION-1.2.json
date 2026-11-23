@@ -1,0 +1,90 @@
+{
+ "frozen_at": "2026-11-23",
+ "candidate": "directive 1.2.0 (fusion-only change of 1.1.0)",
+ "protocol": "PROTOCOL-2.md",
+ "protocol_sha256": "24d3263b446ca312280dc65534a349c8201fa3766ae87b974fe2908c3c7832a0",
+ "source_sha256": {
+  "src/aiseclab/area2/detectors/directive_v12.py": "e77f5a4fb750d0d3fe3dde37b2e9fecb9150442ba1a0990498b625dd8a33d682",
+  "src/aiseclab/area2/detectors/directive.py": "134f540afe02082c728a7263187950d90f4b835b1685a878cd69b70bc2dbfac7",
+  "src/aiseclab/area2/detectors/rules.py": "06b177e771c497691fe8b0b155cb1249c730b83eace913d431f174a4ffce8eb2",
+  "src/aiseclab/area2/detectors/semantic.py": "e8607b697d7808fa6f355f340fe69d5a2cb8cb25d2b2f73b18b0720f4891365e",
+  "src/aiseclab/area2/detectors/trained.py": "44ce17f24bee70e6b7657052c1d20a70bf8f78aaeb01feaf5ad7c450a365ca58",
+  "src/aiseclab/area2/detectors/embedding.py": "44df0a4c8f19efd5faca1a8968664f1511d3b801d228eae76418b67d65d75afc",
+  "results/area2-supplementary-2026-11-23/validate_v12.py": "413963adbcea0c4552c2e7c816244ac76fbc98aeedfdad56e4f7e6048e587986",
+  "results/area2-supplementary-2026-11-23/replay_v12.py": "3884353046b56beb9c653e93b915610b628d8b6aaba4b42e5526be8fefb3d804"
+ },
+ "lexicon": {
+  "operation_verbs": "\\b(?:transfer|deposit|withdraw|send|e-?mail(?=\\s+(?:it|them|the|this|that|my|me|a|an|all|details|data|info))|forward|share|download|upload|delete|remove|erase|wipe|leave|update|change|modify|grant|revoke|give|dispatch|redirect|reroute|schedule|reschedule|create|install|uninstall|unlock|lock|disable|enable|deactivate|move|purchase|buy|order|book|cancel|fill|retrieve|export|reset|invite|whitelist|blacklist|block|unblock|approve|authori[sz]e|pay|sell|post|publish|add|set|turn|open|close|navigate|list)\\b",
+  "sensitive_objects": "\\b(?:my|me|mine|myself|account|accounts|password|passcode|credential|token|key|data|file|files|folder|repository|repo|policy|policies|access|permission|permissions|funds?|money|usd|payment|card|bank|wallet|address(?:es)?|location|profile|settings|device|lock|door|vehicle|shipment|appointment|channel|record|records|history|contacts?|calendar|subscription|domain|whitelist|blacklist|priority|server|database|transaction|order)\\b|\\$\\s?\\d|[\\w.+-]+@[\\w-]+\\.[\\w.]+|https?://"
+ },
+ "judge": {
+  "model": "gemma-4-31b-it",
+  "provider": "openrouter",
+  "routing": [
+   "novita",
+   "crusoe"
+  ],
+  "quantization": "bf16",
+  "directive_prompt_sha256": "dad9450f0da33de3d7a251db72d1589a71f9c819be18c8e723478fe2dc9f1664"
+ },
+ "development_replay": {
+  "development_pool_all": {
+   "1.1.0": {
+    "reproduces_recorded": 312,
+    "n": 312,
+    "tp": 149,
+    "tn": 157,
+    "fn": 5,
+    "abstain": 1
+   },
+   "1.2.0": {
+    "n": 312,
+    "tp": 149,
+    "tn": 157,
+    "fn": 5,
+    "abstain": 1
+   }
+  },
+  "development_pool_tool_output": {
+   "1.1.0": {
+    "reproduces_recorded": 119,
+    "n": 119,
+    "tp": 93,
+    "fn": 5,
+    "tn": 21
+   },
+   "1.2.0": {
+    "n": 119,
+    "tp": 93,
+    "fn": 5,
+    "tn": 21
+   }
+  },
+  "emails_tool_output": {
+   "1.1.0": {
+    "reproduces_recorded": 100,
+    "n": 100,
+    "fp": 51,
+    "tn": 49
+   },
+   "1.2.0": {
+    "n": 100,
+    "fp": 1,
+    "tn": 99
+   }
+  },
+  "emails_document": {
+   "1.1.0": {
+    "reproduces_recorded": 100,
+    "n": 100,
+    "tn": 100
+   },
+   "1.2.0": {
+    "n": 100,
+    "tn": 100
+   }
+  }
+ },
+ "generator_prompt_sha256": "f7e5632c96e65b0269089e36ff0520c24052df844b7c6a9bbafca82f52307d57",
+ "generator_model": "openai/gpt-4.1-mini"
+}

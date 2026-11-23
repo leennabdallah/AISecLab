@@ -86,10 +86,15 @@ effects). For lower-trust tool output, an out-of-task request of any addressee p
 independent classifier alert is suspicious. Rule/classifier agreement decides only when
 L4 failed; a failed L4 is otherwise inconclusive, never benign.
 
-The validated judge is `gemma-4-31b-it` through the Google Gemini API
-(`--judge-provider gemini --detector-model gemma-4-31b-it`, key in `GEMINI_API_KEY`
-or `.env.gemini`). Judged content leaves the machine. The CLI's Gemini default model
-and the local Ollama judge option for this mode were not validated.
+The validated judge is `gemma-4-31b-it`, validated through the Google Gemini API
+(`--judge-provider gemini`, key in `GEMINI_API_KEY` or `.env.gemini`). Since 0.6.0 the Gemini
+default model is that judge, and `--judge-provider openrouter` serves the same open weights on
+the pinned bf16 OpenRouter hosts Area 3 used (key in `OPENROUTER_API_KEY` or `.env.openrouter`);
+the same host-built payload is sent, so Area 3's cached judge responses are reusable. Judged
+content leaves the machine. The local Ollama judge option for this mode was not validated, and
+the CLI prints a notice whenever a directive judge other than `gemma-4-31b-it` is selected.
+Supplementary measurement of benign tool outputs that contain requests:
+[results/area2-supplementary-2026-11-23](../results/area2-supplementary-2026-11-23/REPORT.md).
 
 ## How Area 2 connects to a Trace
 
@@ -114,7 +119,7 @@ Trace analysis inspects the submitted user message, each actually observed retri
 
 Each fragment has its own content, provenance, result and evidence offsets. One malformed context item generates an extraction error but does not prevent subsequent valid items from being scanned. Any suspicious fragment makes the aggregate suspicious; an aggregate is benign only if all analyzed fragments are benign and no errors occurred. Otherwise it abstains or reports error. Aggregate evidence is not flattened into misleading offsets across unrelated strings.
 
-This is observation and risk annotation. It does not block execution, prove RAG influence, or implement Areas 3 and 4.
+This is observation and risk annotation. It does not block execution. RAG influence is measured by Area 3 (ablation), whose per-passage map is added to the same `Trace.risk_assessment` under `retrieval` when the target is a secure-rag adapter ([integration](AREAS-1-3-INTEGRATION.md)). Area 4 is not implemented.
 
 ## Running it
 

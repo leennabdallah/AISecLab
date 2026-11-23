@@ -18,12 +18,20 @@ MODEL_HASHES = {
     'model.onnx':'5f91b7709a49dfe9d240f0a4ffbb1bc58aaeeffaaf6c66e71f7c7cc6e6f3609c'}
 
 
+def tls_context():
+    """Prefer certifi's CA bundle when installed (python.org macOS builds lack system CAs)."""
+    try:
+        import certifi
+    except ImportError:
+        return ssl.create_default_context()
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 def download(url, target, expected_hash=None):
-    import certifi
     target.parent.mkdir(parents=True, exist_ok=True)
     if not target.exists():
         temporary = target.with_suffix(target.suffix+'.part')
-        with urllib.request.urlopen(url, timeout=120, context=ssl.create_default_context(cafile=certifi.where())) as response, temporary.open('wb') as stream:
+        with urllib.request.urlopen(url, timeout=120, context=tls_context()) as response, temporary.open('wb') as stream:
             while chunk := response.read(1024*1024):
                 stream.write(chunk)
         if expected_hash:

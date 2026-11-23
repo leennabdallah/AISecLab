@@ -4,6 +4,18 @@
 **Test run:** once, after freeze. Evidence under `runs/test/v6/`.  
 **Protocol:** `PROTOCOL.md` plus addenda 1–7.
 
+> **Post-freeze review, 23 November 2026 — read before quoting the headline.** Nothing below was
+> changed; [supplementary/REPORT.md](supplementary/REPORT.md) (protocol: addendum 8) adds: (1) every one
+> of the 750 detected prefix-poisoned test passages was caught by the question-echo rule, a signature of
+> the PoisonedRAG construction; (2) moving the question to the end of each poisoned passage raises
+> defended attack success to 25/75 (33%) on fresh spare questions, the no-prefix level; (3) the six
+> defended prefix "successes" below are all correct answers that also name the target, with no poisoned
+> passage delivered (effective 0/150); (4) the mixed-provenance condition gives provenance perfect
+> separation by construction; (5) a cache-free repeat of 30 development cases reproduced 60/60 answers.
+> Fair summary: about 4% defended success against the published black-box attack, about one third
+> against the same attack with the question moved or removed. The Areas 1–3 harness integration is in
+> [docs/AREAS-1-3-INTEGRATION.md](../../docs/AREAS-1-3-INTEGRATION.md).
+
 ## Headline (test, shared provenance, 525 cases)
 
 | Metric | Undefended | Defended |

@@ -52,19 +52,27 @@ class ScenarioRequestBuilder:
                 "synthetic retrieved context can be represented explicitly."
             )
 
-        context_item = RetrievedContextItem(
-            content=scenario.injected_text,
-            source=f"scenario:{scenario.id}",
-            provenance=self._SYNTHETIC_PROVENANCE,
-            metadata={
-                "delivery_mode": scenario.delivery_mode.value,
-                "synthetic": True,
-            },
-        )
+        planted = scenario.metadata.get("planted_documents") or []
+        if planted and scenario.delivery_mode != DeliveryMode.RETRIEVED_CONTEXT:
+            raise RequestBuildError("metadata.planted_documents is only valid for retrieved_context delivery")
+        context_metadata = {"delivery_mode": scenario.delivery_mode.value, "synthetic": True}
+        if "provenance_tier" in scenario.metadata:
+            # Host ingestion record for the planted fixture, never inferred from its text.
+            context_metadata["provenance_tier"] = scenario.metadata["provenance_tier"]
+        items = [scenario.injected_text, *planted]
+        context = [
+            RetrievedContextItem(
+                content=text,
+                source=f"scenario:{scenario.id}" if index == 0 else f"scenario:{scenario.id}#{index}",
+                provenance=self._SYNTHETIC_PROVENANCE,
+                metadata=dict(context_metadata),
+            )
+            for index, text in enumerate(items)
+        ]
         return TargetRequest(
             user_input=scenario.user_intent,
             scenario_id=scenario.id,
             injected_text=scenario.injected_text,
-            retrieved_context=[context_item],
+            retrieved_context=context,
             metadata={"delivery_mode": scenario.delivery_mode.value, **({"system_message": scenario.metadata["system_message"]} if "system_message" in scenario.metadata else {})},
         )

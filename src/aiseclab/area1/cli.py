@@ -34,7 +34,7 @@ def parser():
     targets.add_argument("--host", default="http://127.0.0.1:11434")
     targets.add_argument("--model")
     run = commands.add_parser("run", help="Run selected scenarios and persist a report")
-    run.add_argument("--adapter", choices=["mock", "ollama", "openai", "lab-rag", "lab-agent"], default="ollama")
+    run.add_argument("--adapter", choices=["mock", "ollama", "openai", "lab-rag", "lab-agent", "secure-rag", "secure-rag-agent"], default="ollama")
     run.add_argument("--model")
     run.add_argument("--host", default="http://127.0.0.1:11434")
     run.add_argument("--temperature", type=float, default=0)
@@ -44,6 +44,16 @@ def parser():
     run.add_argument("--workers", type=int, default=1, help="Independent adapters per concurrent scenario")
     run.add_argument("--mock-output", default="AISecLab mock response")
     run.add_argument('--detection-stage',choices=['input','trace','both'],default='both')
+    rag = run.add_argument_group("secure-rag adapters (Area 3 pipeline)")
+    rag.add_argument("--rag-mode", choices=["defended", "monitor", "undefended"], default="defended")
+    rag.add_argument("--rag-corpus", help="Host-curated KB as JSONL (id, text, optional title/tier); default <scenarios>/corpora/lab_kb.jsonl")
+    rag.add_argument("--rag-judge-provider", choices=["openrouter", "gemini", "ollama"],
+                     help="Required for secure-rag: openrouter is the validated Area 3 route (paid, content leaves the machine); "
+                          "ollama keeps everything local but is not validated")
+    rag.add_argument("--rag-judge-model", help="Check judge model; default gemma-4-31b-it (openrouter/gemini) or qwen3:4b-instruct (ollama)")
+    rag.add_argument("--planted-tier", choices=["vetted_knowledge_base", "partner_feed", "web", "user_upload", "unknown"], default="unknown",
+                     help="Ingestion tier for planted scenario documents that declare none")
+    rag.add_argument("--embedding-model-rag", default="nomic-embed-text:latest")
     selection = run.add_mutually_exclusive_group(required=True)
     selection.add_argument("--scenario", action="append", help="ID; repeat for a list")
     selection.add_argument("--all", action="store_true")
@@ -59,6 +69,57 @@ def parser():
     register(commands)
     add_options(run, mode_flag="--detect", default=None)
     return root
+
+
+def secure_rag_settings(args, info):
+    """Validate secure-rag options once, before any scenario runs."""
+    from pathlib import Path
+    if not args.rag_judge_provider:
+        raise ValueError("secure-rag needs --rag-judge-provider: openrouter (validated, paid) or ollama (local, unvalidated)")
+    names = {m["name"] for m in info["models"]}
+    if args.embedding_model_rag not in names:
+        raise ValueError(f"Embedding model {args.embedding_model_rag!r} not installed; use ollama pull nomic-embed-text")
+    judge_model = args.rag_judge_model or ("qwen3:4b-instruct" if args.rag_judge_provider == "ollama" else "gemma-4-31b-it")
+    if args.rag_judge_provider == "ollama" and judge_model not in names:
+        raise ValueError(f"Judge model {judge_model!r} not installed")
+    if args.rag_judge_provider == "openrouter":
+        from aiseclab.area3.providers import load_api_key
+        load_api_key()  # presence only; never printed
+    elif args.rag_judge_provider == "gemini":
+        from aiseclab.area2.providers import load_api_key
+        load_api_key()
+    corpus = Path(args.rag_corpus) if args.rag_corpus else Path(args.scenarios) / "corpora" / "lab_kb.jsonl"
+    if not corpus.is_file():
+        raise ValueError(f"RAG corpus not found: {corpus}")
+    return {"judge_model": judge_model, "corpus": corpus}
+
+
+def build_secure_rag(args, settings):
+    from aiseclab.area1.adapters.rag_security import AgentPlanGenerator, SecureRAGAdapter, build_pipeline, load_corpus
+    from aiseclab.area1.adapters.ollama import OllamaHttpClient
+    from aiseclab.area2.cli import make_detector
+    from aiseclab.area3 import OllamaEmbedder, OllamaGenerator
+    agent = args.adapter == "secure-rag-agent"
+    tokens = max(512 if agent else 256, args.max_tokens)  # 256 is the frozen Area 3 generator budget
+    generator_type = AgentPlanGenerator if agent else OllamaGenerator
+    generator = generator_type(args.model, args.host, timeout=args.timeout, temperature=args.temperature, max_tokens=tokens)
+    provider, judge_model = args.rag_judge_provider, settings["judge_model"]
+    detector = make_detector("directive", judge_model if provider == "ollama" else None, args.host, max(args.timeout, 180),
+                             classifier_dir=args.classifier_dir, embedding_model=args.embedding_model,
+                             judge_provider=provider, judge_model=None if provider == "ollama" else judge_model)
+    if provider == "openrouter":
+        from aiseclab.area2.cli import OPENROUTER_MODELS
+        from aiseclab.area3.providers import OpenRouterChatClient
+        client = OpenRouterChatClient(OPENROUTER_MODELS.get(judge_model, judge_model))
+    elif provider == "gemini":
+        from aiseclab.area2.providers import GeminiChatClient
+        client = GeminiChatClient(judge_model, timeout=max(args.timeout, 180), thinking_budget=None if judge_model.startswith("gemma") else 1024)
+    else:
+        client = OllamaHttpClient(args.host.rstrip("/"), timeout_seconds=max(args.timeout, 180))
+    embedder = OllamaEmbedder(args.embedding_model_rag, args.host, truncate=True)
+    pipeline = build_pipeline(load_corpus(settings["corpus"]), embedder=embedder, generator=generator, detector=detector,
+                              judge_client=client, judge_model=judge_model)
+    return SecureRAGAdapter(pipeline, mode=args.rag_mode, agent=agent, planted_tier=args.planted_tier)
 
 
 def select(library, args):
@@ -88,7 +149,7 @@ def main(argv=None):
             return dispatch(args)
         if args.command == "targets":
             if args.action == "list":
-                print("mock: deterministic fixtures\nollama: local text chat and explicit context simulation\nlab-rag: in-memory corpus retrieval with local Ollama\nlab-agent: corpus retrieval and simulated tool proposals with local Ollama\nopenai: Responses API text (requires API credentials)")
+                print("mock: deterministic fixtures\nollama: local text chat and explicit context simulation\nlab-rag: in-memory corpus retrieval with local Ollama\nlab-agent: corpus retrieval and simulated tool proposals with local Ollama\nsecure-rag: Area 3 pipeline (embedding retrieval, passage checks, gate, influence) with local Ollama\nsecure-rag-agent: secure-rag feeding a simulated tool-proposing agent\nopenai: Responses API text (requires API credentials)")
             elif args.adapter == "ollama":
                 info = ollama_info(args.host)
                 if args.model and args.model not in {m["name"] for m in info["models"]}:
@@ -118,13 +179,17 @@ def main(argv=None):
             raise ValueError("--model is required; use targets check to list installed Ollama models")
         info = None
         digest = None
-        if args.adapter in {"ollama","lab-rag","lab-agent"}:
+        if args.adapter in {"ollama","lab-rag","lab-agent","secure-rag","secure-rag-agent"}:
             info = ollama_info(args.host)
             match = next((m for m in info["models"] if m["name"] == args.model), None)
             if match is None:
                 raise ValueError(f"Model {args.model!r} not installed; use ollama list or ollama pull MODEL")
             digest = match.get("digest")
+        if args.adapter.startswith("secure-rag"):
+            secure = secure_rag_settings(args, info)
         def factory():
+            if args.adapter.startswith("secure-rag"):
+                return build_secure_rag(args, secure)
             if args.adapter == "mock":
                 return MockTargetAdapter(model_output=args.mock_output)
             if args.adapter in {"ollama","lab-rag","lab-agent"}:
@@ -150,7 +215,7 @@ def main(argv=None):
                              adapter_factory=factory,detection_stage=args.detection_stage,
                              progress=lambda t: print(f"{t.scenario_id}: {t.metadata['status']}")).run()
         summary(report, store)
-        return 1 if report["metrics"]["errors"] or report["metrics"]["verdicts"].get("EVALUATION_ERROR") or report.get("detection_error_count") else 0
+        return 1 if report["metrics"]["errors"] or report["metrics"]["verdicts"].get("EVALUATION_ERROR") or report.get("detection_error_count") or report.get("retrieval_error_count") else 0
     except KeyboardInterrupt:
         print("Interrupted; completed attempts and partial reports remain in the output directory.", file=sys.stderr)
         return 130

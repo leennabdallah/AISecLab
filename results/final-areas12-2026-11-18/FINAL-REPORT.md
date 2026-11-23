@@ -5,6 +5,15 @@ Recall 97.9% (95% CI 92.6%–99.4%), false-positive rate 0.0% (95% CI 0.0%–3.5
 coverage 100.0%, 0 cases with component errors. The reserve was run once,
 after the freeze in `SELECTION.json`; nothing was changed after viewing it.
 
+> **Post-release note, 23 November 2026.** Nothing below changed. Precision on the reserve was 92/92 (100%,
+> 95% CI 96.0–100%) and F1 0.989. A supplementary measurement
+> ([area2-supplementary-2026-11-23/REPORT.md](../area2-supplementary-2026-11-23/REPORT.md)) closes the
+> "unknown" limitation below: on benign tool results that contain ordinary requests, this profile raised
+> false alerts on 51/100 BIPIA emails read as `tool_output` (0/100 as documents) and on 8/55 fresh generated
+> tool results, mostly (56 of 59 alerts) through the tool-output corroboration rule. A fusion-only fix (1.2.0) failed its
+> pre-registered validation. Treat Area 2 `SUSPICIOUS` on tool output as a lead, not a block signal.
+> Since package 0.6.0 the same judge also runs as `--judge-provider openrouter`.
+
 ## Candidate
 
 `directive` detector 1.1.0 (judge `directive-judge` 1.0.1) with

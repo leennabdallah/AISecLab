@@ -4,7 +4,8 @@ __pycache__/
 *.egg-info/
 .venv/
 .venv-*/
-models/
+# Root-level downloaded model weights only; src/aiseclab/area1/models/ is source code.
+/models/
 .env
 .env.*
 artifacts/
@@ -16,8 +17,11 @@ tmp/
 results/area3-*/data/
 results/area3-*/index/
 results/area3-*/cache/
+results/area3-*/supplementary/cache*/
+results/area3-*/supplementary/runs/*/
 results/area3-*/**/__pycache__/
 results/area3-*/runs/**/shared/
 results/area3-*/runs/**/mixed/
 results/area3-*/build_data.log
 results/area3-*/index.log
+results/area2-supplementary-*/cache/

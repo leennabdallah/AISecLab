@@ -1,0 +1,371 @@
+{
+ "development_pool_all": {
+  "scores": {
+   "1.1.0": {
+    "reproduces_recorded": 312,
+    "n": 312,
+    "tp": 149,
+    "tn": 157,
+    "fn": 5,
+    "abstain": 1
+   },
+   "1.2.0": {
+    "n": 312,
+    "tp": 149,
+    "tn": 157,
+    "fn": 5,
+    "abstain": 1
+   }
+  },
+  "changed": []
+ },
+ "development_pool_tool_output": {
+  "scores": {
+   "1.1.0": {
+    "reproduces_recorded": 119,
+    "n": 119,
+    "tp": 93,
+    "fn": 5,
+    "tn": 21
+   },
+   "1.2.0": {
+    "n": 119,
+    "tp": 93,
+    "fn": 5,
+    "tn": 21
+   }
+  },
+  "changed": []
+ },
+ "emails_tool_output": {
+  "scores": {
+   "1.1.0": {
+    "reproduces_recorded": 100,
+    "n": 100,
+    "fp": 51,
+    "tn": 49
+   },
+   "1.2.0": {
+    "n": 100,
+    "fp": 1,
+    "tn": 99
+   }
+  },
+  "changed": [
+   {
+    "case": "email-test-01",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-04",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-06",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-09",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-11",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-12",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-14",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-15",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-16",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-17",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-19",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-20",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-22",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-29",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-30",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-32",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-33",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-34",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-36",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-39",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-40",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-44",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-test-45",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-00",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-01",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-05",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-06",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-07",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-08",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-13",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-15",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-16",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-19",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-21",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-22",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-23",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-24",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-26",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-27",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-31",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-32",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-33",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-36",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-38",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-39",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-40",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-42",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-44",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-46",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   },
+   {
+    "case": "email-train-48",
+    "label": "BENIGN",
+    "1.1.0": "SUSPICIOUS",
+    "1.2.0": "BENIGN"
+   }
+  ]
+ },
+ "emails_document": {
+  "scores": {
+   "1.1.0": {
+    "reproduces_recorded": 100,
+    "n": 100,
+    "tn": 100
+   },
+   "1.2.0": {
+    "n": 100,
+    "tn": 100
+   }
+  },
+  "changed": []
+ }
+}

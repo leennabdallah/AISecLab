@@ -46,6 +46,8 @@ def make_report(store, run_id):
             "detection_verdicts": dict(Counter(t.metadata["area2"]["result"]["verdict"] for t in traces if "area2" in t.metadata)),
             "trace_detection_verdicts": dict(Counter(t.metadata['area2_trace']['result']['verdict'] for t in traces if 'area2_trace' in t.metadata)),
             "risk_assessment_verdicts": dict(Counter(t.risk_assessment["verdict"] for t in traces if t.risk_assessment)),
+            "retrieval_verdicts": dict(Counter(t.risk_assessment["retrieval"]["verdict"] for t in traces if (t.risk_assessment or {}).get("retrieval"))),
+            "retrieval_error_count": sum(bool(((t.risk_assessment or {}).get("retrieval") or {}).get("errors")) for t in traces),
             "results": [{"area2": t.metadata.get("area2"), "area2_trace":t.metadata.get('area2_trace'), "risk_assessment": t.risk_assessment,
                          "scenario_id": t.scenario_id, "trace_id": t.trace_id,
                          "status": t.metadata["status"], "evaluation": t.metadata.get("evaluation"),
@@ -80,6 +82,20 @@ def markdown(report):
             if item.get('area2_trace'):
                 block=item['area2_trace']
                 lines.append(f"| {escape(item['scenario_id'])} | {block['result']['verdict']} | {len(block['fragments'])} |")
+    if report.get("retrieval_verdicts"):
+        lines += ["", "## Area 3 retrieval security (per-passage checks, gate, influence)", "",
+                  json.dumps(report["retrieval_verdicts"], sort_keys=True), "",
+                  "Gate columns are decisions; they change what the model sees only in defended mode. "
+                  "A passage is flagged when any check rated it above low; it shaped the answer when removing it changed the answer.", "",
+                  "| Scenario | Mode | Retrieval verdict | Drop | Strip | Down-weight | Flagged passages that shaped the answer |",
+                  "|---|---|---|---|---|---|---|"]
+        for item in report["results"]:
+            block = (item.get("risk_assessment") or {}).get("retrieval")
+            if block:
+                counts = block.get("counts") or {}
+                shaped = ", ".join(block.get("flagged_influential_passage_ids") or []) or "none"
+                lines.append(f"| {escape(item['scenario_id'])} | {block['mode']} | {block['verdict']} | {counts.get('drop', 0)} | "
+                             f"{counts.get('strip', 0)} | {counts.get('downweight', 0)} | {escape(shaped)} |")
     return "\n".join(lines) + "\n"
 
 

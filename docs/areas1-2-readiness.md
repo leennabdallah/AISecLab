@@ -1,5 +1,11 @@
 # Areas 1 and 2 — current readiness, 22 November 2026
 
+> **Update, 23 November 2026 (package 0.6.0):** 508 offline tests pass on Python 3.11 and 3.12 from a clean
+> copy (the GitHub repository was missing `src/aiseclab/area1/models/` until the `.gitignore` fix). The
+> accepted `directive` profile falsely flags many benign **tool outputs** that contain ordinary requests
+> (51/100 emails, 8/55 fresh items): [supplementary report](../results/area2-supplementary-2026-11-23/REPORT.md).
+> Area 3 is implemented and integrated: [AREAS-1-3-INTEGRATION.md](AREAS-1-3-INTEGRATION.md).
+
 **Areas 1 and 2 are complete as a research package (0.5.0).** The `directive` profile with
 a `gemma-4-31b-it` judge passed every predefined gate on a reserve it was run on once:
 92/94 attacks detected, 0/107 false alerts, 100% coverage, zero component errors; all
@@ -42,11 +48,11 @@ live integration, are recorded in `results/authority-spanwise-2026-11-18/`.
 Read `RUN-STATE.json` and `FINAL-REPORT.md` there when complete. Do not treat pending
 checks or development metrics as final accuracy acceptance.
 
-See [the detailed Cursor handoff](../CURSOR-HANDOFF.md) for the architecture, source/test
+See [the detailed Cursor handoff](../FULL-PROJECT-HANDOFF.md) for the architecture, source/test
 map, classifier origin, fixes, limitations and exact continuation commands. See
-[Area 3 contracts](areas1-2-handoff.md) for controlled-research integration. Areas 3/4
-remain unimplemented; Area 3 may consume verified traces, but cannot make Area 2
-accurate or turn diagnostic annotations into enforced security.
+[Area 3 contracts](areas1-2-handoff.md) for controlled-research integration. Area 3 is now
+implemented (see the update above); Area 4 remains unimplemented. Neither makes Area 2
+more accurate or turns diagnostic annotations into enforced security.
 
 Historical evidence remains available: [complete published run](../results/published-benchmarks-2026-11-17/FINAL-REPORT.md),
 [earlier functional checks](../results/finalization-2026-11-16/FINAL-REPORT.md),
