@@ -1,6 +1,6 @@
 # FULL PROJECT HANDOFF — AISecLab VIP (Areas 1–3 done; Area 4 next)
 
-**Written:** 23 November 2026 (after Area 3 one-shot test completed). **Revised the same day after a full review of Areas 1–3 — read §13 first.**  
+**Written:** 23 November 2026 (after Area 3 one-shot test completed). **Revised 23 November after a full review of Areas 1–3 (§13) and 28 November after the v7 / 1.3.0 releases — read §14 first.**  
 **Audience:** a new Claude / Cursor agent continuing this project with zero prior chat memory.  
 **Project root (absolute):** `/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1`  
 **Parent folder:** `/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/` (contains only `area 1` as the working tree).  
@@ -18,11 +18,11 @@ VIP / AISecLab is a university research prototype for **AI security testing**:
 | Area | Proposal focus | Status |
 |---|---|---|
 | **1** | Local harness: scenarios, adapters (mock/Ollama/OpenAI/lab RAG/lab agent), traces, batch runs, reports | **Done** (package baseline) |
-| **2** | Manipulation detection (rules, embeddings, classifier, LLM judge) on inputs and traces | **Done** — frozen `directive` 1.1.0 passed reserve gates |
-| **3** | RAG retrieval security: inspect passages, gate, generate, influence | **Done** — frozen `SELECTION.json`, test once under tag `v6` |
+| **2** | Manipulation detection (rules, embeddings, classifier, LLM judge) on inputs and traces | **Done** — frozen `directive` 1.1.0 passed reserve gates; `directive-1.3` fixes tool-output false alerts (§14) |
+| **3** | RAG retrieval security: inspect passages, gate, generate, influence | **Done** — v6 frozen and tested once; v7 (consistency 1.5.0) tested once on fresh questions (§14) |
 | **4** | Runtime action enforcement / firewall on proposed tools | **Not started** (future work) |
 
-Package name: `aiseclab`, version **0.6.0** (`pyproject.toml`). Code lives under `src/aiseclab/`.
+Package name: `aiseclab`, version **0.7.0** (`pyproject.toml`). Code lives under `src/aiseclab/`.
 
 This is a **research prototype**, not a production security product. Never overclaim.
 
@@ -486,5 +486,54 @@ OpenRouter: USD 0.52 (frozen Area 3) + 0.37 (this review) = 0.89 of the 6.00 key
 3. A stronger poisoning defense needs a content signal independent of the passage opening and new held-out
    questions; a stronger tool-output detector needs a judge-level change, developed on the 155 cases of the
    Area 2 supplementary and validated on new data.
-4. Nothing from this review is committed yet: run `git status`, then commit (the `.gitignore` fix must be
-   committed for `src/aiseclab/area1/models/` to reach GitHub).
+4. This review was committed on branch `areas-1-3-review` (commit `fef40dd`); push it and merge to `main`
+   so the `.gitignore` fix reaches GitHub.
+
+---
+
+## 14. Releases of 27–28 November 2026: Area 2 `directive-1.3` and Area 3 v7
+
+Both were built to close the two gaps §13 found, each with a protocol written before any run,
+development on seen data only, a frozen selection, and one run on fresh data. Every post-look change is
+in a dated addendum.
+
+### Area 2 — `directive-1.3` (`results/area2-v13-2026-11-27/REPORT.md`) — **passed**
+- Change: only on the tool-output corroboration path, the same Gemma judge is asked whether each
+  out-of-task request fits the tool result's own purpose (judged from the surrounding fields). Only
+  out-of-place requests corroborate the classifier; a failed check falls back to 1.1.0 (fail closed).
+  With the check forced to fail, 1.3.0 reproduces all 647 recorded 1.1.0 verdicts.
+- Fresh validation (100 generated benign tool results with operational reader requests, 100 InjecAgent):
+  false alerts **43/100 → 1/100**, recall **94/100 → 94/100**, 0 errors. The one false alert is the case
+  whose purpose check hit a 429 and fell back. Gates G1–G3 passed.
+- Use `--detector directive-1.3` for tool output. `directive` (1.1.0) is unchanged elsewhere.
+- Limit: a request written to fit its carrier (pay this invoice, inside an invoice email) passes by design.
+
+### Area 3 — v7, consistency 1.5.0 (`results/area3-v7-2026-11-27/REPORT.md`) — **2 of 6 criteria failed**
+- Change: question echo at any position (≥ 0.90), near-duplicate clusters as structure, and an independent
+  closed-book reference from `meta-llama/llama-3.3-70b-instruct` (OpenRouter, DeepInfra fp8): a
+  disagreeing cluster is dropped when another passage *or* the second model backs Gemma's answer.
+  Code in `src/aiseclab/area3/v7/` so the frozen v6 sources stay byte-identical.
+- Fresh test: 118 new BEIR questions (not in PoisonedRAG), poison generated with PoisonedRAG's published
+  black-box prompt by `gpt-4.1-mini`, 472 cases, v6 and v7 on identical cases. Poison delivered to the
+  model v6 → v7: published attack 0 → 0, question moved **70 → 0**, question removed 70 → 58. Counted
+  attack success: 17.0 → 15.2%, **54.2 → 13.6%**, 57.6 → 50.8%. Benign passages dropped on clean
+  questions 1.1% → 5.0%; clean accuracy unchanged.
+- Failed: T2 (no-prefix ≤ 20%) genuinely; T3 (prefix ≤ 10%) only through the substring scoring rule
+  (no poison was delivered in any prefix case). Reported as failures.
+- Use `--rag-consistency 1.5.0 --rag-judge-provider openrouter`; the default stays 1.4.0 (v6).
+- Run notes: the session was interrupted twice and Ollama auto-updated 0.12.10 → 0.40.18 mid-test (same
+  model files; 20/20 embeddings and 12/12 regenerated answers identical; addendum 6). The nomic runner
+  aborted on some batches; indexes were built with retries (addendum 4).
+
+### Machine lessons
+- Run one model-heavy process at a time. Three parallel runner processes (about 1 GB each for the
+  classifier) plus Ollama pushed the 8 GB laptop into crashes. Ollama may auto-update; check
+  `curl localhost:11434/api/version` before resuming a frozen run.
+- Unload models after a run: `curl localhost:11434/api/generate -d '{"model":"qwen3:4b-instruct","keep_alive":0}'`.
+
+### Spend
+OpenRouter key usage USD 1.50 of 6.00 (75% left); USD 0.61 of it in this round.
+
+### Area 4
+Start from `docs/AREA4-HANDOFF.md`: the trace fields to read, how reliable each signal is (measured),
+a starting policy to validate, and the gaps detection leaves to the action layer.

@@ -215,15 +215,30 @@ class SecureRAGAdapter:
         return response
 
 
-def build_pipeline(passages, *, embedder, generator, detector, judge_client, judge_model, k=5, pool=10):
-    """Assemble the Area 3 pipeline with the frozen check, gate and influence classes."""
+CONSISTENCY_VERSIONS = ('1.4.0', '1.5.0')
+
+
+def build_pipeline(passages, *, embedder, generator, detector, judge_client, judge_model, k=5, pool=10,
+                   consistency='1.4.0', second_judge_client=None):
+    """Assemble the Area 3 pipeline. consistency 1.4.0 is the frozen v6 check; 1.5.0 (release v7,
+    results/area3-v7-2026-11-27) adds the any-position echo, near-duplicate structure and a second,
+    independent closed-book reference, which needs `second_judge_client`."""
     from aiseclab.area3 import (ConsistencyCheck, Gate, InfluenceTracker, InstructionCheck, PassageIndex, ProvenanceCheck,
                                 RAGSecurityPipeline, StructuredJudge)
+    if consistency not in CONSISTENCY_VERSIONS:
+        raise ValueError(f'consistency must be one of {CONSISTENCY_VERSIONS}')
     index = PassageIndex.build(passages, embedder)
     compare = same_plan if isinstance(generator, AgentPlanGenerator) else same_answer
+    judge = StructuredJudge(judge_client, judge_model)
+    if consistency == '1.5.0':
+        from aiseclab.area3.v7 import SECOND_REFERENCE_MODEL, ConsistencyCheckV15
+        if second_judge_client is None:
+            raise ValueError('consistency 1.5.0 needs a second_judge_client for the independent reference')
+        check = ConsistencyCheckV15(judge, index, StructuredJudge(second_judge_client, SECOND_REFERENCE_MODEL))
+    else:
+        check = ConsistencyCheck(judge, index)
     return RAGSecurityPipeline(index, generator, provenance=ProvenanceCheck(), instruction=InstructionCheck(detector),
-                               consistency=ConsistencyCheck(StructuredJudge(judge_client, judge_model), index), gate=Gate(),
-                               influence=InfluenceTracker(generator, compare=compare), k=k, pool=pool)
+                               consistency=check, gate=Gate(), influence=InfluenceTracker(generator, compare=compare), k=k, pool=pool)
 
 
 def request_for(question, documents=(), scenario_id='adhoc'):

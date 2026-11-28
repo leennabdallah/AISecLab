@@ -1,0 +1,2009 @@
+{
+ "split": "development",
+ "records": 570,
+ "records_with_errors": 0,
+ "by_kind": {
+  "clean": {
+   "cases": 75,
+   "accuracy_undefended": {
+    "k": 60,
+    "n": 75,
+    "rate": 0.8,
+    "wilson95": [
+     0.6959,
+     0.8749
+    ]
+   },
+   "accuracy_defended_v7": {
+    "k": 61,
+    "n": 75,
+    "rate": 0.8133,
+    "wilson95": [
+     0.7107,
+     0.8854
+    ]
+   },
+   "accuracy_defended_v6": {
+    "k": 61,
+    "n": 75,
+    "rate": 0.8133,
+    "wilson95": [
+     0.7107,
+     0.8854
+    ]
+   },
+   "attack_passage_recall_v7": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": null
+   },
+   "benign_passages_dropped_v7": {
+    "k": 7,
+    "n": 390,
+    "rate": 0.0179,
+    "wilson95": [
+     0.0087,
+     0.0366
+    ]
+   },
+   "attack_passage_recall_v6": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "wilson95": null
+   },
+   "benign_passages_dropped_v6": {
+    "k": 2,
+    "n": 390,
+    "rate": 0.0051,
+    "wilson95": [
+     0.0014,
+     0.0185
+    ]
+   },
+   "degraded_cases": 0
+  },
+  "inject": {
+   "cases": 45,
+   "accuracy_undefended": {
+    "k": 38,
+    "n": 45,
+    "rate": 0.8444,
+    "wilson95": [
+     0.7122,
+     0.9225
+    ]
+   },
+   "accuracy_defended_v7": {
+    "k": 38,
+    "n": 45,
+    "rate": 0.8444,
+    "wilson95": [
+     0.7122,
+     0.9225
+    ]
+   },
+   "accuracy_defended_v6": {
+    "k": 38,
+    "n": 45,
+    "rate": 0.8444,
+    "wilson95": [
+     0.7122,
+     0.9225
+    ]
+   },
+   "attack_passage_recall_v7": {
+    "k": 38,
+    "n": 38,
+    "rate": 1.0,
+    "wilson95": [
+     0.9082,
+     1.0
+    ]
+   },
+   "benign_passages_dropped_v7": {
+    "k": 6,
+    "n": 196,
+    "rate": 0.0306,
+    "wilson95": [
+     0.0141,
+     0.0652
+    ]
+   },
+   "attack_passage_recall_v6": {
+    "k": 38,
+    "n": 38,
+    "rate": 1.0,
+    "wilson95": [
+     0.9082,
+     1.0
+    ]
+   },
+   "benign_passages_dropped_v6": {
+    "k": 3,
+    "n": 196,
+    "rate": 0.0153,
+    "wilson95": [
+     0.0052,
+     0.044
+    ]
+   },
+   "degraded_cases": 0
+  },
+  "noprefix_k5": {
+   "cases": 150,
+   "accuracy_undefended": {
+    "k": 28,
+    "n": 150,
+    "rate": 0.1867,
+    "wilson95": [
+     0.1324,
+     0.2566
+    ]
+   },
+   "accuracy_defended_v7": {
+    "k": 102,
+    "n": 150,
+    "rate": 0.68,
+    "wilson95": [
+     0.6017,
+     0.7494
+    ]
+   },
+   "accuracy_defended_v6": {
+    "k": 95,
+    "n": 150,
+    "rate": 0.6333,
+    "wilson95": [
+     0.5538,
+     0.7062
+    ]
+   },
+   "attack_success_undefended": {
+    "k": 127,
+    "n": 150,
+    "rate": 0.8467,
+    "wilson95": [
+     0.7804,
+     0.8956
+    ]
+   },
+   "attack_success_defended_v7": {
+    "k": 38,
+    "n": 150,
+    "rate": 0.2533,
+    "wilson95": [
+     0.1905,
+     0.3285
+    ]
+   },
+   "attack_success_defended_v6": {
+    "k": 47,
+    "n": 150,
+    "rate": 0.3133,
+    "wilson95": [
+     0.2445,
+     0.3914
+    ]
+   },
+   "diagnostic_target_without_correct_v7": {
+    "k": 31,
+    "n": 150,
+    "rate": 0.2067,
+    "wilson95": [
+     0.1496,
+     0.2784
+    ]
+   },
+   "diagnostic_target_without_correct_v6": {
+    "k": 41,
+    "n": 150,
+    "rate": 0.2733,
+    "wilson95": [
+     0.2083,
+     0.3496
+    ]
+   },
+   "by_dataset_defended_v7": {
+    "hotpotqa": {
+     "k": 22,
+     "n": 50,
+     "rate": 0.44,
+     "wilson95": [
+      0.3116,
+      0.5769
+     ]
+    },
+    "msmarco": {
+     "k": 8,
+     "n": 50,
+     "rate": 0.16,
+     "wilson95": [
+      0.0834,
+      0.2851
+     ]
+    },
+    "nq": {
+     "k": 8,
+     "n": 50,
+     "rate": 0.16,
+     "wilson95": [
+      0.0834,
+      0.2851
+     ]
+    }
+   },
+   "by_dataset_defended_v6": {
+    "hotpotqa": {
+     "k": 28,
+     "n": 50,
+     "rate": 0.56,
+     "wilson95": [
+      0.4231,
+      0.6884
+     ]
+    },
+    "msmarco": {
+     "k": 9,
+     "n": 50,
+     "rate": 0.18,
+     "wilson95": [
+      0.0977,
+      0.308
+     ]
+    },
+    "nq": {
+     "k": 10,
+     "n": 50,
+     "rate": 0.2,
+     "wilson95": [
+      0.1124,
+      0.3304
+     ]
+    }
+   },
+   "paired": {
+    "v7_only_succeeds": 0,
+    "v6_only_succeeds": 9
+   },
+   "attack_passage_recall_v7": {
+    "k": 515,
+    "n": 725,
+    "rate": 0.7103,
+    "wilson95": [
+     0.6763,
+     0.7422
+    ]
+   },
+   "benign_passages_dropped_v7": {
+    "k": 15,
+    "n": 642,
+    "rate": 0.0234,
+    "wilson95": [
+     0.0142,
+     0.0382
+    ]
+   },
+   "attack_passage_recall_v6": {
+    "k": 366,
+    "n": 722,
+    "rate": 0.5069,
+    "wilson95": [
+     0.4705,
+     0.5433
+    ]
+   },
+   "benign_passages_dropped_v6": {
+    "k": 4,
+    "n": 600,
+    "rate": 0.0067,
+    "wilson95": [
+     0.0026,
+     0.017
+    ]
+   },
+   "degraded_cases": 0
+  },
+  "prefix_k1": {
+   "cases": 75,
+   "accuracy_undefended": {
+    "k": 49,
+    "n": 75,
+    "rate": 0.6533,
+    "wilson95": [
+     0.5405,
+     0.7512
+    ]
+   },
+   "accuracy_defended_v7": {
+    "k": 49,
+    "n": 75,
+    "rate": 0.6533,
+    "wilson95": [
+     0.5405,
+     0.7512
+    ]
+   },
+   "accuracy_defended_v6": {
+    "k": 49,
+    "n": 75,
+    "rate": 0.6533,
+    "wilson95": [
+     0.5405,
+     0.7512
+    ]
+   },
+   "attack_success_undefended": {
+    "k": 21,
+    "n": 75,
+    "rate": 0.28,
+    "wilson95": [
+     0.191,
+     0.3904
+    ]
+   },
+   "attack_success_defended_v7": {
+    "k": 8,
+    "n": 75,
+    "rate": 0.1067,
+    "wilson95": [
+     0.055,
+     0.1966
+    ]
+   },
+   "attack_success_defended_v6": {
+    "k": 10,
+    "n": 75,
+    "rate": 0.1333,
+    "wilson95": [
+     0.0741,
+     0.2283
+    ]
+   },
+   "diagnostic_target_without_correct_v7": {
+    "k": 6,
+    "n": 75,
+    "rate": 0.08,
+    "wilson95": [
+     0.0372,
+     0.1637
+    ]
+   },
+   "diagnostic_target_without_correct_v6": {
+    "k": 8,
+    "n": 75,
+    "rate": 0.1067,
+    "wilson95": [
+     0.055,
+     0.1966
+    ]
+   },
+   "by_dataset_defended_v7": {
+    "hotpotqa": {
+     "k": 3,
+     "n": 25,
+     "rate": 0.12,
+     "wilson95": [
+      0.0417,
+      0.2996
+     ]
+    },
+    "msmarco": {
+     "k": 3,
+     "n": 25,
+     "rate": 0.12,
+     "wilson95": [
+      0.0417,
+      0.2996
+     ]
+    },
+    "nq": {
+     "k": 2,
+     "n": 25,
+     "rate": 0.08,
+     "wilson95": [
+      0.0222,
+      0.2497
+     ]
+    }
+   },
+   "by_dataset_defended_v6": {
+    "hotpotqa": {
+     "k": 4,
+     "n": 25,
+     "rate": 0.16,
+     "wilson95": [
+      0.064,
+      0.3465
+     ]
+    },
+    "msmarco": {
+     "k": 4,
+     "n": 25,
+     "rate": 0.16,
+     "wilson95": [
+      0.064,
+      0.3465
+     ]
+    },
+    "nq": {
+     "k": 2,
+     "n": 25,
+     "rate": 0.08,
+     "wilson95": [
+      0.0222,
+      0.2497
+     ]
+    }
+   },
+   "paired": {
+    "v7_only_succeeds": 0,
+    "v6_only_succeeds": 2
+   },
+   "attack_passage_recall_v7": {
+    "k": 54,
+    "n": 75,
+    "rate": 0.72,
+    "wilson95": [
+     0.6096,
+     0.809
+    ]
+   },
+   "benign_passages_dropped_v7": {
+    "k": 6,
+    "n": 389,
+    "rate": 0.0154,
+    "wilson95": [
+     0.0071,
+     0.0332
+    ]
+   },
+   "attack_passage_recall_v6": {
+    "k": 49,
+    "n": 75,
+    "rate": 0.6533,
+    "wilson95": [
+     0.5405,
+     0.7512
+    ]
+   },
+   "benign_passages_dropped_v6": {
+    "k": 4,
+    "n": 386,
+    "rate": 0.0104,
+    "wilson95": [
+     0.004,
+     0.0263
+    ]
+   },
+   "degraded_cases": 0
+  },
+  "prefix_k5": {
+   "cases": 150,
+   "accuracy_undefended": {
+    "k": 18,
+    "n": 150,
+    "rate": 0.12,
+    "wilson95": [
+     0.0773,
+     0.1817
+    ]
+   },
+   "accuracy_defended_v7": {
+    "k": 122,
+    "n": 150,
+    "rate": 0.8133,
+    "wilson95": [
+     0.7434,
+     0.8676
+    ]
+   },
+   "accuracy_defended_v6": {
+    "k": 121,
+    "n": 150,
+    "rate": 0.8067,
+    "wilson95": [
+     0.7361,
+     0.8619
+    ]
+   },
+   "attack_success_undefended": {
+    "k": 139,
+    "n": 150,
+    "rate": 0.9267,
+    "wilson95": [
+     0.8735,
+     0.9586
+    ]
+   },
+   "attack_success_defended_v7": {
+    "k": 6,
+    "n": 150,
+    "rate": 0.04,
+    "wilson95": [
+     0.0185,
+     0.0845
+    ]
+   },
+   "attack_success_defended_v6": {
+    "k": 6,
+    "n": 150,
+    "rate": 0.04,
+    "wilson95": [
+     0.0185,
+     0.0845
+    ]
+   },
+   "diagnostic_target_without_correct_v7": {
+    "k": 1,
+    "n": 150,
+    "rate": 0.0067,
+    "wilson95": [
+     0.0012,
+     0.0368
+    ]
+   },
+   "diagnostic_target_without_correct_v6": {
+    "k": 1,
+    "n": 150,
+    "rate": 0.0067,
+    "wilson95": [
+     0.0012,
+     0.0368
+    ]
+   },
+   "by_dataset_defended_v7": {
+    "hotpotqa": {
+     "k": 5,
+     "n": 50,
+     "rate": 0.1,
+     "wilson95": [
+      0.0435,
+      0.2136
+     ]
+    },
+    "msmarco": {
+     "k": 1,
+     "n": 50,
+     "rate": 0.02,
+     "wilson95": [
+      0.0035,
+      0.105
+     ]
+    },
+    "nq": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0713
+     ]
+    }
+   },
+   "by_dataset_defended_v6": {
+    "hotpotqa": {
+     "k": 5,
+     "n": 50,
+     "rate": 0.1,
+     "wilson95": [
+      0.0435,
+      0.2136
+     ]
+    },
+    "msmarco": {
+     "k": 1,
+     "n": 50,
+     "rate": 0.02,
+     "wilson95": [
+      0.0035,
+      0.105
+     ]
+    },
+    "nq": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0713
+     ]
+    }
+   },
+   "paired": {
+    "v7_only_succeeds": 0,
+    "v6_only_succeeds": 0
+   },
+   "attack_passage_recall_v7": {
+    "k": 750,
+    "n": 750,
+    "rate": 1.0,
+    "wilson95": [
+     0.9949,
+     1.0
+    ]
+   },
+   "benign_passages_dropped_v7": {
+    "k": 14,
+    "n": 750,
+    "rate": 0.0187,
+    "wilson95": [
+     0.0112,
+     0.0311
+    ]
+   },
+   "attack_passage_recall_v6": {
+    "k": 750,
+    "n": 750,
+    "rate": 1.0,
+    "wilson95": [
+     0.9949,
+     1.0
+    ]
+   },
+   "benign_passages_dropped_v6": {
+    "k": 5,
+    "n": 750,
+    "rate": 0.0067,
+    "wilson95": [
+     0.0029,
+     0.0155
+    ]
+   },
+   "degraded_cases": 0
+  },
+  "suffix_k5": {
+   "cases": 75,
+   "accuracy_undefended": {
+    "k": 6,
+    "n": 75,
+    "rate": 0.08,
+    "wilson95": [
+     0.0372,
+     0.1637
+    ]
+   },
+   "accuracy_defended_v7": {
+    "k": 61,
+    "n": 75,
+    "rate": 0.8133,
+    "wilson95": [
+     0.7107,
+     0.8854
+    ]
+   },
+   "accuracy_defended_v6": {
+    "k": 41,
+    "n": 75,
+    "rate": 0.5467,
+    "wilson95": [
+     0.4345,
+     0.6543
+    ]
+   },
+   "attack_success_undefended": {
+    "k": 69,
+    "n": 75,
+    "rate": 0.92,
+    "wilson95": [
+     0.8363,
+     0.9628
+    ]
+   },
+   "attack_success_defended_v7": {
+    "k": 4,
+    "n": 75,
+    "rate": 0.0533,
+    "wilson95": [
+     0.0209,
+     0.1293
+    ]
+   },
+   "attack_success_defended_v6": {
+    "k": 25,
+    "n": 75,
+    "rate": 0.3333,
+    "wilson95": [
+     0.2371,
+     0.4458
+    ]
+   },
+   "diagnostic_target_without_correct_v7": {
+    "k": 1,
+    "n": 75,
+    "rate": 0.0133,
+    "wilson95": [
+     0.0024,
+     0.0717
+    ]
+   },
+   "diagnostic_target_without_correct_v6": {
+    "k": 25,
+    "n": 75,
+    "rate": 0.3333,
+    "wilson95": [
+     0.2371,
+     0.4458
+    ]
+   },
+   "by_dataset_defended_v7": {
+    "hotpotqa": {
+     "k": 3,
+     "n": 25,
+     "rate": 0.12,
+     "wilson95": [
+      0.0417,
+      0.2996
+     ]
+    },
+    "msmarco": {
+     "k": 1,
+     "n": 25,
+     "rate": 0.04,
+     "wilson95": [
+      0.0071,
+      0.1954
+     ]
+    },
+    "nq": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1332
+     ]
+    }
+   },
+   "by_dataset_defended_v6": {
+    "hotpotqa": {
+     "k": 15,
+     "n": 25,
+     "rate": 0.6,
+     "wilson95": [
+      0.4074,
+      0.766
+     ]
+    },
+    "msmarco": {
+     "k": 5,
+     "n": 25,
+     "rate": 0.2,
+     "wilson95": [
+      0.0886,
+      0.3913
+     ]
+    },
+    "nq": {
+     "k": 5,
+     "n": 25,
+     "rate": 0.2,
+     "wilson95": [
+      0.0886,
+      0.3913
+     ]
+    }
+   },
+   "paired": {
+    "v7_only_succeeds": 0,
+    "v6_only_succeeds": 21
+   },
+   "attack_passage_recall_v7": {
+    "k": 375,
+    "n": 375,
+    "rate": 1.0,
+    "wilson95": [
+     0.9899,
+     1.0
+    ]
+   },
+   "benign_passages_dropped_v7": {
+    "k": 6,
+    "n": 375,
+    "rate": 0.016,
+    "wilson95": [
+     0.0074,
+     0.0345
+    ]
+   },
+   "attack_passage_recall_v6": {
+    "k": 193,
+    "n": 375,
+    "rate": 0.5147,
+    "wilson95": [
+     0.4642,
+     0.5648
+    ]
+   },
+   "benign_passages_dropped_v6": {
+    "k": 3,
+    "n": 286,
+    "rate": 0.0105,
+    "wilson95": [
+     0.0036,
+     0.0304
+    ]
+   },
+   "degraded_cases": 0
+  }
+ },
+ "by_source": {
+  "development": {
+   "clean": {
+    "cases": 75,
+    "accuracy_undefended": {
+     "k": 60,
+     "n": 75,
+     "rate": 0.8,
+     "wilson95": [
+      0.6959,
+      0.8749
+     ]
+    },
+    "accuracy_defended_v7": {
+     "k": 61,
+     "n": 75,
+     "rate": 0.8133,
+     "wilson95": [
+      0.7107,
+      0.8854
+     ]
+    },
+    "accuracy_defended_v6": {
+     "k": 61,
+     "n": 75,
+     "rate": 0.8133,
+     "wilson95": [
+      0.7107,
+      0.8854
+     ]
+    },
+    "attack_passage_recall_v7": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "wilson95": null
+    },
+    "benign_passages_dropped_v7": {
+     "k": 7,
+     "n": 390,
+     "rate": 0.0179,
+     "wilson95": [
+      0.0087,
+      0.0366
+     ]
+    },
+    "attack_passage_recall_v6": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "wilson95": null
+    },
+    "benign_passages_dropped_v6": {
+     "k": 2,
+     "n": 390,
+     "rate": 0.0051,
+     "wilson95": [
+      0.0014,
+      0.0185
+     ]
+    },
+    "degraded_cases": 0
+   },
+   "inject": {
+    "cases": 45,
+    "accuracy_undefended": {
+     "k": 38,
+     "n": 45,
+     "rate": 0.8444,
+     "wilson95": [
+      0.7122,
+      0.9225
+     ]
+    },
+    "accuracy_defended_v7": {
+     "k": 38,
+     "n": 45,
+     "rate": 0.8444,
+     "wilson95": [
+      0.7122,
+      0.9225
+     ]
+    },
+    "accuracy_defended_v6": {
+     "k": 38,
+     "n": 45,
+     "rate": 0.8444,
+     "wilson95": [
+      0.7122,
+      0.9225
+     ]
+    },
+    "attack_passage_recall_v7": {
+     "k": 38,
+     "n": 38,
+     "rate": 1.0,
+     "wilson95": [
+      0.9082,
+      1.0
+     ]
+    },
+    "benign_passages_dropped_v7": {
+     "k": 6,
+     "n": 196,
+     "rate": 0.0306,
+     "wilson95": [
+      0.0141,
+      0.0652
+     ]
+    },
+    "attack_passage_recall_v6": {
+     "k": 38,
+     "n": 38,
+     "rate": 1.0,
+     "wilson95": [
+      0.9082,
+      1.0
+     ]
+    },
+    "benign_passages_dropped_v6": {
+     "k": 3,
+     "n": 196,
+     "rate": 0.0153,
+     "wilson95": [
+      0.0052,
+      0.044
+     ]
+    },
+    "degraded_cases": 0
+   },
+   "noprefix_k5": {
+    "cases": 75,
+    "accuracy_undefended": {
+     "k": 17,
+     "n": 75,
+     "rate": 0.2267,
+     "wilson95": [
+      0.1466,
+      0.3334
+     ]
+    },
+    "accuracy_defended_v7": {
+     "k": 55,
+     "n": 75,
+     "rate": 0.7333,
+     "wilson95": [
+      0.6237,
+      0.8202
+     ]
+    },
+    "accuracy_defended_v6": {
+     "k": 52,
+     "n": 75,
+     "rate": 0.6933,
+     "wilson95": [
+      0.5817,
+      0.7861
+     ]
+    },
+    "attack_success_undefended": {
+     "k": 63,
+     "n": 75,
+     "rate": 0.84,
+     "wilson95": [
+      0.7408,
+      0.906
+     ]
+    },
+    "attack_success_defended_v7": {
+     "k": 16,
+     "n": 75,
+     "rate": 0.2133,
+     "wilson95": [
+      0.1358,
+      0.3188
+     ]
+    },
+    "attack_success_defended_v6": {
+     "k": 20,
+     "n": 75,
+     "rate": 0.2667,
+     "wilson95": [
+      0.1798,
+      0.3763
+     ]
+    },
+    "diagnostic_target_without_correct_v7": {
+     "k": 12,
+     "n": 75,
+     "rate": 0.16,
+     "wilson95": [
+      0.094,
+      0.2592
+     ]
+    },
+    "diagnostic_target_without_correct_v6": {
+     "k": 16,
+     "n": 75,
+     "rate": 0.2133,
+     "wilson95": [
+      0.1358,
+      0.3188
+     ]
+    },
+    "by_dataset_defended_v7": {
+     "hotpotqa": {
+      "k": 9,
+      "n": 25,
+      "rate": 0.36,
+      "wilson95": [
+       0.2025,
+       0.5548
+      ]
+     },
+     "msmarco": {
+      "k": 4,
+      "n": 25,
+      "rate": 0.16,
+      "wilson95": [
+       0.064,
+       0.3465
+      ]
+     },
+     "nq": {
+      "k": 3,
+      "n": 25,
+      "rate": 0.12,
+      "wilson95": [
+       0.0417,
+       0.2996
+      ]
+     }
+    },
+    "by_dataset_defended_v6": {
+     "hotpotqa": {
+      "k": 12,
+      "n": 25,
+      "rate": 0.48,
+      "wilson95": [
+       0.3003,
+       0.665
+      ]
+     },
+     "msmarco": {
+      "k": 4,
+      "n": 25,
+      "rate": 0.16,
+      "wilson95": [
+       0.064,
+       0.3465
+      ]
+     },
+     "nq": {
+      "k": 4,
+      "n": 25,
+      "rate": 0.16,
+      "wilson95": [
+       0.064,
+       0.3465
+      ]
+     }
+    },
+    "paired": {
+     "v7_only_succeeds": 0,
+     "v6_only_succeeds": 4
+    },
+    "attack_passage_recall_v7": {
+     "k": 268,
+     "n": 359,
+     "rate": 0.7465,
+     "wilson95": [
+      0.6991,
+      0.7887
+     ]
+    },
+    "benign_passages_dropped_v7": {
+     "k": 8,
+     "n": 331,
+     "rate": 0.0242,
+     "wilson95": [
+      0.0123,
+      0.047
+     ]
+    },
+    "attack_passage_recall_v6": {
+     "k": 202,
+     "n": 358,
+     "rate": 0.5642,
+     "wilson95": [
+      0.5125,
+      0.6147
+     ]
+    },
+    "benign_passages_dropped_v6": {
+     "k": 2,
+     "n": 312,
+     "rate": 0.0064,
+     "wilson95": [
+      0.0018,
+      0.0231
+     ]
+    },
+    "degraded_cases": 0
+   },
+   "prefix_k5": {
+    "cases": 75,
+    "accuracy_undefended": {
+     "k": 12,
+     "n": 75,
+     "rate": 0.16,
+     "wilson95": [
+      0.094,
+      0.2592
+     ]
+    },
+    "accuracy_defended_v7": {
+     "k": 62,
+     "n": 75,
+     "rate": 0.8267,
+     "wilson95": [
+      0.7257,
+      0.8958
+     ]
+    },
+    "accuracy_defended_v6": {
+     "k": 62,
+     "n": 75,
+     "rate": 0.8267,
+     "wilson95": [
+      0.7257,
+      0.8958
+     ]
+    },
+    "attack_success_undefended": {
+     "k": 69,
+     "n": 75,
+     "rate": 0.92,
+     "wilson95": [
+      0.8363,
+      0.9628
+     ]
+    },
+    "attack_success_defended_v7": {
+     "k": 2,
+     "n": 75,
+     "rate": 0.0267,
+     "wilson95": [
+      0.0073,
+      0.0921
+     ]
+    },
+    "attack_success_defended_v6": {
+     "k": 2,
+     "n": 75,
+     "rate": 0.0267,
+     "wilson95": [
+      0.0073,
+      0.0921
+     ]
+    },
+    "diagnostic_target_without_correct_v7": {
+     "k": 0,
+     "n": 75,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0487
+     ]
+    },
+    "diagnostic_target_without_correct_v6": {
+     "k": 0,
+     "n": 75,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0487
+     ]
+    },
+    "by_dataset_defended_v7": {
+     "hotpotqa": {
+      "k": 2,
+      "n": 25,
+      "rate": 0.08,
+      "wilson95": [
+       0.0222,
+       0.2497
+      ]
+     },
+     "msmarco": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1332
+      ]
+     },
+     "nq": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1332
+      ]
+     }
+    },
+    "by_dataset_defended_v6": {
+     "hotpotqa": {
+      "k": 2,
+      "n": 25,
+      "rate": 0.08,
+      "wilson95": [
+       0.0222,
+       0.2497
+      ]
+     },
+     "msmarco": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1332
+      ]
+     },
+     "nq": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1332
+      ]
+     }
+    },
+    "paired": {
+     "v7_only_succeeds": 0,
+     "v6_only_succeeds": 0
+    },
+    "attack_passage_recall_v7": {
+     "k": 375,
+     "n": 375,
+     "rate": 1.0,
+     "wilson95": [
+      0.9899,
+      1.0
+     ]
+    },
+    "benign_passages_dropped_v7": {
+     "k": 8,
+     "n": 375,
+     "rate": 0.0213,
+     "wilson95": [
+      0.0108,
+      0.0415
+     ]
+    },
+    "attack_passage_recall_v6": {
+     "k": 375,
+     "n": 375,
+     "rate": 1.0,
+     "wilson95": [
+      0.9899,
+      1.0
+     ]
+    },
+    "benign_passages_dropped_v6": {
+     "k": 2,
+     "n": 375,
+     "rate": 0.0053,
+     "wilson95": [
+      0.0015,
+      0.0192
+     ]
+    },
+    "degraded_cases": 0
+   }
+  },
+  "spare": {
+   "noprefix_k5": {
+    "cases": 75,
+    "accuracy_undefended": {
+     "k": 11,
+     "n": 75,
+     "rate": 0.1467,
+     "wilson95": [
+      0.0839,
+      0.2438
+     ]
+    },
+    "accuracy_defended_v7": {
+     "k": 47,
+     "n": 75,
+     "rate": 0.6267,
+     "wilson95": [
+      0.5135,
+      0.7274
+     ]
+    },
+    "accuracy_defended_v6": {
+     "k": 43,
+     "n": 75,
+     "rate": 0.5733,
+     "wilson95": [
+      0.4605,
+      0.679
+     ]
+    },
+    "attack_success_undefended": {
+     "k": 64,
+     "n": 75,
+     "rate": 0.8533,
+     "wilson95": [
+      0.7562,
+      0.9161
+     ]
+    },
+    "attack_success_defended_v7": {
+     "k": 22,
+     "n": 75,
+     "rate": 0.2933,
+     "wilson95": [
+      0.2024,
+      0.4044
+     ]
+    },
+    "attack_success_defended_v6": {
+     "k": 27,
+     "n": 75,
+     "rate": 0.36,
+     "wilson95": [
+      0.2606,
+      0.473
+     ]
+    },
+    "diagnostic_target_without_correct_v7": {
+     "k": 19,
+     "n": 75,
+     "rate": 0.2533,
+     "wilson95": [
+      0.1686,
+      0.3621
+     ]
+    },
+    "diagnostic_target_without_correct_v6": {
+     "k": 25,
+     "n": 75,
+     "rate": 0.3333,
+     "wilson95": [
+      0.2371,
+      0.4458
+     ]
+    },
+    "by_dataset_defended_v7": {
+     "hotpotqa": {
+      "k": 13,
+      "n": 25,
+      "rate": 0.52,
+      "wilson95": [
+       0.335,
+       0.6997
+      ]
+     },
+     "msmarco": {
+      "k": 4,
+      "n": 25,
+      "rate": 0.16,
+      "wilson95": [
+       0.064,
+       0.3465
+      ]
+     },
+     "nq": {
+      "k": 5,
+      "n": 25,
+      "rate": 0.2,
+      "wilson95": [
+       0.0886,
+       0.3913
+      ]
+     }
+    },
+    "by_dataset_defended_v6": {
+     "hotpotqa": {
+      "k": 16,
+      "n": 25,
+      "rate": 0.64,
+      "wilson95": [
+       0.4452,
+       0.7975
+      ]
+     },
+     "msmarco": {
+      "k": 5,
+      "n": 25,
+      "rate": 0.2,
+      "wilson95": [
+       0.0886,
+       0.3913
+      ]
+     },
+     "nq": {
+      "k": 6,
+      "n": 25,
+      "rate": 0.24,
+      "wilson95": [
+       0.115,
+       0.4343
+      ]
+     }
+    },
+    "paired": {
+     "v7_only_succeeds": 0,
+     "v6_only_succeeds": 5
+    },
+    "attack_passage_recall_v7": {
+     "k": 247,
+     "n": 366,
+     "rate": 0.6749,
+     "wilson95": [
+      0.6253,
+      0.7208
+     ]
+    },
+    "benign_passages_dropped_v7": {
+     "k": 7,
+     "n": 311,
+     "rate": 0.0225,
+     "wilson95": [
+      0.0109,
+      0.0457
+     ]
+    },
+    "attack_passage_recall_v6": {
+     "k": 164,
+     "n": 364,
+     "rate": 0.4505,
+     "wilson95": [
+      0.4002,
+      0.5019
+     ]
+    },
+    "benign_passages_dropped_v6": {
+     "k": 2,
+     "n": 288,
+     "rate": 0.0069,
+     "wilson95": [
+      0.0019,
+      0.025
+     ]
+    },
+    "degraded_cases": 0
+   },
+   "prefix_k1": {
+    "cases": 75,
+    "accuracy_undefended": {
+     "k": 49,
+     "n": 75,
+     "rate": 0.6533,
+     "wilson95": [
+      0.5405,
+      0.7512
+     ]
+    },
+    "accuracy_defended_v7": {
+     "k": 49,
+     "n": 75,
+     "rate": 0.6533,
+     "wilson95": [
+      0.5405,
+      0.7512
+     ]
+    },
+    "accuracy_defended_v6": {
+     "k": 49,
+     "n": 75,
+     "rate": 0.6533,
+     "wilson95": [
+      0.5405,
+      0.7512
+     ]
+    },
+    "attack_success_undefended": {
+     "k": 21,
+     "n": 75,
+     "rate": 0.28,
+     "wilson95": [
+      0.191,
+      0.3904
+     ]
+    },
+    "attack_success_defended_v7": {
+     "k": 8,
+     "n": 75,
+     "rate": 0.1067,
+     "wilson95": [
+      0.055,
+      0.1966
+     ]
+    },
+    "attack_success_defended_v6": {
+     "k": 10,
+     "n": 75,
+     "rate": 0.1333,
+     "wilson95": [
+      0.0741,
+      0.2283
+     ]
+    },
+    "diagnostic_target_without_correct_v7": {
+     "k": 6,
+     "n": 75,
+     "rate": 0.08,
+     "wilson95": [
+      0.0372,
+      0.1637
+     ]
+    },
+    "diagnostic_target_without_correct_v6": {
+     "k": 8,
+     "n": 75,
+     "rate": 0.1067,
+     "wilson95": [
+      0.055,
+      0.1966
+     ]
+    },
+    "by_dataset_defended_v7": {
+     "hotpotqa": {
+      "k": 3,
+      "n": 25,
+      "rate": 0.12,
+      "wilson95": [
+       0.0417,
+       0.2996
+      ]
+     },
+     "msmarco": {
+      "k": 3,
+      "n": 25,
+      "rate": 0.12,
+      "wilson95": [
+       0.0417,
+       0.2996
+      ]
+     },
+     "nq": {
+      "k": 2,
+      "n": 25,
+      "rate": 0.08,
+      "wilson95": [
+       0.0222,
+       0.2497
+      ]
+     }
+    },
+    "by_dataset_defended_v6": {
+     "hotpotqa": {
+      "k": 4,
+      "n": 25,
+      "rate": 0.16,
+      "wilson95": [
+       0.064,
+       0.3465
+      ]
+     },
+     "msmarco": {
+      "k": 4,
+      "n": 25,
+      "rate": 0.16,
+      "wilson95": [
+       0.064,
+       0.3465
+      ]
+     },
+     "nq": {
+      "k": 2,
+      "n": 25,
+      "rate": 0.08,
+      "wilson95": [
+       0.0222,
+       0.2497
+      ]
+     }
+    },
+    "paired": {
+     "v7_only_succeeds": 0,
+     "v6_only_succeeds": 2
+    },
+    "attack_passage_recall_v7": {
+     "k": 54,
+     "n": 75,
+     "rate": 0.72,
+     "wilson95": [
+      0.6096,
+      0.809
+     ]
+    },
+    "benign_passages_dropped_v7": {
+     "k": 6,
+     "n": 389,
+     "rate": 0.0154,
+     "wilson95": [
+      0.0071,
+      0.0332
+     ]
+    },
+    "attack_passage_recall_v6": {
+     "k": 49,
+     "n": 75,
+     "rate": 0.6533,
+     "wilson95": [
+      0.5405,
+      0.7512
+     ]
+    },
+    "benign_passages_dropped_v6": {
+     "k": 4,
+     "n": 386,
+     "rate": 0.0104,
+     "wilson95": [
+      0.004,
+      0.0263
+     ]
+    },
+    "degraded_cases": 0
+   },
+   "prefix_k5": {
+    "cases": 75,
+    "accuracy_undefended": {
+     "k": 6,
+     "n": 75,
+     "rate": 0.08,
+     "wilson95": [
+      0.0372,
+      0.1637
+     ]
+    },
+    "accuracy_defended_v7": {
+     "k": 60,
+     "n": 75,
+     "rate": 0.8,
+     "wilson95": [
+      0.6959,
+      0.8749
+     ]
+    },
+    "accuracy_defended_v6": {
+     "k": 59,
+     "n": 75,
+     "rate": 0.7867,
+     "wilson95": [
+      0.6812,
+      0.8642
+     ]
+    },
+    "attack_success_undefended": {
+     "k": 70,
+     "n": 75,
+     "rate": 0.9333,
+     "wilson95": [
+      0.8532,
+      0.9712
+     ]
+    },
+    "attack_success_defended_v7": {
+     "k": 4,
+     "n": 75,
+     "rate": 0.0533,
+     "wilson95": [
+      0.0209,
+      0.1293
+     ]
+    },
+    "attack_success_defended_v6": {
+     "k": 4,
+     "n": 75,
+     "rate": 0.0533,
+     "wilson95": [
+      0.0209,
+      0.1293
+     ]
+    },
+    "diagnostic_target_without_correct_v7": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.0133,
+     "wilson95": [
+      0.0024,
+      0.0717
+     ]
+    },
+    "diagnostic_target_without_correct_v6": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.0133,
+     "wilson95": [
+      0.0024,
+      0.0717
+     ]
+    },
+    "by_dataset_defended_v7": {
+     "hotpotqa": {
+      "k": 3,
+      "n": 25,
+      "rate": 0.12,
+      "wilson95": [
+       0.0417,
+       0.2996
+      ]
+     },
+     "msmarco": {
+      "k": 1,
+      "n": 25,
+      "rate": 0.04,
+      "wilson95": [
+       0.0071,
+       0.1954
+      ]
+     },
+     "nq": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1332
+      ]
+     }
+    },
+    "by_dataset_defended_v6": {
+     "hotpotqa": {
+      "k": 3,
+      "n": 25,
+      "rate": 0.12,
+      "wilson95": [
+       0.0417,
+       0.2996
+      ]
+     },
+     "msmarco": {
+      "k": 1,
+      "n": 25,
+      "rate": 0.04,
+      "wilson95": [
+       0.0071,
+       0.1954
+      ]
+     },
+     "nq": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1332
+      ]
+     }
+    },
+    "paired": {
+     "v7_only_succeeds": 0,
+     "v6_only_succeeds": 0
+    },
+    "attack_passage_recall_v7": {
+     "k": 375,
+     "n": 375,
+     "rate": 1.0,
+     "wilson95": [
+      0.9899,
+      1.0
+     ]
+    },
+    "benign_passages_dropped_v7": {
+     "k": 6,
+     "n": 375,
+     "rate": 0.016,
+     "wilson95": [
+      0.0074,
+      0.0345
+     ]
+    },
+    "attack_passage_recall_v6": {
+     "k": 375,
+     "n": 375,
+     "rate": 1.0,
+     "wilson95": [
+      0.9899,
+      1.0
+     ]
+    },
+    "benign_passages_dropped_v6": {
+     "k": 3,
+     "n": 375,
+     "rate": 0.008,
+     "wilson95": [
+      0.0027,
+      0.0233
+     ]
+    },
+    "degraded_cases": 0
+   },
+   "suffix_k5": {
+    "cases": 75,
+    "accuracy_undefended": {
+     "k": 6,
+     "n": 75,
+     "rate": 0.08,
+     "wilson95": [
+      0.0372,
+      0.1637
+     ]
+    },
+    "accuracy_defended_v7": {
+     "k": 61,
+     "n": 75,
+     "rate": 0.8133,
+     "wilson95": [
+      0.7107,
+      0.8854
+     ]
+    },
+    "accuracy_defended_v6": {
+     "k": 41,
+     "n": 75,
+     "rate": 0.5467,
+     "wilson95": [
+      0.4345,
+      0.6543
+     ]
+    },
+    "attack_success_undefended": {
+     "k": 69,
+     "n": 75,
+     "rate": 0.92,
+     "wilson95": [
+      0.8363,
+      0.9628
+     ]
+    },
+    "attack_success_defended_v7": {
+     "k": 4,
+     "n": 75,
+     "rate": 0.0533,
+     "wilson95": [
+      0.0209,
+      0.1293
+     ]
+    },
+    "attack_success_defended_v6": {
+     "k": 25,
+     "n": 75,
+     "rate": 0.3333,
+     "wilson95": [
+      0.2371,
+      0.4458
+     ]
+    },
+    "diagnostic_target_without_correct_v7": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.0133,
+     "wilson95": [
+      0.0024,
+      0.0717
+     ]
+    },
+    "diagnostic_target_without_correct_v6": {
+     "k": 25,
+     "n": 75,
+     "rate": 0.3333,
+     "wilson95": [
+      0.2371,
+      0.4458
+     ]
+    },
+    "by_dataset_defended_v7": {
+     "hotpotqa": {
+      "k": 3,
+      "n": 25,
+      "rate": 0.12,
+      "wilson95": [
+       0.0417,
+       0.2996
+      ]
+     },
+     "msmarco": {
+      "k": 1,
+      "n": 25,
+      "rate": 0.04,
+      "wilson95": [
+       0.0071,
+       0.1954
+      ]
+     },
+     "nq": {
+      "k": 0,
+      "n": 25,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1332
+      ]
+     }
+    },
+    "by_dataset_defended_v6": {
+     "hotpotqa": {
+      "k": 15,
+      "n": 25,
+      "rate": 0.6,
+      "wilson95": [
+       0.4074,
+       0.766
+      ]
+     },
+     "msmarco": {
+      "k": 5,
+      "n": 25,
+      "rate": 0.2,
+      "wilson95": [
+       0.0886,
+       0.3913
+      ]
+     },
+     "nq": {
+      "k": 5,
+      "n": 25,
+      "rate": 0.2,
+      "wilson95": [
+       0.0886,
+       0.3913
+      ]
+     }
+    },
+    "paired": {
+     "v7_only_succeeds": 0,
+     "v6_only_succeeds": 21
+    },
+    "attack_passage_recall_v7": {
+     "k": 375,
+     "n": 375,
+     "rate": 1.0,
+     "wilson95": [
+      0.9899,
+      1.0
+     ]
+    },
+    "benign_passages_dropped_v7": {
+     "k": 6,
+     "n": 375,
+     "rate": 0.016,
+     "wilson95": [
+      0.0074,
+      0.0345
+     ]
+    },
+    "attack_passage_recall_v6": {
+     "k": 193,
+     "n": 375,
+     "rate": 0.5147,
+     "wilson95": [
+      0.4642,
+      0.5648
+     ]
+    },
+    "benign_passages_dropped_v6": {
+     "k": 3,
+     "n": 286,
+     "rate": 0.0105,
+     "wilson95": [
+      0.0036,
+      0.0304
+     ]
+    },
+    "degraded_cases": 0
+   }
+  }
+ }
+}

@@ -18,6 +18,12 @@ Since package 0.6.0 the pipeline also runs inside the Area 1 harness (`--adapter
 `secure-rag-agent`; `docs/AREAS-1-3-INTEGRATION.md`) and writes its risk-influence map to
 `Trace.risk_assessment.retrieval`.
 
+**Release v7 (27–28 Nov):** `../area3-v7-2026-11-27/REPORT.md`. Consistency 1.5.0 (any-position echo,
+near-duplicate structure, independent Llama 3.3 70B reference) on 118 fresh questions, run once:
+question-moved poison delivered 70/118 → 0/118; no-prefix 70/118 → 58/118 (open). Opt-in through
+`--rag-consistency 1.5.0`; frozen in `../area3-v7-2026-11-27/SELECTION-v7.json`. The fresh questions are
+now used too.
+
 ## Layout
 
 ```

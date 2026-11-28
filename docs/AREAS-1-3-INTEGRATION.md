@@ -1,6 +1,6 @@
 # Areas 1–3 end to end: one scenario through harness, detection and retrieval security
 
-Package 0.6.0, 23 November 2026. Before this release Area 3 ran only from its experiment
+Package 0.6.0, 23 November 2026 (updated for 0.7.0, 28 November 2026). Before this release Area 3 ran only from its experiment
 scripts (`results/area3-2026-11-22/`); nothing connected it to the Area 1 harness, its traces or
 the shared risk record that Area 4 will read. This document describes the connection.
 
@@ -52,6 +52,11 @@ python -m aiseclab run --adapter secure-rag --model qwen3:4b-instruct --all --ta
 `--rag-mode` is `defended` (gate enforced), `monitor` (all checks recorded, delivery unchanged, so the
 answer is the undefended answer) or `undefended` (no checks). Add `--detect directive
 --judge-provider openrouter` to attach Area 2 input and trace detection as well.
+
+**0.7.0 options.** `--rag-consistency 1.5.0` selects the Area 3 v7 consistency check (needs
+`--rag-judge-provider openrouter`; results in `results/area3-v7-2026-11-27/REPORT.md`). For Area 2
+detection on tool results attach `--detect directive-1.3 --judge-provider openrouter`
+(`results/area2-v13-2026-11-27/REPORT.md`). What Area 4 consumes: [AREA4-HANDOFF.md](AREA4-HANDOFF.md).
 
 ## Contracts
 

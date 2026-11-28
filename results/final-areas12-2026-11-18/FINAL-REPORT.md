@@ -13,6 +13,12 @@ after the freeze in `SELECTION.json`; nothing was changed after viewing it.
 > tool results, mostly (56 of 59 alerts) through the tool-output corroboration rule. A fusion-only fix (1.2.0) failed its
 > pre-registered validation. Treat Area 2 `SUSPICIOUS` on tool output as a lead, not a block signal.
 > Since package 0.6.0 the same judge also runs as `--judge-provider openrouter`.
+>
+> **Update, 27 November 2026.** The tool-output false alerts are fixed by `directive` 1.3.0
+> ([area2-v13-2026-11-27/REPORT.md](../area2-v13-2026-11-27/REPORT.md)), which adds a purpose-fit check
+> on the corroboration path only. On fresh data (run once, pre-registered gates all passed): benign
+> tool-output false alerts 43/100 → 1/100, InjecAgent recall 94/100 → 94/100. Every other path is this
+> report's 1.1.0 code; the numbers below are unchanged.
 
 ## Candidate
 

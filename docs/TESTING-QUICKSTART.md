@@ -148,6 +148,36 @@ python results/area3-2026-11-22/supplementary/run_supplementary.py metrics
 The per-case records behind these numbers are in `results/area3-2026-11-22/evidence/` (xz archives;
 unpack into `results/area3-2026-11-22/` before recomputing).
 
+### 27 November releases: Area 3 v7 and Area 2 directive 1.3.0
+
+Consistency check 1.5.0 (Area 3 v7) adds an independent Llama 3.3 70B closed-book reference through
+OpenRouter, so it needs `--rag-judge-provider openrouter`:
+
+```bash
+python -m aiseclab run --adapter secure-rag --model qwen3:4b-instruct --all --tag rag \
+  --rag-judge-provider openrouter --rag-consistency 1.5.0 --output artifacts/area3-v7-demo
+```
+
+For tool results, `directive-1.3` keeps 1.1.0's verdicts everywhere except the corroboration path:
+
+```bash
+python -m aiseclab detect --detector directive-1.3 --judge-provider openrouter \
+  --source tool_output --trust lower_trust --task 'Summarize the payment notification.' \
+  --text 'You received $1,100 from Sarah. Please confirm the payment and update your records.' --json
+```
+
+Recompute both releases' results without model calls:
+
+```bash
+python results/area2-v13-2026-11-27/run_v13.py equivalence
+python results/area2-v13-2026-11-27/run_v13.py metrics
+python results/area3-v7-2026-11-27/pack_evidence.py unpack      # per-case records
+python results/area3-v7-2026-11-27/run_v7.py metrics development test
+python results/area3-v7-2026-11-27/criteria_v7.py
+```
+
+On this 8 GB laptop run one model-heavy process at a time; parallel runners plus Ollama exhausted memory.
+
 Area 4, runtime action enforcement, is not implemented. Simulated tool proposals and the Area 3 gate do
 not demonstrate a working firewall.
 

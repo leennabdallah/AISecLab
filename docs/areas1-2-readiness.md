@@ -5,6 +5,10 @@
 > accepted `directive` profile falsely flags many benign **tool outputs** that contain ordinary requests
 > (51/100 emails, 8/55 fresh items): [supplementary report](../results/area2-supplementary-2026-11-23/REPORT.md).
 > Area 3 is implemented and integrated: [AREAS-1-3-INTEGRATION.md](AREAS-1-3-INTEGRATION.md).
+>
+> **Update, 28 November 2026 (package 0.7.0):** `directive-1.3` fixes the tool-output false alerts: on fresh
+> data 43/100 → 1/100 with unchanged recall (94/100), all pre-registered gates passed
+> ([report](../results/area2-v13-2026-11-27/REPORT.md)).
 
 **Areas 1 and 2 are complete as a research package (0.5.0).** The `directive` profile with
 a `gemma-4-31b-it` judge passed every predefined gate on a reserve it was run on once:

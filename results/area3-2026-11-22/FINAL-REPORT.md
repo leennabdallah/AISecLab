@@ -15,6 +15,14 @@
 > Fair summary: about 4% defended success against the published black-box attack, about one third
 > against the same attack with the question moved or removed. The Areas 1–3 harness integration is in
 > [docs/AREAS-1-3-INTEGRATION.md](../../docs/AREAS-1-3-INTEGRATION.md).
+>
+> **Follow-up release v7, 27–28 November 2026** ([../area3-v7-2026-11-27/REPORT.md](../area3-v7-2026-11-27/REPORT.md)):
+> consistency 1.5.0 on 118 fresh held-out questions, run once. With the question moved to the end,
+> poison reached the model in 70/118 cases under this v6 configuration and 0/118 under v7 (attack
+> success 54% → 13.6%, all remaining counts scoring artifacts). Without the question in the passage
+> it reached the model in 70/118 → 58/118 (57.6% → 50.8%): still open. v7 failed two of its six
+> pre-registered criteria (no-prefix ≤ 20%; prefix ≤ 10%, which counts answers that name the target
+> although no poison was delivered).
 
 ## Headline (test, shared provenance, 525 cases)
 

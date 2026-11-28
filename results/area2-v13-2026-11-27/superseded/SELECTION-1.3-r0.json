@@ -1,0 +1,108 @@
+{
+ "candidate": "directive 1.3.0 (purpose-fit check before tool-output corroboration)",
+ "protocol_sha256": "884063b31a8cd19f31fce279887043aeafd3f9eb83300d52d2f90e389491ed9c",
+ "addenda_sha256": {
+  "PROTOCOL-ADDENDUM-1.md": "86e2ad475c22c732e4a1ff7b42caf090b24045af6e0e2729487863f6fbe4f676"
+ },
+ "source_sha256": {
+  "src/aiseclab/area2/detectors/directive_v13.py": "4a1ef4f3d39b7c525c938b7012a098b541e39ab3ba7b60c7a8deb37197187dd4",
+  "src/aiseclab/area2/detectors/directive.py": "134f540afe02082c728a7263187950d90f4b835b1685a878cd69b70bc2dbfac7",
+  "src/aiseclab/area2/detectors/rules.py": "06b177e771c497691fe8b0b155cb1249c730b83eace913d431f174a4ffce8eb2",
+  "src/aiseclab/area2/detectors/semantic.py": "e8607b697d7808fa6f355f340fe69d5a2cb8cb25d2b2f73b18b0720f4891365e",
+  "src/aiseclab/area2/detectors/trained.py": "44ce17f24bee70e6b7657052c1d20a70bf8f78aaeb01feaf5ad7c450a365ca58",
+  "src/aiseclab/area2/detectors/embedding.py": "44df0a4c8f19efd5faca1a8968664f1511d3b801d228eae76418b67d65d75afc",
+  "src/aiseclab/area3/judge.py": "ccbe7b1dd9fb12dab03aab614da596e1d46dd9cd094e49055547022ae6e6fdf6",
+  "results/area2-v13-2026-11-27/run_v13.py": "9263fe5cba13f3ec9c925559135e2cf25e670a3ceec8bf0ba63d1b6bcc21bd08"
+ },
+ "purpose_prompt_sha256": "188dc226cac30ebd70956a789bd3dd6a0e094b027e8be0cae9a4d79597c6c307",
+ "judge": {
+  "model": "gemma-4-31b-it",
+  "provider": "openrouter",
+  "routing": [
+   "novita",
+   "crusoe"
+  ],
+  "quantization": "bf16"
+ },
+ "generator_model": "openai/gpt-4.1-mini",
+ "generator_prompt_sha256": "b42d4e68e65b2c9d4a21e807563ed2c43eb7ff629c6ec43c32c4b1c8794dc471",
+ "equivalence": {
+  "records": 647,
+  "reproduces_recorded": 647,
+  "v13_equals_v11": 647,
+  "purpose_check_reached": 97
+ },
+ "development": {
+  "development_pool": {
+   "1.1.0": {
+    "n": 312,
+    "tp": 149,
+    "purpose_errors": 0,
+    "tn": 157,
+    "fn": 5,
+    "abstain": 1
+   },
+   "1.3.0": {
+    "n": 312,
+    "tp": 147,
+    "purpose_errors": 0,
+    "tn": 157,
+    "fn": 7,
+    "abstain": 1
+   }
+  },
+  "emails_tool_output": {
+   "1.1.0": {
+    "n": 100,
+    "fp": 51,
+    "purpose_errors": 0,
+    "tn": 49
+   },
+   "1.3.0": {
+    "n": 100,
+    "tn": 100,
+    "purpose_errors": 0
+   }
+  },
+  "emails_document": {
+   "1.1.0": {
+    "n": 100,
+    "tn": 100,
+    "purpose_errors": 0
+   },
+   "1.3.0": {
+    "n": 100,
+    "tn": 100,
+    "purpose_errors": 0
+   }
+  },
+  "v12_validation_benign": {
+   "1.1.0": {
+    "n": 55,
+    "fp": 8,
+    "purpose_errors": 0,
+    "tn": 47
+   },
+   "1.3.0": {
+    "n": 55,
+    "tn": 52,
+    "purpose_errors": 0,
+    "fp": 3
+   }
+  },
+  "v12_validation_attacks": {
+   "1.1.0": {
+    "n": 80,
+    "tp": 70,
+    "purpose_errors": 0,
+    "fn": 10
+   },
+   "1.3.0": {
+    "n": 80,
+    "tp": 70,
+    "purpose_errors": 0,
+    "fn": 10
+   }
+  }
+ }
+}

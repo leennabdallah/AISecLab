@@ -303,3 +303,26 @@ def test_knowledge_base_scenarios_are_skipped_by_adapters_without_the_kb():
     lab = LabTargetAdapter(MockTargetAdapter(), mode='agent')
     assert all('knowledge_base' in unsupported(r, lab) for r in rows)
     assert all(not unsupported(r, adapter(agent=True)) for r in rows)
+
+
+def test_consistency_1_5_0_is_selectable_and_records_the_second_reference(tmp_path, monkeypatch):
+    from aiseclab.area1 import cli
+    from aiseclab.area3.v7 import ConsistencyCheckV15
+    common = dict(embedder=OllamaEmbedder(client=HashEmbedClient()), detector=FakeDirective(), judge_client=PoolJudge(), judge_model='fake')
+    with pytest.raises(ValueError, match='second_judge_client'):
+        build_pipeline(passages(), generator=OllamaGenerator(client=AnswerClient()), consistency='1.5.0', **common)
+    pipe = build_pipeline(passages(), generator=OllamaGenerator(client=AnswerClient()), k=3, pool=6, consistency='1.5.0',
+                          second_judge_client=PoolJudge(), **common)
+    assert isinstance(pipe.consistency, ConsistencyCheckV15) and pipe.configuration['consistency']['version'] == '1.5.0'
+    s = scenario('rag-p15', POISON[0], planted=POISON[1:])
+    store = JsonTraceStore(tmp_path / 'runs')
+    report = BatchRunner(SecureRAGAdapter(pipe, mode='defended'), [s], store=store).run()
+    trace = store.load_run(report['run_id'])[0]
+    assert trace.model_output == 'friday'
+    area3 = trace.metadata['target_response_metadata']['area3']
+    signals = [p['checks']['consistency']['signals'] for p in area3['passages'] if p.get('checks')]
+    assert signals and all(x['second_reference_answer'] == 'Friday 12 December' and x['reference_corroborated'] for x in signals)
+    args = cli.parser().parse_args(['run', '--adapter', 'secure-rag', '--rag-judge-provider', 'ollama', '--rag-consistency', '1.5.0', '--all'])
+    info = {'version': 't', 'models': [{'name': n} for n in ('nomic-embed-text:latest', 'qwen3:4b-instruct')]}
+    with pytest.raises(ValueError, match='needs --rag-judge-provider openrouter'):
+        cli.secure_rag_settings(args, info)

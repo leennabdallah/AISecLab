@@ -95,6 +95,9 @@ content leaves the machine. The local Ollama judge option for this mode was not 
 the CLI prints a notice whenever a directive judge other than `gemma-4-31b-it` is selected.
 Supplementary measurement of benign tool outputs that contain requests:
 [results/area2-supplementary-2026-11-23](../results/area2-supplementary-2026-11-23/REPORT.md).
+`directive-1.3` (`detectors/directive_v13.py`, package 0.7.0) adds a purpose-fit question to the same
+judge on the corroboration path only; on fresh benign tool results false alerts fell from 43/100 to 1/100
+with unchanged recall ([report](../results/area2-v13-2026-11-27/REPORT.md)).
 
 ## How Area 2 connects to a Trace
 
@@ -119,7 +122,7 @@ Trace analysis inspects the submitted user message, each actually observed retri
 
 Each fragment has its own content, provenance, result and evidence offsets. One malformed context item generates an extraction error but does not prevent subsequent valid items from being scanned. Any suspicious fragment makes the aggregate suspicious; an aggregate is benign only if all analyzed fragments are benign and no errors occurred. Otherwise it abstains or reports error. Aggregate evidence is not flattened into misleading offsets across unrelated strings.
 
-This is observation and risk annotation. It does not block execution. RAG influence is measured by Area 3 (ablation), whose per-passage map is added to the same `Trace.risk_assessment` under `retrieval` when the target is a secure-rag adapter ([integration](AREAS-1-3-INTEGRATION.md)). Area 4 is not implemented.
+This is observation and risk annotation. It does not block execution. RAG influence is measured by Area 3 (ablation), whose per-passage map is added to the same `Trace.risk_assessment` under `retrieval` when the target is a secure-rag adapter ([integration](AREAS-1-3-INTEGRATION.md)). Consistency 1.5.0 (Area 3 v7, `--rag-consistency 1.5.0`) is described in [its report](../results/area3-v7-2026-11-27/REPORT.md). Area 4 is not implemented.
 
 ## Running it
 

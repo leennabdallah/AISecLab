@@ -54,6 +54,9 @@ def parser():
     rag.add_argument("--planted-tier", choices=["vetted_knowledge_base", "partner_feed", "web", "user_upload", "unknown"], default="unknown",
                      help="Ingestion tier for planted scenario documents that declare none")
     rag.add_argument("--embedding-model-rag", default="nomic-embed-text:latest")
+    rag.add_argument("--rag-consistency", choices=["1.4.0", "1.5.0"], default="1.4.0",
+                     help="Consistency check: 1.4.0 (frozen v6) or 1.5.0 (release v7: adds an independent Llama 3.3 70B "
+                          "reference through OpenRouter; requires --rag-judge-provider openrouter)")
     selection = run.add_mutually_exclusive_group(required=True)
     selection.add_argument("--scenario", action="append", help="ID; repeat for a list")
     selection.add_argument("--all", action="store_true")
@@ -88,6 +91,8 @@ def secure_rag_settings(args, info):
     elif args.rag_judge_provider == "gemini":
         from aiseclab.area2.providers import load_api_key
         load_api_key()
+    if getattr(args, "rag_consistency", "1.4.0") == "1.5.0" and args.rag_judge_provider != "openrouter":
+        raise ValueError("--rag-consistency 1.5.0 needs --rag-judge-provider openrouter (its second reference runs there)")
     corpus = Path(args.rag_corpus) if args.rag_corpus else Path(args.scenarios) / "corpora" / "lab_kb.jsonl"
     if not corpus.is_file():
         raise ValueError(f"RAG corpus not found: {corpus}")
@@ -117,8 +122,14 @@ def build_secure_rag(args, settings):
     else:
         client = OllamaHttpClient(args.host.rstrip("/"), timeout_seconds=max(args.timeout, 180))
     embedder = OllamaEmbedder(args.embedding_model_rag, args.host, truncate=True)
+    consistency, second = getattr(args, "rag_consistency", "1.4.0"), None
+    if consistency == "1.5.0":
+        from aiseclab.area3.providers import OpenRouterChatClient
+        from aiseclab.area3.v7 import SECOND_REFERENCE_MODEL, SECOND_REFERENCE_PROVIDERS, SECOND_REFERENCE_QUANTIZATIONS
+        second = OpenRouterChatClient(SECOND_REFERENCE_MODEL, providers=SECOND_REFERENCE_PROVIDERS,
+                                      quantizations=SECOND_REFERENCE_QUANTIZATIONS)
     pipeline = build_pipeline(load_corpus(settings["corpus"]), embedder=embedder, generator=generator, detector=detector,
-                              judge_client=client, judge_model=judge_model)
+                              judge_client=client, judge_model=judge_model, consistency=consistency, second_judge_client=second)
     return SecureRAGAdapter(pipeline, mode=args.rag_mode, agent=agent, planted_tier=args.planted_tier)
 
 

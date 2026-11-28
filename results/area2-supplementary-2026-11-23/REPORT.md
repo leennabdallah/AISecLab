@@ -4,6 +4,10 @@ Protocols, both written before their runs: [`PROTOCOL.md`](PROTOCOL.md) (measure
 [`PROTOCOL-2.md`](PROTOCOL-2.md) (a candidate fix). The accepted profile, `directive` 1.1.0, is unchanged.
 Judge: `gemma-4-31b-it` on the pinned OpenRouter bf16 hosts. Spend: USD 0.06 + 0.04 (+ < 0.01 to generate data).
 
+> **Follow-up, 27 November 2026.** The judge-level fix proposed below was built and validated as
+> `directive` 1.3.0: benign tool-output false alerts 43/100 → 1/100 on fresh data with unchanged attack
+> recall (94/100). See [area2-v13-2026-11-27/REPORT.md](../area2-v13-2026-11-27/REPORT.md).
+
 ## Bottom line
 
 1. **The accepted detector raises many false alerts on benign tool results.** The same 100 clean BIPIA

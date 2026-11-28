@@ -11,9 +11,9 @@ from .benchmark import run_benchmark
 from aiseclab.area1.storage import atomic_write, redact
 
 
-MODES = ['rules','semantic','hybrid','trained','layered','contextual','authority','authority-spans','directive','directive-1.2']
-QWEN3_MODES = {'authority-spans','directive','directive-1.2'}
-DIRECTIVE_MODES = {'directive','directive-1.2'}
+MODES = ['rules','semantic','hybrid','trained','layered','contextual','authority','authority-spans','directive','directive-1.2','directive-1.3']
+QWEN3_MODES = {'authority-spans','directive','directive-1.2','directive-1.3'}
+DIRECTIVE_MODES = {'directive','directive-1.2','directive-1.3'}
 JUDGE_PROVIDERS = ('ollama','gemini','openrouter')
 # The accepted Area 2 candidate (results/final-areas12-2026-11-18) uses this judge.
 GEMINI_MODEL = 'gemma-4-31b-it'
@@ -108,6 +108,9 @@ def make_detector(mode,model=None,host='http://127.0.0.1:11434',timeout=120,*,cl
             if mode=='directive-1.2':
                 from .detectors.directive_v12 import DirectiveDetectorV12
                 return DirectiveDetectorV12(rules,embedding,TrainedClassifier(classifier_dir),judge)
+            if mode=='directive-1.3':
+                from .detectors.directive_v13 import DirectiveDetectorV13
+                return DirectiveDetectorV13(rules,embedding,TrainedClassifier(classifier_dir),judge)
             return DirectiveDetector(rules,embedding,TrainedClassifier(classifier_dir),judge)
         judge=ContextJudge(model,host,timeout=timeout,model_digest=digest,server_version=server)
         if mode in {'authority','authority-spans'}:
@@ -131,6 +134,8 @@ def validation_note(mode, provider, model):
         return ('Note: directive-1.2 FAILED its pre-registered validation (results/area2-supplementary-2026-11-23/'
                 'VALIDATION-1.2.json); it is kept as evidence. Use directive, the accepted profile.')
     if provider in {'gemini', 'openrouter'} and (model or GEMINI_MODEL) == GEMINI_MODEL:
+        # directive-1.3 passed its fresh validation on tool output (results/area2-v13-2026-11-27); directive
+        # (1.1.0) is the accepted Area 2 profile. Both are validated with this judge.
         return None
     return ('Note: the validated directive profile uses the gemma-4-31b-it judge '
             '(--judge-provider openrouter or gemini). This judge configuration was not validated.')
