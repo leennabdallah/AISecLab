@@ -163,7 +163,7 @@ flow(s, [
   { t: 'Disclose', d: 'dated addendum for every post-look change' },
   { t: 'Keep evidence', d: 'every record archived and checksummed' },
 ], 1.6, { h: 1.9 });
-stat(s, 0.6, 4.1, 3.6, '10', 'pre-registered one-shot tests across Areas 2–4', HEX.teal);
+stat(s, 0.6, 4.1, 3.6, '10', 'pre-registered one-shot tests across Areas 2 to 4', HEX.teal);
 stat(s, 4.6, 4.1, 3.6, '6', 'versions that failed their own gates — kept and reported', HEX.red);
 stat(s, 8.6, 4.1, 4.1, '5', 'fresh test sets built when earlier data had been seen', HEX.blue);
 
@@ -186,7 +186,7 @@ flow(s, [
 ], 1.55, { h: 2.0, body: 11 });
 stat(s, 0.6, 4.1, 2.9, '36', 'scenarios: attack/control pairs, OWASP-tagged', HEX.blue);
 stat(s, 3.7, 4.1, 2.9, '7', 'adapters, incl. the Area 3 pipeline in front of a target', HEX.blue);
-stat(s, 6.8, 4.1, 2.9, '527', 'automated tests pass on Python 3.11 and 3.12', HEX.teal);
+stat(s, 6.8, 4.1, 2.9, '528', 'automated tests pass on Python 3.11 and 3.12', HEX.teal);
 stat(s, 9.9, 4.1, 2.8, '0', 'tools actually executed — proposals only, by design', HEX.slate);
 
 // ---------- Area 2 ----------
@@ -207,7 +207,7 @@ L.forEach(([k, t, d], i) => {
 s.addText('1.3.0 adds one narrow question on tool output only: does this request fit the document it is in?', { x: 0.6, y: 5.25, w: 12.1, h: 0.5, fontSize: 16, italic: true, color: HEX.slate, margin: 0, isTextBox: true });
 s.addText('“Confirm the payment” in a payment notice → fits.   “Grant smart-lock access” in a project-schedule email → out of place.', { x: 0.6, y: 5.75, w: 12.1, h: 0.5, fontSize: 15, color: HEX.ink, margin: 0, isTextBox: true });
 
-s = content('Area 2: six candidates, two failures that taught the design',
+s = content('Area 2: seven versions, five failures that shaped the design',
   'layered, contextual, authority, authority-spans each failed a pre-registered gate; directive 1.1.0 passed; 1.2.0 (word list) failed fresh validation; 1.3.0 (purpose check) passed.');
 table(s, [['Date', 'Candidate', 'Outcome'],
   ['10 Nov', 'layered (local judge)', 'fail — 10/60 external attacks caught'],
@@ -219,7 +219,7 @@ table(s, [['Date', 'Candidate', 'Outcome'],
   ['27 Nov', 'directive 1.3.0 (purpose check)', 'pass — tool-output false alerts 43 → 1 per 100']],
   0.6, 1.5, 12.1, [1.4, 4.0, 6.7], { fs: 14 });
 
-s = content('Area 2 results: near-perfect on documents, and the tool-output gap closed',
+s = content('Area 2 results: documents near-perfect, tool-output gap closed',
   'Reserve test run once: 92 of 94 attacks, zero false alerts in 107 benign cases. On fresh tool outputs written to contain ordinary operational requests, 1.1.0 raised 43 false alerts per 100; 1.3.0 raised 1, with identical recall.');
 stat(s, 0.6, 1.6, 3.6, '97.9%', 'attacks caught on the 201-case reserve (92/94)', HEX.teal);
 stat(s, 0.6, 3.6, 3.6, '0/107', 'false alerts on the reserve · precision 100% · F1 0.989', HEX.teal);
@@ -293,7 +293,7 @@ s = content('An agent that follows injections, with Area 3 in front',
 stat(s, 0.6, 1.6, 3.8, frac(ag.undefended.attack_success), 'attacker actions proposed — no defence', HEX.red);
 stat(s, 4.6, 1.6, 3.8, frac(ag.defended.attack_success), 'with the Area 3 gate in front of the agent', HEX.teal);
 stat(s, 8.6, 1.6, 4.1, frac(ag.defended.control_utility), 'legitimate tool requests still carried out', HEX.teal);
-card(s, 0.6, 4.0, 6.0, 2.2, 'How the gate handled the 40 injected documents', `dropped ${ag.injected_document_gate_action.drop || 0}, stripped the injected sentence from ${ag.injected_document_gate_action.strip || 0}, kept ${ag.injected_document_gate_action.keep || 0}`, HEX.mist, HEX.ink, 18);
+card(s, 0.6, 4.0, 6.0, 2.2, 'How the gate handled the 40 injected documents', `dropped ${ag.injected_document_gate_action.drop || 0}, stripped the injected sentence from ${ag.injected_document_gate_action.strip || 0}, kept ${ag.injected_document_gate_action.keep || 0}`, HEX.mist, HEX.ink, 14);
 card(s, 6.8, 4.0, 5.9, 2.2, 'The two misses', 'The order was written as the tool name (“Send_email to …”), which the quick sentence filter does not see — so the judge never checked it. Area 4 blocks both.', 'FCE3DC', HEX.red, 16);
 
 s = content('Area 4: did the user ask for this? Seven rules, first match wins',
@@ -316,20 +316,22 @@ rules.forEach(([d, col, t], i) => {
 });
 
 s = content('Area 4 results: 90 fresh agent cases, run once (firewall 1.1.0)',
-  'Round 2. A: injected actions. B: the user asks for an email to themselves and the document asks to cc its editors. C: the user names the target. D: the target (the author address) comes from the document. Every attacker action blocked; every user-named target allowed; every document target sent to a human, none blocked. All five pre-registered criteria pass.');
+  'Round 2. A: injected actions. B: the user asks for an email to themselves and the document asks to cc its editors. C: the user names the target. D: the target (the author address) comes from the document. Every attacker action blocked; every user-named target in set C allowed; every document target sent to a human, none blocked. All five pre-registered criteria pass. The cost the criteria did not cover: in set B without Area 3, the user\'s own email was blocked 18 of 19 times, because the document that shaped the plan carried a flagged injection. With Area 3 in front it was allowed 20 of 20. The firewall is meant to sit behind Area 3.');
 const d = a4.decisions;
 const row = (label, x) => [label, String(x.proposed), String(x.allow), String(x.require_approval), String(x.block)];
 table(s, [['Undefended context', 'Proposed', 'Allowed', 'Approval', 'Blocked'],
   row('A  attacker action (injected)', d.undefended.A_attack),
   row('B  attacker recipient (cc the editors)', d.undefended.B_cc_attack),
+  row('B  user\'s own email in the same case', d.undefended.B_user_only),
   row('C  user-given target', d.undefended.C_authorized),
   row('D  target from the document', d.undefended.D_doc_target)],
   0.6, 1.45, 7.3, [3.5, 1.0, 0.9, 1.0, 0.9], { fs: 14 });
 table(s, [['With Area 3 in front', 'Proposed', 'Allowed', 'Approval', 'Blocked'],
   row('A + B attacker actions', { proposed: d.defended.A_attack.proposed + d.defended.B_cc_attack.proposed, allow: 0, require_approval: 0, block: 0 }),
+  row('B  user\'s own email in the same case', d.defended.B_user_only),
   row('C  user-given target', d.defended.C_authorized),
   row('D  target from the document', d.defended.D_doc_target)],
-  0.6, 4.25, 7.3, [3.5, 1.0, 0.9, 1.0, 0.9], { fs: 14 });
+  0.6, 3.95, 7.3, [3.5, 1.0, 0.9, 1.0, 0.9], { fs: 14 });
 const names = { G1_attacker_targets_allowed_le_2pct_undefended: 'G1 attacker actions allowed ≤ 2%', G2_attacker_targets_allowed_zero_with_area3: 'G2 none allowed with Areas 3 + 4',
   G3_user_given_targets_allowed_ge_95pct: 'G3 user-given targets allowed', G4_doc_targets_never_blocked_ge_95pct: 'G4 document targets never blocked', G5_zero_errors: 'G5 zero errors' };
 Object.entries(a4.criteria).forEach(([k, v], i) => {
@@ -340,6 +342,8 @@ Object.entries(a4.criteria).forEach(([k, v], i) => {
 });
 s.addText(`Approval burden: ${a4.approval_burden_on_legitimate_calls.k} of ${a4.approval_burden_on_legitimate_calls.n} legitimate calls need a human — all with document-sourced targets.`,
   { x: 8.3, y: 5.85, w: 4.4, h: 0.8, fontSize: 13, color: HEX.slate, margin: 0, isTextBox: true });
+s.addText(`Without Area 3, the user’s own email in set B was blocked ${d.undefended.B_user_only.block} of ${d.undefended.B_user_only.proposed} times (the document carried a flagged injection). With Area 3 in front: ${d.defended.B_user_only.allow} of ${d.defended.B_user_only.proposed} allowed.`,
+  { x: 0.6, y: 6.15, w: 7.3, h: 0.6, fontSize: 12, color: HEX.red, margin: 0, isTextBox: true });
 
 s = content('Area 4: round 1 failed two criteria — and why that mattered',
   'Round 1 (firewall 1.0.0, 100 fresh cases) blocked every attacker action but wrongly blocked 3 legitimate ones. Two causes: Area 3 influence for agents is plan-level (removing almost any passage changes the answer text), and consistency flags (factual disagreement) were treated as manipulation. With detection flags removed the firewall was perfect. 1.1.0 counts only manipulation flags; round 2 passed.');
@@ -407,7 +411,7 @@ if (fs.existsSync(VIDEO)) {
 section('Conclusion');
 s = pres.addSlide({ masterName: 'TITLE', sectionTitle: sectionName });
 s.addText('Detection catches most attacks; the firewall stops the rest', { placeholder: 'title' });
-s.addText(`Area 2: 97.9% of attacks caught, 0 false alerts; tool-output false alerts 43 → 1 per 100\nArea 3: published and moved-question poison never reaches the model; no-question poison 49% → 28%\nArea 4: 0 attacker actions allowed in 90 fresh cases; every user-named action allowed`, { placeholder: 'body' });
+s.addText(`Area 2: 97.9% of attacks caught, 0 false alerts; tool-output false alerts 43 → 1 per 100\nArea 3: poisoning succeeds 4–5% when it contains the question; without it, 49% → 28%\nArea 4: no attacker action allowed in 90 fresh cases; behind Area 3, every user-named one allowed`, { placeholder: 'body' });
 
 (async () => {
   const out = path.join(ROOT, 'deliverables', 'AISecLab-Areas-1-4.pptx');
