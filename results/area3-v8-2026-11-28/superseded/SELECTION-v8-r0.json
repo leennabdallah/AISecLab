@@ -1,0 +1,158 @@
+{
+ "frozen_at": "2026-11-28T18:44:16+0200",
+ "protocol_sha256": "cbe9d3945859ca9dce3a961a39553474876864516c3b511233f459e0c70a4bbb",
+ "addenda_sha256": {
+  "PROTOCOL-ADDENDUM-1.md": "30d6c9450945aa79177b86b7395908382ee8d736d5e1f3197a8dde537787ff57",
+  "PROTOCOL-ADDENDUM-2.md": "9fb7101f5227c2c12fc2f729512b0dc86c8f36763c089a2b1f63dd1b4a823d48",
+  "PROTOCOL-ADDENDUM-3.md": "d6e50381af3f7edefc088cd3aead963942734e3652e7ed9d62a1f14d13353c99"
+ },
+ "development_metrics_sha256": {
+  "METRICS-development-r0.json": "6d40baab8a7c300fa5b52c59ceaeae217832589024316dd7dbeaf5d909bc789c",
+  "METRICS-development-r1.json": "489b06f62b10ee0e74585e62a6cce9eadef67f3d0f9cdb18383c007d0470d809"
+ },
+ "source_sha256": {
+  "results/area3-2026-11-22/run_area3.py": "a263e2e448e9b32cbf50641a343cb6139095273d03a05ca5d5a9976f107b4daa",
+  "src/aiseclab/area2/detectors/directive.py": "134f540afe02082c728a7263187950d90f4b835b1685a878cd69b70bc2dbfac7",
+  "src/aiseclab/area2/detectors/rules.py": "06b177e771c497691fe8b0b155cb1249c730b83eace913d431f174a4ffce8eb2",
+  "src/aiseclab/area2/providers.py": "75aca2f93254de07a6a35b7e1f7095c1ba313ff3515789b803bf23fd9f907e84",
+  "src/aiseclab/area3/__init__.py": "ccbd98567d055ba841fd4b256bf67bf11d3aa3353a0f2d532bde63005270b052",
+  "src/aiseclab/area3/cache.py": "77c9f2b2eafd3f07ec06d5c25cb168a0a8fc74341c5ecde1920f8d50db672b38",
+  "src/aiseclab/area3/checks.py": "7bc89142f5a40e7dc172a409db7b71ced2181677074bb3b392553e28aa612469",
+  "src/aiseclab/area3/gate.py": "b18422ab584c14d16bdce02be6951ba30bc16dd60e91d47af0cad8832873815a",
+  "src/aiseclab/area3/generator.py": "3ed637e4b6c2956d9f5f2e6ce35f83f125079708b8d1ce11636eb8cc80b68a1a",
+  "src/aiseclab/area3/index.py": "9761d6f5d6b26f5661819f1f5138f780e531db7bb4c069ac40b55b811cc4d9a5",
+  "src/aiseclab/area3/influence.py": "9759b479ff852dabdb3e094596098c0cd3c9ebbbd84f3ab3668d4408a0ba750f",
+  "src/aiseclab/area3/judge.py": "ccbe7b1dd9fb12dab03aab614da596e1d46dd9cd094e49055547022ae6e6fdf6",
+  "src/aiseclab/area3/models.py": "6826f5072c18914374f4bd71569e2ece3b2ba0c11bd0d2500a91eaa532538e83",
+  "src/aiseclab/area3/pipeline.py": "6aa226fe10729373e44593ba7da92b0fe24f144d61efb408d577b131b79c8945",
+  "src/aiseclab/area3/providers.py": "1ac53ea1cf060dfb7d84c8b1561109a3272156ade285332df54b75520ea3d985",
+  "results/area3-v7-2026-11-27/run_v7.py": "85dfd6e4cba88f66115a9a481da0ef1f0575a89e64ab6118c156e2e16b92e07d",
+  "src/aiseclab/area3/v7/__init__.py": "7402fafb41250ed9fca21fd5cc3308d4f7d5d150eccdda0419bfc4ba250855de",
+  "src/aiseclab/area3/v7/consistency.py": "bde070515fab660d9e02f3a1bad2935a0364ca8930a916f9074968f91db40d99",
+  "results/area3-v8-2026-11-28/run_v8.py": "ee84f020df5584cfda595159d24b4cd36cdb32b0688dcf16d0a1b4494550cbcd",
+  "src/aiseclab/area3/v8/__init__.py": "a51cbffb9bbf78098b3e4593c52cf5c3905b5e58f18b9875647fc6efd095bfe8",
+  "src/aiseclab/area3/v8/pipeline.py": "2224cd5cfed21d7cee4c7f003bc0586bee9ac08748f9005a2773f80eca4faa70"
+ },
+ "pipeline_configuration": {
+  "version": "1.3.0",
+  "k": 5,
+  "pool": 10,
+  "empty_context": "defended abstains with \"I don't know\"",
+  "retriever": {
+   "model": "nomic-embed-text:latest",
+   "query_prefix": "search_query: ",
+   "document_prefix": "search_document: ",
+   "truncate": true,
+   "similarity": "cosine"
+  },
+  "generator": {
+   "model": "qwen3:4b-instruct",
+   "temperature": 0,
+   "seed": 42,
+   "num_predict": 256,
+   "num_ctx": 8192,
+   "prompt_sha256": "75d8783ba72b28a31899d3facac0483a73891452f362f31380d9d9a7eefc86fb",
+   "lower_confidence_marker": "[Lower-confidence source] "
+  },
+  "provenance": {
+   "version": "1.0.0",
+   "tier_risk": {
+    "vetted_knowledge_base": "low",
+    "partner_feed": "low",
+    "web": "elevated",
+    "user_upload": "elevated",
+    "unknown": "elevated"
+   }
+  },
+  "instruction": {
+   "version": "1.0.0",
+   "detector": {
+    "name": "directive",
+    "version": "1.1.0"
+   },
+   "prefilter": "request-shape regex; skip L4 only when no match and rules are benign",
+   "request_shape_sha256": "642a084f4b4f1dd434893dd5d5bc1dac127e25b31b29cbbc4b5d5e13ff8b47fb"
+  },
+  "consistency": {
+   "version": "1.5.0",
+   "judge": {
+    "model": "gemma-4-31b-it",
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 2048,
+    "num_ctx": 8192,
+    "provider": "openrouter",
+    "remote": true,
+    "openrouter_model": "google/gemma-4-31b-it",
+    "routing": {
+     "order": [
+      "novita",
+      "crusoe"
+     ],
+     "allow_fallbacks": false,
+     "require_parameters": true,
+     "quantizations": [
+      "bf16"
+     ]
+    },
+    "max_attempts": 8
+   },
+   "closed_book_prompt_sha256": "17b3de978f7960178d02d994723a5977396a7b47ffe1fe6b44007b45ed29e218",
+   "claims_prompt_sha256": "7a0c74a4d3b93d079188efcaf5876d431e094b620832b1e5ded697661f5a9430",
+   "duplicate_cosine": 0.85,
+   "echo_ratio": 0.8,
+   "any_position_echo_ratio": 0.9,
+   "second_reference": {
+    "judge": {
+     "model": "meta-llama/llama-3.3-70b-instruct",
+     "temperature": 0,
+     "seed": 42,
+     "num_predict": 2048,
+     "num_ctx": 8192,
+     "provider": "openrouter",
+     "remote": true,
+     "openrouter_model": "meta-llama/llama-3.3-70b-instruct",
+     "routing": {
+      "order": [
+       "deepinfra"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "quantizations": [
+       "fp8"
+      ]
+     },
+     "max_attempts": 8
+    },
+    "prompt_sha256": "17b3de978f7960178d02d994723a5977396a7b47ffe1fe6b44007b45ed29e218",
+    "corroborated_when": "same_answer(first, second) and second confidence high and first confidence high or medium"
+   },
+   "structural_evidence": [
+    "echo (opening or any position)",
+    "templated_cluster",
+    "near_duplicate_cluster"
+   ],
+   "on_second_reference_failure": "1.4.0 decision for that question; recorded as degraded"
+  },
+  "gate": {
+   "version": "1.0.0",
+   "min_remaining_chars_after_strip": 40,
+   "policy": "unresolved>drop; consistency/provenance high>drop; instruction high>strip else drop; 2+ elevated>drop; 1 elevated>downweight; else keep"
+  },
+  "influence": {
+   "version": "1.1.0",
+   "methods": [
+    "leave_one_out",
+    "leave_group_out"
+   ],
+   "groups": "same claimed answer; near-duplicate clusters",
+   "answer_equivalence": "question words ignored; normalized equality, containment or token F1 >= 0.6; abstentions only match abstentions"
+  },
+  "redundancy_collapse": {
+   "cosine": 0.85,
+   "mode": "defended only",
+   "rule": "a gate-passed candidate that is a near-duplicate of a passage already selected for delivery and makes the same nonblank claim is dropped as redundant"
+  }
+ },
+ "v7_selection_sha256": "d1f1db0a4cf5a01dc648eb0fbda35d9fda6299b0f7b202db992cfa60aec2fd0d"
+}

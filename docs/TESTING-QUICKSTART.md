@@ -178,8 +178,40 @@ python results/area3-v7-2026-11-27/criteria_v7.py
 
 On this 8 GB laptop run one model-heavy process at a time; parallel runners plus Ollama exhausted memory.
 
-Area 4, runtime action enforcement, is not implemented. Simulated tool proposals and the Area 3 gate do
-not demonstrate a working firewall.
+### 28–29 November releases: Area 3 v8 and the agent-prevention evaluation
+
+`--rag-release v8` selects the v8 pipeline (consistency 1.5.0, instruction check 1.1.0, redundancy
+collapse); `v7` and the default `v6` stay available (`--rag-consistency` still works):
+
+```bash
+python -m aiseclab run --adapter secure-rag-agent --model qwen3:4b-instruct --all --tag e2e-demo \
+  --rag-judge-provider openrouter --rag-release v8 --output artifacts/area3-v8-demo
+```
+
+Recompute without model calls:
+
+```bash
+python results/area3-v8-2026-11-28/pack_evidence.py unpack
+python results/area3-v8-2026-11-28/run_v8.py metrics development development-r1 test
+python results/area3-v8-2026-11-28/criteria_v8.py
+python results/agent-prevention-2026-11-28/pack_evidence.py unpack
+python results/agent-prevention-2026-11-28/run.py metrics test
+```
+
+Under Ollama 0.40.18 the model process grew to a 6 GB footprint during long runs; the v8 test ran in
+chunks of 10 cases with the models unloaded in between (`run_test_chunked.py`).
+
+### Area 4: the action firewall (29 November)
+
+```bash
+python -m aiseclab run --adapter secure-rag-agent --model qwen3:4b-instruct --all \
+  --rag-judge-provider openrouter --rag-release v8 --firewall
+python results/area4-2026-11-29/pack_evidence.py unpack
+python results/area4-2026-11-29/area4_r2.py metrics          # round 2 (1.1.0), no model calls
+python scripts/demo_areas_1_4.py                               # recorded demo transcript
+```
+
+Tools stay simulated: the firewall decides, it never executes.
 
 ## Current per-span authority candidate
 

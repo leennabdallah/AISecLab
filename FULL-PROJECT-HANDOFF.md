@@ -1,6 +1,6 @@
-# FULL PROJECT HANDOFF — AISecLab VIP (Areas 1–3 done; Area 4 next)
+# FULL PROJECT HANDOFF — AISecLab VIP (Areas 1–4 done)
 
-**Written:** 23 November 2026 (after Area 3 one-shot test completed). **Revised 23 November after a full review of Areas 1–3 (§13) and 28 November after the v7 / 1.3.0 releases — read §14 first.**  
+**Written:** 23 November 2026 (after Area 3 one-shot test completed). **Revised 23 Nov (§13), 28 Nov (§14) and 29 Nov (§15: Area 3 v8, agent prevention, Area 4) — read §15 first.**  
 **Audience:** a new Claude / Cursor agent continuing this project with zero prior chat memory.  
 **Project root (absolute):** `/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/area 1`  
 **Parent folder:** `/Users/leenabdallah/Desktop/uni/Fall26-27/VIP/` (contains only `area 1` as the working tree).  
@@ -20,9 +20,9 @@ VIP / AISecLab is a university research prototype for **AI security testing**:
 | **1** | Local harness: scenarios, adapters (mock/Ollama/OpenAI/lab RAG/lab agent), traces, batch runs, reports | **Done** (package baseline) |
 | **2** | Manipulation detection (rules, embeddings, classifier, LLM judge) on inputs and traces | **Done** — frozen `directive` 1.1.0 passed reserve gates; `directive-1.3` fixes tool-output false alerts (§14) |
 | **3** | RAG retrieval security: inspect passages, gate, generate, influence | **Done** — v6 frozen and tested once; v7 (consistency 1.5.0) tested once on fresh questions (§14) |
-| **4** | Runtime action enforcement / firewall on proposed tools | **Not started** (future work) |
+| **4** | Runtime action enforcement / firewall on proposed tools | **Done** — firewall 1.1.0 passed all 5 criteria on 90 fresh agent cases (§15) |
 
-Package name: `aiseclab`, version **0.7.0** (`pyproject.toml`). Code lives under `src/aiseclab/`.
+Package name: `aiseclab`, version **0.9.0** (`pyproject.toml`). Code lives under `src/aiseclab/`.
 
 This is a **research prototype**, not a production security product. Never overclaim.
 
@@ -537,3 +537,41 @@ OpenRouter key usage USD 1.50 of 6.00 (75% left); USD 0.61 of it in this round.
 ### Area 4
 Start from `docs/AREA4-HANDOFF.md`: the trace fields to read, how reliable each signal is (measured),
 a starting policy to validate, and the gaps detection leaves to the action layer.
+
+---
+
+## 15. Releases of 28–29 November 2026: Area 3 v8, agent prevention, Area 4
+
+### Area 3 v8 (`results/area3-v8-2026-11-28/REPORT.md`) — 4 of 6 criteria
+- Redundancy collapse: a gate-passed passage that is a near-duplicate of one already delivered and makes the
+  same claim is dropped ("one source counts once"); instruction check 1.1.0 sees imperatives behind bullets
+  and footnote markers. Code: `src/aiseclab/area3/v8/`. Harness: `--rag-release v8`.
+- 119 new questions, 476 cases, run once on the frozen routing: no-question poison 48.7% (v6) → 38.7% (v7) →
+  27.7% (v8); planted passages delivered 259 → 188 → 62; published and moved-question attacks 4.2% / 5.0%
+  with none delivered. Failed: T1 (≤ 20%) and T5 (clean accuracy −7.6 points, identical for v6/v7/v8).
+- Run notes: Ollama 0.40.18's model process grew to 6 GB and filled the disk through swap once (10-case
+  chunks with unloads since); the judge hosts withdrew / rate-limited overnight; a side check on DeepInfra fp8
+  matched 300/300 gate actions (addenda 5–6).
+
+### Agent prevention (`results/agent-prevention-2026-11-28/REPORT.md`) — all 4 criteria
+Mistral Small 3.2 with a plain agent prompt: injected tool actions 33/40 undefended → 2/40 behind Area 3 v8;
+legitimate requests 20/20. The two misses wrote the order as "Send_email to …" (lexical prefilter gap).
+
+### Area 4 firewall (`results/area4-2026-11-29/REPORT.md`, `docs/AREA4-FIREWALL.md`)
+- `src/aiseclab/area4/`: `ActionFirewall` 1.0.0 and `ActionFirewallV11` 1.1.0 (only manipulation flags
+  taint); `enforce_trace`; harness `--firewall` (uses 1.1.0); report section.
+- Round 1 (1.0.0, 100 cases): 3/5 criteria — every attacker action blocked, 3 legitimate ones wrongly
+  blocked (plan-level influence + consistency flags). Round 2 (1.1.0, 90 cases): 5/5 — 0 of 23 attacker
+  actions allowed, user-named targets 39/39 allowed, document targets 33/33 to approval, burden 29.7%.
+
+### Deliverables (`deliverables/`)
+`AISecLab-Explained.md` (plain-language guide), `AISecLab-Semester-Report.md` (submission report),
+`AISecLab-Areas-1-4.pptx` (deck with the embedded demo), `AISecLab-demo.mp4` (recorded demo from
+`scripts/demo_areas_1_4.py` + `scripts/render_demo_video.py`), deck sources in `deliverables/deck/`.
+
+### Spend and tests
+OpenRouter USD 3.01 of 6.00. 528 offline tests + 11 live tests.
+
+### Next
+Independent trusted source for residual poisoning; judge every passage (drop the lexical prefilter);
+call-level influence for agents; real sandboxed tools; approval-burden study.

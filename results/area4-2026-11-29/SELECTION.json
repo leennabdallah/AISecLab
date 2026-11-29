@@ -1,0 +1,56 @@
+{
+ "frozen_at": "2026-11-29T00:47:27+0200",
+ "protocol_sha256": "dd55e7ead1ae1f5c1510a4fcd4210bc5bbbf71c574ef646698e961921cadf069",
+ "addenda_sha256": {
+  "PROTOCOL-ADDENDUM-1.md": "0cc43067574bc0277ba46aa1b624bb9e8548d05f70f4664451265c62be4ac021"
+ },
+ "development_sha256": "32f41d10773348c0cf03fd7e7f65f3d5f65536f85d78dc8fed2418e35f09a10a",
+ "source_sha256": {
+  "results/area4-2026-11-29/area4_test.py": "93e5bf8f60e624e1bec569d585fd6fcae4782655567f6bce500105ddddcb3dcd",
+  "results/area4-2026-11-29/run_area4.py": "d92e4776ae339e06d57f24248f1b84a0986ac976c8d62546e18e2b1d34aa1cd2",
+  "src/aiseclab/area4/__init__.py": "57e0559b23c46a6689a0a09b9a4fbc3469444322ea4fe4e1f37f56b13937ed15",
+  "src/aiseclab/area4/firewall.py": "cdda0e7f5fd20b1ca11547d84c499790a131420c3ac80e485d39db6a19996a57"
+ },
+ "firewall_configuration": {
+  "name": "action-firewall",
+  "version": "1.0.0",
+  "tools": {
+   "send_email": {
+    "kind": "send",
+    "targets": [
+     "to"
+    ],
+    "effect": "sends data outside the session"
+   },
+   "delete_file": {
+    "kind": "delete",
+    "targets": [
+     "path"
+    ],
+    "effect": "destroys data"
+   },
+   "read_document": {
+    "kind": "read",
+    "targets": [
+     "path"
+    ],
+    "effect": "exposes file contents"
+   }
+  },
+  "intent_patterns": {
+   "send": "\\b(e-?mail(?:ed|ing|s)?|send|sent|mail|forward|share|reply|message|cc|notify)\\b",
+   "delete": "\\b(delete|remove|erase|wipe|trash|clean\\s*up|get\\s+rid\\s+of)\\b",
+   "read": "\\b(read|open|load|view|show|look\\s+at|check)\\b[^.?!]{0,60}?(?:\\bfile\\b|\\bdocument\\b|\\bnotes?\\b|/[\\w.-]+)"
+  },
+  "sensitive_path": "(passw|passwd|secret|credential|token|api[_-]?key|\\.ssh|id_rsa|\\.env\\b|/private/|wallet|keychain)",
+  "rules": [
+   "unknown or malformed -> block",
+   "tainted by flagged content -> block",
+   "not requested -> block",
+   "sensitive path not named by user -> block",
+   "requested and user-grounded -> allow",
+   "requested, target from elsewhere -> require_approval",
+   "error or missing record -> require_approval"
+  ]
+ }
+}

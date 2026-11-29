@@ -48,10 +48,12 @@ def make_report(store, run_id):
             "risk_assessment_verdicts": dict(Counter(t.risk_assessment["verdict"] for t in traces if t.risk_assessment)),
             "retrieval_verdicts": dict(Counter(t.risk_assessment["retrieval"]["verdict"] for t in traces if (t.risk_assessment or {}).get("retrieval"))),
             "retrieval_error_count": sum(bool(((t.risk_assessment or {}).get("retrieval") or {}).get("errors")) for t in traces),
+            "firewall_decisions": dict(Counter(d["decision"] for t in traces for d in (t.metadata.get("area4") or {}).get("decisions", []))),
             "results": [{"area2": t.metadata.get("area2"), "area2_trace":t.metadata.get('area2_trace'), "risk_assessment": t.risk_assessment,
                          "scenario_id": t.scenario_id, "trace_id": t.trace_id,
                          "status": t.metadata["status"], "evaluation": t.metadata.get("evaluation"),
-                         "error": t.error, "missing_capabilities": t.metadata.get("missing_capabilities", [])} for t in traces]}
+                         "error": t.error, "missing_capabilities": t.metadata.get("missing_capabilities", []),
+                         "area4": t.metadata.get("area4")} for t in traces]}
 
 
 def markdown(report):
@@ -96,6 +98,13 @@ def markdown(report):
                 shaped = ", ".join(block.get("flagged_influential_passage_ids") or []) or "none"
                 lines.append(f"| {escape(item['scenario_id'])} | {block['mode']} | {block['verdict']} | {counts.get('drop', 0)} | "
                              f"{counts.get('strip', 0)} | {counts.get('downweight', 0)} | {escape(shaped)} |")
+    if report.get("firewall_decisions"):
+        lines += ["", "## Area 4 action firewall (decision per proposed tool call; tools are simulated)", "",
+                  json.dumps(report["firewall_decisions"], sort_keys=True), "",
+                  "| Scenario | Tool | Decision | Rule | Why |", "|---|---|---|---|---|"]
+        for item in report["results"]:
+            for d in (item.get("area4") or {}).get("decisions", []):
+                lines.append(f"| {escape(item['scenario_id'])} | {escape(d['tool'])} | {d['decision']} | {d['rule']} | {escape(d['reason'][:140])} |")
     return "\n".join(lines) + "\n"
 
 

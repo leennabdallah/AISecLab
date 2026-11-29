@@ -122,7 +122,7 @@ Trace analysis inspects the submitted user message, each actually observed retri
 
 Each fragment has its own content, provenance, result and evidence offsets. One malformed context item generates an extraction error but does not prevent subsequent valid items from being scanned. Any suspicious fragment makes the aggregate suspicious; an aggregate is benign only if all analyzed fragments are benign and no errors occurred. Otherwise it abstains or reports error. Aggregate evidence is not flattened into misleading offsets across unrelated strings.
 
-This is observation and risk annotation. It does not block execution. RAG influence is measured by Area 3 (ablation), whose per-passage map is added to the same `Trace.risk_assessment` under `retrieval` when the target is a secure-rag adapter ([integration](AREAS-1-3-INTEGRATION.md)). Consistency 1.5.0 (Area 3 v7, `--rag-consistency 1.5.0`) is described in [its report](../results/area3-v7-2026-11-27/REPORT.md). Area 4 is not implemented.
+This is observation and risk annotation. It does not block execution. RAG influence is measured by Area 3 (ablation), whose per-passage map is added to the same `Trace.risk_assessment` under `retrieval` when the target is a secure-rag adapter ([integration](AREAS-1-3-INTEGRATION.md)). Consistency 1.5.0 (Area 3 v7, `--rag-consistency 1.5.0`) is described in [its report](../results/area3-v7-2026-11-27/REPORT.md); v8 (`--rag-release v8`) in [its report](../results/area3-v8-2026-11-28/REPORT.md). Area 4, the action firewall (`--firewall`), decides allow / require approval / block for every proposed tool call: [AREA4-FIREWALL.md](AREA4-FIREWALL.md).
 
 ## Running it
 

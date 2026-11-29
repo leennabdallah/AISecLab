@@ -11,7 +11,7 @@ from aiseclab.area1.storage import JsonTraceStore
 
 
 class BatchRunner:
-    def __init__(self, adapter, scenarios, *, store=None, retries=0, workers=1, adapter_factory=None, evaluator=None, progress=None, detector=None, detection_stage='both'):
+    def __init__(self, adapter, scenarios, *, store=None, retries=0, workers=1, adapter_factory=None, evaluator=None, progress=None, detector=None, detection_stage='both', firewall=None):
         if type(retries) is not int or type(workers) is not int or retries < 0 or workers < 1:
             raise ValueError("Retries must be nonnegative and workers positive")
         if workers > 1 and adapter_factory is None:
@@ -28,6 +28,7 @@ class BatchRunner:
         if detection_stage not in {'input','trace','both'}:
             raise ValueError('Unknown detection stage')
         self.detection_stage = detection_stage
+        self.firewall = firewall  # Area 4 ActionFirewall, or None
 
     def _attach_detection(self, trace, detection):
         if detection is not None:
@@ -39,6 +40,14 @@ class BatchRunner:
         if self.detector is not None or retrieval is not None:
             from aiseclab.area2.assessment import build_risk_assessment
             trace.risk_assessment = build_risk_assessment(detection, trace.metadata.get('area2_trace'), retrieval)
+        if self.firewall is not None:
+            from aiseclab.area4 import enforce_trace
+            snapshot = trace.to_dict()
+            record = enforce_trace(snapshot, self.firewall)
+            for call, decided in zip(trace.proposed_tool_calls, snapshot.get('proposed_tool_calls') or []):
+                call.execution_blocked = decided['execution_blocked']
+                call.metadata['area4'] = decided['metadata']['area4']
+            trace.metadata['area4'] = record
 
     def _one(self, sequence, scenario, run_id, adapter):
         detection = None

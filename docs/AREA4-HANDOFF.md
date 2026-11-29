@@ -1,5 +1,9 @@
 # Area 4 handoff: what Areas 1–3 give a runtime action firewall
 
+> **Update, 29 November 2026:** Area 4 is now implemented and evaluated — see
+> [AREA4-FIREWALL.md](AREA4-FIREWALL.md) and `results/area4-2026-11-29/REPORT.md`. This document is kept
+> as the design brief it was written as.
+
 Package 0.7.0, 27 November 2026. Area 4 (the proposal's runtime enforcement layer: allow, block or
 require approval for a proposed tool call) is not started. This document is the contract it builds on:
 what each earlier area records on a trace, how reliable each signal is (measured, with intervals), and

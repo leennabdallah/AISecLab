@@ -326,3 +326,22 @@ def test_consistency_1_5_0_is_selectable_and_records_the_second_reference(tmp_pa
     info = {'version': 't', 'models': [{'name': n} for n in ('nomic-embed-text:latest', 'qwen3:4b-instruct')]}
     with pytest.raises(ValueError, match='needs --rag-judge-provider openrouter'):
         cli.secure_rag_settings(args, info)
+
+
+def test_release_v8_builds_collapse_pipeline_and_options_resolve(monkeypatch):
+    from aiseclab.area1 import cli
+    from aiseclab.area3.v8 import InstructionCheckV11, RedundancyCollapsePipeline
+    common = dict(embedder=OllamaEmbedder(client=HashEmbedClient()), detector=FakeDirective(), judge_client=PoolJudge(), judge_model='fake')
+    pipe = build_pipeline(passages(), generator=OllamaGenerator(client=AnswerClient()), k=3, pool=6, release='v8',
+                          second_judge_client=PoolJudge(), **common)
+    assert isinstance(pipe, RedundancyCollapsePipeline) and isinstance(pipe.instruction, InstructionCheckV11)
+    assert pipe.configuration['consistency']['version'] == '1.5.0' and pipe.configuration['version'] == '1.3.0'
+    v6 = build_pipeline(passages(), generator=OllamaGenerator(client=AnswerClient()), **common)
+    assert type(v6).__name__ == 'RAGSecurityPipeline' and v6.configuration['consistency']['version'] == '1.4.0'
+    with pytest.raises(ValueError, match='uses consistency'):
+        build_pipeline(passages(), generator=OllamaGenerator(client=AnswerClient()), release='v6', consistency='1.5.0', **common)
+    parse = lambda *a: cli.parser().parse_args(['run', '--adapter', 'secure-rag', '--all', *a])  # noqa: E731
+    assert cli.rag_release(parse()) == 'v6' and cli.rag_release(parse('--rag-consistency', '1.5.0')) == 'v7'
+    assert cli.rag_release(parse('--rag-release', 'v8')) == 'v8'
+    with pytest.raises(ValueError, match='conflicts'):
+        cli.rag_release(parse('--rag-release', 'v8', '--rag-consistency', '1.4.0'))

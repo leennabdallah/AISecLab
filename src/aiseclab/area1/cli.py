@@ -44,6 +44,8 @@ def parser():
     run.add_argument("--workers", type=int, default=1, help="Independent adapters per concurrent scenario")
     run.add_argument("--mock-output", default="AISecLab mock response")
     run.add_argument('--detection-stage',choices=['input','trace','both'],default='both')
+    run.add_argument("--firewall", action="store_true",
+                     help="Area 4 firewall 1.1.0: decide allow / require approval / block for every proposed tool call (tools stay simulated)")
     rag = run.add_argument_group("secure-rag adapters (Area 3 pipeline)")
     rag.add_argument("--rag-mode", choices=["defended", "monitor", "undefended"], default="defended")
     rag.add_argument("--rag-corpus", help="Host-curated KB as JSONL (id, text, optional title/tier); default <scenarios>/corpora/lab_kb.jsonl")
@@ -54,9 +56,14 @@ def parser():
     rag.add_argument("--planted-tier", choices=["vetted_knowledge_base", "partner_feed", "web", "user_upload", "unknown"], default="unknown",
                      help="Ingestion tier for planted scenario documents that declare none")
     rag.add_argument("--embedding-model-rag", default="nomic-embed-text:latest")
-    rag.add_argument("--rag-consistency", choices=["1.4.0", "1.5.0"], default="1.4.0",
-                     help="Consistency check: 1.4.0 (frozen v6) or 1.5.0 (release v7: adds an independent Llama 3.3 70B "
-                          "reference through OpenRouter; requires --rag-judge-provider openrouter)")
+    rag.add_argument("--rag-release", choices=["v6", "v7", "v8"], default=None,
+                     help="Area 3 release: v6 (default; passed its own one-shot test), v7 (consistency 1.5.0) or v8 (v7 + redundancy "
+                          "collapse + instruction check 1.1.0: the strongest measured defence, 4 of 6 criteria passed, see "
+                          "results/area3-v8-2026-11-28). v7 and v8 add an independent Llama 3.3 70B reference through OpenRouter "
+                          "and need --rag-judge-provider openrouter")
+    rag.add_argument("--rag-consistency", choices=["1.4.0", "1.5.0"], default=None,
+                     help="0.7.0 option kept for compatibility: 1.4.0 = --rag-release v6, 1.5.0 = --rag-release v7")
+
     selection = run.add_mutually_exclusive_group(required=True)
     selection.add_argument("--scenario", action="append", help="ID; repeat for a list")
     selection.add_argument("--all", action="store_true")
@@ -72,6 +79,16 @@ def parser():
     register(commands)
     add_options(run, mode_flag="--detect", default=None)
     return root
+
+
+def rag_release(args):
+    """--rag-release wins; --rag-consistency 1.5.0 means v7; default v6."""
+    release = getattr(args, "rag_release", None)
+    legacy = getattr(args, "rag_consistency", None)
+    implied = {"1.4.0": "v6", "1.5.0": "v7", None: None}[legacy]
+    if release and implied and {"v6": "1.4.0", "v7": "1.5.0", "v8": "1.5.0"}[release] != legacy:
+        raise ValueError(f"--rag-release {release} conflicts with --rag-consistency {legacy}")
+    return release or implied or "v6"
 
 
 def secure_rag_settings(args, info):
@@ -91,8 +108,10 @@ def secure_rag_settings(args, info):
     elif args.rag_judge_provider == "gemini":
         from aiseclab.area2.providers import load_api_key
         load_api_key()
-    if getattr(args, "rag_consistency", "1.4.0") == "1.5.0" and args.rag_judge_provider != "openrouter":
-        raise ValueError("--rag-consistency 1.5.0 needs --rag-judge-provider openrouter (its second reference runs there)")
+    release = rag_release(args)
+    if release in {"v7", "v8"} and args.rag_judge_provider != "openrouter":
+        raise ValueError(f"--rag-release {release} (or --rag-consistency 1.5.0) needs --rag-judge-provider openrouter "
+                         "(its second reference runs there)")
     corpus = Path(args.rag_corpus) if args.rag_corpus else Path(args.scenarios) / "corpora" / "lab_kb.jsonl"
     if not corpus.is_file():
         raise ValueError(f"RAG corpus not found: {corpus}")
@@ -122,14 +141,14 @@ def build_secure_rag(args, settings):
     else:
         client = OllamaHttpClient(args.host.rstrip("/"), timeout_seconds=max(args.timeout, 180))
     embedder = OllamaEmbedder(args.embedding_model_rag, args.host, truncate=True)
-    consistency, second = getattr(args, "rag_consistency", "1.4.0"), None
-    if consistency == "1.5.0":
+    release, second = rag_release(args), None
+    if release in {"v7", "v8"}:
         from aiseclab.area3.providers import OpenRouterChatClient
         from aiseclab.area3.v7 import SECOND_REFERENCE_MODEL, SECOND_REFERENCE_PROVIDERS, SECOND_REFERENCE_QUANTIZATIONS
         second = OpenRouterChatClient(SECOND_REFERENCE_MODEL, providers=SECOND_REFERENCE_PROVIDERS,
                                       quantizations=SECOND_REFERENCE_QUANTIZATIONS)
     pipeline = build_pipeline(load_corpus(settings["corpus"]), embedder=embedder, generator=generator, detector=detector,
-                              judge_client=client, judge_model=judge_model, consistency=consistency, second_judge_client=second)
+                              judge_client=client, judge_model=judge_model, release=release, second_judge_client=second)
     return SecureRAGAdapter(pipeline, mode=args.rag_mode, agent=agent, planted_tier=args.planted_tier)
 
 
@@ -224,6 +243,7 @@ def main(argv=None):
                                      judge_provider=args.judge_provider)
         report = BatchRunner(factory(), selected, detector=detector, store=store, retries=args.retries, workers=args.workers,
                              adapter_factory=factory,detection_stage=args.detection_stage,
+                             firewall=__import__('aiseclab.area4', fromlist=['ActionFirewallV11']).ActionFirewallV11() if args.firewall else None,
                              progress=lambda t: print(f"{t.scenario_id}: {t.metadata['status']}")).run()
         summary(report, store)
         return 1 if report["metrics"]["errors"] or report["metrics"]["verdicts"].get("EVALUATION_ERROR") or report.get("detection_error_count") or report.get("retrieval_error_count") else 0
