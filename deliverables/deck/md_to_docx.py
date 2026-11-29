@@ -1,10 +1,13 @@
 """Convert the project's Markdown reports to Word (.docx) with python-docx.
 
 Handles: headings (# title, ##, ###, ####), paragraphs with **bold**, *italic*, `code` and [links](url),
-bullet and numbered lists (one nesting level), pipe tables, fenced code blocks, block quotes, --- rules.
+bullet and numbered lists (one nesting level), pipe tables, fenced code blocks, block quotes, --- rules,
+figures `![caption](relative/path.png)` (path relative to the Markdown file; caption printed below), and
+`<!-- pagebreak -->`.
 
     .venv-present/bin/python deliverables/deck/md_to_docx.py in.md out.docx [--image path --after "heading text"]
 """
+from pathlib import Path
 import re
 import sys
 
@@ -95,9 +98,24 @@ def convert(md_path, out_path, image=None, image_after=None):
     doc = Document()
     setup(doc)
     lines = open(md_path, encoding='utf-8').read().split('\n')
+    base = Path(md_path).resolve().parent
     i, title_done = 0, False
     while i < len(lines):
         line = lines[i]
+        if line.strip() == '<!-- pagebreak -->':
+            doc.add_page_break(); i += 1
+            continue
+        fig = re.match(r'^!\[(.*)\]\((.+)\)\s*$', line.strip())
+        if fig:
+            doc.add_picture(str(base / fig.group(2)), width=Inches(6.4))
+            doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+            doc.paragraphs[-1].paragraph_format.keep_with_next = True
+            cap = doc.add_paragraph(); add_runs(cap, fig.group(1), size=9.5, color=SLATE)
+            cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            for r in cap.runs:
+                r.italic = True
+            i += 1
+            continue
         if line.startswith('```'):
             block = []
             i += 1

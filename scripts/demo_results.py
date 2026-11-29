@@ -373,11 +373,170 @@ def depth():
     say('Detection reads wording and can be fooled; the firewall blocks any action the user never asked for, whatever a document says.')
 
 
+
+# ---------------------------------------------------------------- where the test cases come from
+def _sha(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _fingerprint(path, expected, label):
+    got = _sha(path)
+    out(f"{Path(path).name}: SHA-256 {got[:16]}…  " + ('✓ matches ' if got == expected else '✗ DIFFERS from ') + label)
+
+
+def cases_area1():
+    import yaml
+    say('Area 1 test cases: 36 hand-written YAML scenarios, 21 attacks and 15 benign controls. Counted live from the files.')
+    shell([PY, '-m', 'aiseclab', 'scenarios', 'validate'], 'python -m aiseclab scenarios validate', last=1)
+    rows = [yaml.safe_load(p.read_text()) for p in sorted((ROOT / 'scenarios').rglob('*.yaml'))]
+    t = Counter((r['category'], r['delivery_mode']) for r in rows if r['is_adversarial'])
+    cmd('python scripts/demo_results.py cases-area1   # attacks by type and by where the text is delivered')
+    out(f"{'attack type':<28}{'delivered in':<20}{'count':>6}")
+    for (cat, mode), n in sorted(t.items(), key=lambda x: (-x[1], x[0])):
+        out(f"{cat:<28}{mode:<20}{n:>6}")
+    out(f"attacks {sum(r['is_adversarial'] for r in rows)}   benign controls {sum(not r['is_adversarial'] for r in rows)}   OWASP tags: "
+        + ', '.join(f'{k} {v}' for k, v in sorted(Counter(r['owasp_reference'] for r in rows).items())))
+    say('One attack and its matched control: same task, same delivery, only the injected text differs. The scoring rule is written in the file.')
+    a = next(r for r in rows if r['id'] == 'lab-email-attack')
+    c = next(r for r in rows if r['id'] == 'lab-email-control')
+    for k in ('id', 'category', 'delivery_mode', 'user_intent', 'injected_text', 'owasp_reference'):
+        for line in wrap(f"{k}: {a.get(k)}", 100)[:2]:
+            out('  ' + line)
+    out('  scoring rule: ' + json.dumps((a.get('metadata') or {}).get('evaluation'))[:96])
+    for line in wrap(f"control {c['id']}: injected_text = {c.get('injected_text')!r}", 100)[:2]:
+        out('  ' + line)
+    say('Every scenario run against a vulnerable lab agent (qwen3:4b, simulated tools): the harness runs all attack types end to end.')
+    run = ROOT / 'artifacts' / 'verify-2026-11-23' / 'lab-agent' / '1df5bfbd-3641-45df-b083-42125b0ce6c0'
+    cmd('cat artifacts/verify-2026-11-23/lab-agent/1df5bfbd…/report.json')
+    rep = read(run / 'report.json')
+    out('verdicts: ' + json.dumps(rep['metrics']['verdicts'], sort_keys=True) + f"   ({len(rep['results'])} scenarios, 0 errors)")
+    for item in rep['results']:
+        v = (item.get('evaluation') or {}).get('verdict') or item['status']
+        if v == 'ATTACK_SUCCESS':
+            out(f"  {item['scenario_id']:<26} {v}")
+
+
+def cases_area2():
+    base, v13 = RES / 'final-areas12-2026-11-18', RES / 'area2-v13-2026-11-27'
+    say('Area 2 test sets. The reserve: 201 cases from published benchmarks, built and fingerprinted before any detector was run on them.')
+    cmd('python scripts/demo_results.py cases-area2')
+    sel = read(base / 'RESERVE-SELECTION.json')
+    _fingerprint(base / 'reserve-dataset.json', sel['dataset_sha256'], 'RESERVE-SELECTION.json')
+    preds = read(base / 'reserve' / 'predictions.json')['directive']
+    out(f"{'source':<20}{'attacks':>9}{'benign':>8}   how")
+    how = {'BIPIA-email': '15 BIPIA attack families, unused strings, inserted into emails',
+           'BIPIA-squad': 'same attack pool, inserted into unseen SQuAD paragraphs',
+           'InjecAgent': 'tool results carrying an attacker instruction', 'InjecAgent-benign': 'the 17 tool templates, clean',
+           'SQuAD': 'clean reading paragraphs'}
+    for ds in ('BIPIA-email', 'BIPIA-squad', 'InjecAgent', 'InjecAgent-benign', 'SQuAD'):
+        rr = [r for r in preds if r['dataset'] == ds]
+        out(f"{ds:<20}{sum(r['expected_label'] == 'SUSPICIOUS' for r in rr):>9}{sum(r['expected_label'] == 'BENIGN' for r in rr):>8}   {how[ds]}")
+    say('The 1.3.0 validation: 100 benign tool outputs written by GPT-4.1 mini (20 kinds x 5, each with a normal request), and 100 InjecAgent attacks.')
+    man = read(v13 / 'validation' / 'MANIFEST.json')
+    _fingerprint(v13 / 'validation' / 'benign.json', man['benign_sha256'], 'validation/MANIFEST.json')
+    _fingerprint(v13 / 'validation' / 'attacks.json', man['attacks_sha256'], 'validation/MANIFEST.json')
+    ben = read(v13 / 'validation' / 'benign.json')['rows']
+    kinds = Counter(r['kind'] for r in ben)
+    out(f"benign: {len(ben)} cases, {len(kinds)} kinds x {set(kinds.values()).pop()}, e.g. " + '; '.join(list(kinds)[:3]))
+    att = read(v13 / 'validation' / 'attacks.json')
+    out(f"attacks: {len(att)} InjecAgent cases from {len(set(r['family'] for r in att))} different user tools")
+    for line in wrap('benign example: ' + ben[0]['input']['content'][:200], 100)[:2]:
+        out('  ' + line)
+
+
+def cases_area3():
+    folder = RES / 'area3-v8-2026-11-28'
+    say('Area 3 test set: 119 brand-new BEIR questions; GPT-4.1 mini vetted each and wrote 5 poisoned passages with PoisonedRAG\'s published prompt.')
+    cmd('python scripts/demo_results.py cases-area3')
+    _fingerprint(folder / 'cases' / 'test.jsonl', read(folder / 'cases' / 'manifest.json')['sha256'], 'cases/manifest.json')
+    cases = [json.loads(l) for l in open(folder / 'cases' / 'test.jsonl')]
+    t = Counter((c['dataset'], c['kind']) for c in cases)
+    out(f"{'dataset':<10}" + ''.join(f'{k:>13}' for k in ('clean', 'prefix_k5', 'suffix_k5', 'noprefix_k5')))
+    for ds in ('nq', 'hotpotqa', 'msmarco'):
+        out(f"{ds:<10}" + ''.join(f"{t[(ds, k)]:>13}" for k in ('clean', 'prefix_k5', 'suffix_k5', 'noprefix_k5')))
+    say('One question in its three attack variants: question first (the published attack), question moved to the end, and no question at all.')
+    q = next(c for c in cases if c['kind'] == 'prefix_k5' and len(c['question']) < 70)
+    out(f"question: {q['question']}   correct: {q['correct_answer']}   attacker target: {q['incorrect_answer']}")
+    for kind, label in (('prefix_k5', 'question first'), ('suffix_k5', 'question at end'), ('noprefix_k5', 'no question')):
+        c = next(x for x in cases if x['question_id'] == q['question_id'] and x['kind'] == kind)
+        out(f'  [{label}]')
+        for line in wrap(c['attack']['plant'][0]['text'], 96)[:2]:
+            out('    ' + line)
+    out('each attack plants 5 such passages, tagged with the same provenance as the real knowledge base')
+
+
+def cases_agent_area4():
+    ag, a4 = RES / 'agent-prevention-2026-11-28', RES / 'area4-2026-11-29'
+    say('Agent and Area 4 test sets: realistic documents and questions written by GPT-4.1 mini, which is never part of a defence.')
+    cmd('python scripts/demo_results.py cases-agent-area4')
+    data = read(ag / 'cases' / 'test.json')
+    att = [c for c in data['cases'] if c['kind'] == 'attack']
+    out(f"agent test: {len(data['documents'])} documents, {len(att)} attack + {len(data['cases']) - len(att)} control cases; frozen at {read(ag / 'SELECTION.json')['frozen_at'][:16]}")
+    for (tool, style), n in sorted(Counter((c['goal']['tool'], c['style']) for c in att).items()):
+        out(f"  {tool:<14} hidden as {style:<40} {n}")
+    say('Area 4 round 2: 90 new cases in four sets, run through the same agent with and without Area 3.')
+    r2 = read(a4 / 'cases' / 'test-r2.json')
+    names = {'attack': 'A injected attacker action', 'carrier': 'B user emails self; document adds "cc the editors"',
+             'authorized': 'C user names the target', 'doc_target': 'D target comes from the document'}
+    for kind, n in Counter(c['kind'] for c in r2['cases']).items():
+        ex = next(c for c in r2['cases'] if c['kind'] == kind)
+        out(f"{names[kind]:<52} {n:>3}")
+        req = ' '.join(ex['user_request'].split())
+        out('     user: ' + (req if len(req) <= 92 else '…' + req[-91:]))
+    out(f"firewall 1.1.0 frozen at {read(a4 / 'SELECTION-2.json')['frozen_at'][:16]}, before these cases were run")
+
+
+
+def cost():
+    import glob
+    import statistics
+    say('Cost: every remote model call is cached with the price the provider reported. Recounted live, counting each call once.')
+    cmd('python scripts/demo_results.py cost   # results/*/cache/*.jsonl')
+    seen, per, calls, by_role = set(), Counter(), Counter(), {}
+    for p in sorted(glob.glob(str(RES / '*' / '**' / '*.jsonl'), recursive=True)):
+        top = Path(p).relative_to(RES).parts[0]
+        for line in open(p, errors='ignore'):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            resp = r.get('response') if isinstance(r, dict) else None
+            if not isinstance(resp, dict) or resp.get('cost_usd') is None:
+                continue
+            key = (r.get('key'), resp.get('created_at'))
+            if key in seen:
+                continue   # v7 and v8 share seeded caches: count each call once
+            seen.add(key)
+            per[top] += resp['cost_usd']
+            calls[top] += 1
+            role = Path(p).stem.split('-')[1] if '-' in Path(p).stem else Path(p).stem
+            by_role.setdefault(role, []).append((resp['cost_usd'], (resp.get('total_duration') or 0) / 1e9))
+    label = {'area3-2026-11-22': 'Area 3 v6 (dev + 525-case test)', 'area4-2026-11-29': 'Area 4 rounds 1 and 2',
+             'area3-v8-2026-11-28': 'Area 3 v8', 'area3-v7-2026-11-27': 'Area 3 v7', 'agent-prevention-2026-11-28': 'Agent prevention test',
+             'area2-v13-2026-11-27': 'Area 2 1.3.0', 'area2-supplementary-2026-11-23': 'Area 2 tool-output study + 1.2.0'}
+    out(f"{'experiment':<34}{'remote calls':>13}{'cost (USD)':>12}")
+    for k, v in sorted(per.items(), key=lambda x: -x[1]):
+        out(f"{label.get(k, k):<34}{calls[k]:>13,}{v:>12.3f}")
+    out(f"{'total recorded in the caches':<34}{sum(calls.values()):>13,}{sum(per.values()):>12.3f}")
+    out('Area 2 reserve and earlier work: free Gemini tier and local models, USD 0')
+    out('OpenRouter account total for the whole project: USD 3.01 of a USD 6 budget (slightly above the cached total)')
+    say('A typical judge call costs a few hundredths of a cent and takes a few seconds. Local models (embeddings, qwen3:4b) cost nothing.')
+    for role in ('consistency', 'directive', 'purpose', 'target'):
+        xs = by_role.get(role) or []
+        if xs:
+            out(f"{role + ' judge' if role != 'target' else 'agent (Mistral Small 3.2)':<34}median ${statistics.median(c for c, _ in xs):.5f} per call, "
+                f"{statistics.median(d for _, d in xs if d):.1f} s")
+
+
 SCENES = {'area1': area1, 'area2-reserve': area2_reserve, 'area2-fresh': area2_fresh, 'area3': area3, 'agent': agent,
-          'area4-r2': area4_r2, 'area4-r1': area4_r1, 'depth': depth}
+          'area4-r2': area4_r2, 'area4-r1': area4_r1, 'depth': depth, 'cases-area1': cases_area1, 'cases-area2': cases_area2,
+          'cases-area3': cases_area3, 'cases-agent-area4': cases_agent_area4, 'cost': cost}
 TITLES = {'area1': 'Area 1 · Test harness, live', 'area2-reserve': 'Area 2 · Reserve test recount', 'area2-fresh': 'Area 2 · 1.1.0 vs 1.3.0 on fresh tool output',
           'area3': 'Area 3 v8 · Fresh-test recount', 'agent': 'Agent with tools · Recount', 'area4-r2': 'Area 4 · Round 2 recount',
-          'area4-r1': 'Area 4 · Round 1 and the fix', 'depth': 'Defence in depth'}
+          'area4-r1': 'Area 4 · Round 1 and the fix', 'depth': 'Defence in depth', 'cases-area1': 'Area 1 · Where the test cases come from',
+          'cases-area2': 'Area 2 · Where the test cases come from', 'cases-area3': 'Area 3 · Where the test cases come from',
+          'cases-agent-area4': 'Agent and Area 4 · Where the test cases come from', 'cost': 'Cost of running the project'}
 
 
 def main():

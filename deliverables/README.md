@@ -2,12 +2,12 @@
 
 | File | What it is |
 |---|---|
-| `AISecLab-Semester-Report.docx` / `.md` | Report to submit: everything done this semester, methods, results, challenges, limits |
+| `AISecLab-Semester-Report.docx` / `.md` | Report to submit (30 pages): results summary, threat model, method, one chapter per area (how the tests were built and run, results with 95% intervals, screenshots of the recorded proof), cost, challenges, limits, related work, and appendices on verifying every number |
 | `AISecLab-Explained.docx` / `.md` | Plain-language guide: every area explained from scratch, with a glossary |
 | `AISecLab-Technical-Report.docx` | Technical final report (same as `../AREAS-1-4-FINAL-REPORT.md`) |
-| `AISecLab-Areas-1-4.pptx` | Presentation deck (34 slides): a tool line under every workflow step, a recorded demo slide after every result, and a word-by-word script in the speaker notes of every slide |
+| `AISecLab-Areas-1-4.pptx` | Presentation deck (53 slides, the last 2 backup): threat model, a “how the tests were built and run” slide and one example test (real input and output) per area, a recorded demo behind every result, cost and speed, 95% intervals, related work, contributions, and a word-by-word script in the speaker notes of every slide |
 | `AISecLab-Speaker-Script.md` | The same speaker script as one document, in slide order |
-| `demos/*.mp4`, `demos/*.png` | The eight result demos (20–60 s each) and stills of each step's screen |
+| `demos/*.mp4`, `demos/*.png` | The 13 recorded demos (20–60 s each: 8 result recounts, 4 test-data walk-throughs, cost) and stills of each step's screen |
 | `AISecLab-demo.mp4` | Recorded demo, 3 minutes, 1080p: the real code on real test cases |
 | `demo-cover.png` | Video cover frame |
 
