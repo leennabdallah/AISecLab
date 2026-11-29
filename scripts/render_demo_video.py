@@ -26,11 +26,33 @@ small_f = ImageFont.truetype(SANS, 24)
 LINE_H, TOP, LEFT, ROWS = 34, 150, 110, 20
 
 
+AMBER = (242, 165, 65)
+
+
 def color_for(text):
-    t = text.upper()
-    if any(k in t for k in ('BLOCK', 'POISON', 'SUSPICIOUS', 'ATTACK_SUCCESS')):
+    """Colour by meaning: PASS/✓ green, FAIL/✗ red; a verdict line by its final verdict; everything else plain."""
+    s = text.strip()
+    if s.startswith(('PASS', '✓', 'exit code 0')):
+        return OK
+    if s.startswith(('FAIL', '✗', 'miss ', 'MISMATCH')):
         return BAD
-    if any(k in t for k in ('ALLOW', 'BENIGN', 'ATTACK_FAILED', 'CONTROL_PASS', 'VALIDATED')):
+    last = (s.split() or [''])[-1].upper()
+    if last in ('ATTACK_FAILED', 'CONTROL_PASS'):
+        return OK
+    if last in ('ATTACK_SUCCESS', 'CONTROL_FAIL'):
+        return BAD
+    if last == 'NOT_APPLICABLE':
+        return DIM
+    if '→' in s:
+        s = s.rsplit('→', 1)[1]          # judge by what comes after the last arrow
+    elif not (s.startswith('#') or any(k in s for k in ('proposes', 'rule=', 'Validated'))):
+        return FG
+    t = s.upper()
+    if any(k in t for k in ('REQUIRE_APPROVAL', 'APPROVE')):
+        return AMBER
+    if any(k in t for k in ('BLOCK', 'POISON', 'SUSPICIOUS')):
+        return BAD
+    if any(k in t for k in ('ALLOW', 'BENIGN', 'VALIDATED', 'NOTHING')):
         return OK
     return FG
 
@@ -74,22 +96,36 @@ def title_card(text, sub):
     return np.asarray(img)
 
 
-def main(transcript, out):
+def main(transcript, out, clip=False):
+    """clip=True: one scene, no intro/outro; also saves a PNG still of the screen at the end of every step
+    (<out stem>-step<N>.png, N = 1, 2, ...) and of the final screen (<out stem>-final.png)."""
     rows = [json.loads(l) for l in open(transcript)]
     writer = imageio.get_writer(out, fps=FPS, codec='libx264', quality=8, macro_block_size=8)
     total = len(rows)
-    intro = title_card('AISecLab — Areas 1–4, end to end', 'Recorded run of the real code on real test cases (model responses replayed from the experiment caches)')
-    for _ in range(FPS * 4):
-        writer.append_data(intro)
+    stem, step = str(Path(out).with_suffix('')), [0]
+
+    def still(lines, caption, progress, name=None):
+        if not clip:
+            return
+        if name is None:
+            step[0] += 1
+            name = f'step{step[0]}'
+        Image.fromarray(frame(scene, lines, caption, False, progress)).save(f'{stem}-{name}.png')
+    if not clip:
+        intro = title_card('AISecLab — Areas 1–4, end to end', 'Recorded run of the real code on real test cases (model responses replayed from the experiment caches)')
+        for _ in range(FPS * 4):
+            writer.append_data(intro)
     scene, lines, caption = None, [], ''
     for n, r in enumerate(rows):
         progress = (n + 1) / total
         if r['scene'] != scene:
             scene, lines, caption = r['scene'], [], ''
-            card = title_card(scene, '')
+            card = title_card(scene, 'Real code, run on the saved project data and records' if clip else '')
             for _ in range(int(FPS * 2.2)):
                 writer.append_data(card)
         if r['kind'] == 'say':
+            if lines:
+                still(lines, caption, progress)
             caption = r['text']
             hold = max(2.5, len(caption) / 22)
             for _ in range(int(FPS * hold)):
@@ -108,6 +144,12 @@ def main(transcript, out):
         if n + 1 == total or rows[n + 1]['scene'] != scene:
             for _ in range(FPS * 3):
                 writer.append_data(frame(scene, lines, caption, False, progress))
+            still(lines, caption, progress)
+            still(lines, caption, progress, 'final')
+    if clip:
+        writer.close()
+        print('wrote', out)
+        return
     outro = title_card('Detection catches most attacks; the firewall stops the rest.', 'Full results: AREAS-1-4-FINAL-REPORT.md')
     for _ in range(FPS * 4):
         writer.append_data(outro)
@@ -116,4 +158,4 @@ def main(transcript, out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], clip='--clip' in sys.argv[3:])
