@@ -1,5 +1,9 @@
 # Deliverables — AISecLab, Areas 1–4 (29 November 2026)
 
+## Reviewed faculty materials
+
+The [reviewed package](Reviewed/) contains the faculty report, the full 64-slide presentation, its synchronised speaker script, and the study guide. Present slides 1–62 in sequence, including all 14 embedded recordings. Slides 6–8 give the end-to-end flow and every tool and model used, and each area has a two-slide step-by-step workflow. Slides 63–64 support discussion. The versions below document the earlier build.
+
 | File | What it is |
 |---|---|
 | `AISecLab-Semester-Report.docx` / `.md` | Report to submit (30 pages): results summary, threat model, method, one chapter per area (how the tests were built and run, results with 95% intervals, screenshots of the recorded proof), cost, challenges, limits, related work, and appendices on verifying every number |
