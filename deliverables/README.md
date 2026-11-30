@@ -2,7 +2,7 @@
 
 ## Reviewed faculty materials
 
-The [reviewed package](Reviewed/) contains the faculty report, the full 64-slide presentation, its synchronised speaker script, and the study guide. Present slides 1–62 in sequence, including all 14 embedded recordings. Slides 6–8 give the end-to-end flow and every tool and model used, and each area has a two-slide step-by-step workflow. Slides 63–64 support discussion. The versions below document the earlier build.
+The [reviewed package](Reviewed/) contains the faculty report, the full 81-slide presentation, its synchronised speaker script, and the study guide. Present slides 1–79 in sequence, including all 14 embedded recordings. Slide 2 is the agenda: the talk has eight parts, each opening with a divider slide that highlights the current part, and every slide’s section label names its part. Each area has a two-slide step-by-step workflow, and every worked example is followed by a screenshot of its real run (slides 21, 32, 36, 46, 55, 61 and 65). Slides 80–81 support discussion. The versions below document the earlier build.
 
 | File | What it is |
 |---|---|

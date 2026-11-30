@@ -96,7 +96,7 @@ def title_card(text, sub):
     return np.asarray(img)
 
 
-def main(transcript, out, clip=False):
+def main(transcript, out, clip=False, subtitle=None):
     """clip=True: one scene, no intro/outro; also saves a PNG still of the screen at the end of every step
     (<out stem>-step<N>.png, N = 1, 2, ...) and of the final screen (<out stem>-final.png)."""
     rows = [json.loads(l) for l in open(transcript)]
@@ -120,7 +120,7 @@ def main(transcript, out, clip=False):
         progress = (n + 1) / total
         if r['scene'] != scene:
             scene, lines, caption = r['scene'], [], ''
-            card = title_card(scene, 'Real code, run on the saved project data and records' if clip else '')
+            card = title_card(scene, subtitle or ('Real code, run on the saved project data and records' if clip else ''))
             for _ in range(int(FPS * 2.2)):
                 writer.append_data(card)
         if r['kind'] == 'say':
@@ -158,4 +158,5 @@ def main(transcript, out, clip=False):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], clip='--clip' in sys.argv[3:])
+    sub = next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith('--subtitle=')), None)
+    main(sys.argv[1], sys.argv[2], clip='--clip' in sys.argv[3:], subtitle=sub)
