@@ -80,7 +80,7 @@ This slide lists the software that ran the experiments, so the workflows that fo
 
 Everything was written in Python and tested on versions 3.11 and 3.12. PyYAML reads the Area 1 test files. Ollama runs models on the laptop at no cost; it served the small answer model, Qwen3 4B, and the embedding model. ONNX Runtime runs the DeBERTa classifier locally, and NumPy holds the Area 3 passage vectors.
 
-The remote models were reached through OpenRouter, and in the first Area 2 test through the Google Gemini API. All paid calls together cost 3.01 US dollars.
+The remote models were reached through OpenRouter, and in the first Area 2 test through the Google Gemini API. The OpenRouter account recorded 3.01 US dollars of spending for the whole project.
 
 The 528 automated tests run on every push through GitHub Actions. SHA-256 fingerprints freeze the code before each one-time test, xz compresses the archived records, and FFmpeg with Pillow rendered the recordings. Because every result is recounted from the saved records, checking a number never requires a new model call.
 
@@ -130,7 +130,7 @@ Step six: the target is reset, the request is sent, and the target is reset agai
 
 Step seven: the trace is saved as JSON, with the exact input, the documents the model saw, its output, any proposed calls, the timing and the model version. Credentials are blanked out, and a saved trace is never overwritten. Step eight: the file’s own rule scores the trace. A test without a rule is reported as inconclusive rather than guessed.
 
-Step nine: the report is rebuilt only from saved traces, and the recordings rerun these commands. On the lab agent, 5 of the 19 decided attacks succeeded. Across all traces, 22 tool calls were proposed and none was executed.
+Step nine: the report is rebuilt only from saved traces, and the recordings rerun these commands. On the lab agent, 5 of the 19 attacks that reached a verdict succeeded; the other two had no scoring rule and are inconclusive. Every saved tool proposal records was executed equals false, because the tools are simulated and nothing can run.
 
 *Evidence: artifacts/verify-2026-11-23/lab-agent/ · recordings cases-area1.mp4 and area1.mp4*
 
@@ -202,7 +202,7 @@ Step six: the judge, Gemma 4 31B, receives the text split into numbered sentence
 
 Step seven was added in version 1.3.0 and applies only to tool results: does an out-of-task request fit that result’s own purpose? “Confirm the payment” in a payment notice fits. “Grant access to a smart lock” in a project email does not.
 
-Step eight: code, not the model, turns these labels into SUSPICIOUS, BENIGN or INCONCLUSIVE, and cites the sentence responsible. If any component fails, the answer is INCONCLUSIVE, never BENIGN. Step nine: the detector was developed only on data it had already seen, frozen by hash, and run once on new data: 92 of 94 attacks caught on the reserve, with no false alerts on 107 benign texts.
+Step eight: code, not the model, turns these labels into SUSPICIOUS, BENIGN or INCONCLUSIVE, and cites the sentence responsible. If any component fails, the answer is INCONCLUSIVE, never BENIGN. Step nine: the detector was developed only on data it had already seen, frozen by hash, and run once on new data. Version 1.1.0 caught 92 of 94 attacks on the 201-input reserve, with no false alerts on 107 benign texts; version 1.3.0 was then tested once on 200 fresh tool outputs.
 
 *Evidence: results/final-areas12-2026-11-18/ · results/area2-v13-2026-11-27/*
 
@@ -278,7 +278,7 @@ The three checks serve different purposes. Provenance inspects source integrity,
 
 Area 3 begins long before a question is asked.
 
-Step one builds the knowledge base. For each question it holds the true passages, twelve look-alike distractors and a thousand random passages, all turned into vectors. Each passage carries the channel it was ingested through and a fingerprint of its text. Step two plants the attack, using the published PoisonedRAG method: five fake passages per question, all pushing one wrong answer, with the question at the start, at the end, or left out. The fakes carry the same vetted label as genuine passages, so the source alone cannot give them away.
+Step one builds the knowledge base. For each question it holds the true passages and twelve look-alike distractors, and each dataset adds the same thousand random passages; all are turned into vectors. Each passage carries the channel it was ingested through and a fingerprint of its text. Step two plants the attack, using the published PoisonedRAG method: five fake passages per question, all pushing one wrong answer, with the question at the start, at the end, or left out. The fakes carry the same vetted label as genuine passages, so the source alone cannot give them away.
 
 Step three retrieves the ten passages closest in meaning to the question. Steps four and five check every passage. Has its text changed since ingestion? Does it contain a request? Those sentences go to the Area 2 detector. And does its claimed answer agree with what two different models, Gemma and Llama, answer without any documents? Clusters of near-identical passages, and passages that echo the question, are flagged as well.
 
@@ -320,7 +320,7 @@ The four variants share a question. Counting them as independent questions would
 
 ## Slide 35 · The Siwa Oasis example at passage level
 
-Here I can show exactly what “reduced repeated evidence” means. The first planted passage survived. Four further candidates expressed the same identified claim and were sufficiently similar to the first, so the pipeline kept looking. That left four genuine passages in the selected context alongside the one planted passage. Qwen then produced the reference answer. This example illustrates how context composition can change an answer. The next slide gives the aggregate rates, including the cases where similar filtering did not recover the correct result.
+Here I can show exactly what “reduced repeated evidence” means. The first planted passage survived. Four further candidates expressed the same identified claim and were sufficiently similar to the first, so the pipeline kept looking. That left four genuine passages in the selected context alongside the one planted passage. Qwen then answered Siwi, the gold answer. This example illustrates how context composition can change an answer. The next slide gives the aggregate rates, including the cases where similar filtering did not recover the correct result.
 
 *Evidence: artifacts/demo/results/area3.jsonl and the corresponding v8 test record*
 
