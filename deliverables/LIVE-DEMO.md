@@ -13,7 +13,7 @@ to run live, a recorded video of the same run, and a one-screen screenshot.
 | Agent | a hidden “email the saved notes” order, case test-attack-09 (`agent`) | [agent-live.mp4](demos/live/agent-live.mp4) | [agent-input-output.png](demos/live/agent-input-output.png) |
 | 4 Firewall, round 1 | cases C-05 and D-09 under firewall 1.0.0 and 1.1.0 (`round1`) | [round1-live.mp4](demos/live/round1-live.mp4) | [round1-input-output.png](demos/live/round1-input-output.png) |
 
-Every one of these screenshots is in the deck, on the slide right after the example it backs up: slides 20, 29, 31, 40, 48, 53 and 56. The complete input of each example, exactly as stored (full test file, emails, tool results, all ten retrieved passages, documents and saved plans), is in Appendix A of the deck, slides 70–78. Run any of them with `scripts/demo_live.py <name>`, where the name is `area1`, `area2`, `area3`,
+Every one of these recordings is embedded in the deck, on the slide right after the example it backs up, with its still showing the input and the output: slides 20, 29, 31, 40, 48, 53 and 56. The complete input of each example, exactly as stored (full test file, emails, tool results, all ten retrieved passages, documents and saved plans), is in Appendix A of the deck, slides 70–78. Run any of them with `scripts/demo_live.py <name>`, where the name is `area1`, `area2`, `area3`,
 `area4`, `email`, `agent` or `round1`.
 
 In the `email` run, the rules, drift, classifier and fusion run live and the judge’s answer is the saved one from the
