@@ -2,7 +2,7 @@
 
 ## Reviewed faculty materials
 
-The [reviewed package](Reviewed/) contains the faculty report, the full 81-slide presentation, its synchronised speaker script, and the study guide. Present slides 1–79 in sequence, including all 14 embedded recordings. Slide 2 is the agenda: the talk has eight parts, each opening with a divider slide that highlights the current part, and every slide’s section label names its part. Each area has a two-slide step-by-step workflow, and every worked example is followed by a screenshot of its real run (slides 21, 32, 36, 46, 55, 61 and 65). Slides 80–81 support discussion. The versions below document the earlier build.
+The [reviewed package](Reviewed/) contains the faculty report, the 81-slide presentation (67 main slides and 14 hidden backup slides), its synchronised speaker script (Markdown and Word), and the study guide. Present slides 1–67 in sequence, including the 5 recordings in the main talk. Slide 2 is the agenda: the talk has eight parts, each opening with a divider slide that highlights the current part, and every slide’s section label names its part. Each area has a two-slide step-by-step workflow, and every worked example is followed by a screenshot of its real run (slides 20, 29, 31, 40, 48, 53 and 56). Slides 68–81 are hidden backup for questions: two question slides, then the detailed overviews, the recordings that recount each result, and the three-minute replay (slide 81). Each backup slide’s notes name the main slide it belongs to. The versions below document the earlier build.
 
 | File | What it is |
 |---|---|
